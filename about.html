@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Sapna Pareek — MBA graduate and AI-Powered Digital Marketing Certified professional helping brands grow online." />
+  <title>About Me | Sapna Pareek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-about">
+  <canvas id="networkCanvas" aria-hidden="true"></canvas>
+  <div class="bg-gradient" aria-hidden="true"></div>
+
+  <header class="nav-wrapper">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a href="index.html" class="logo" aria-label="Sapna Pareek home">
+        <span class="logo-mark">SP</span>
+        <span class="logo-text">Sapna<span>Pareek</span></span>
+      </a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navList">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-list" id="navList">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link active">About Me</a></li>
+        <li><a href="toolkit.html" class="nav-link">Digital Toolkit</a></li>
+        <li><a href="projects.html" class="nav-link">Projects</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-header container reveal">
+      <span class="eyebrow"><span class="dot"></span> About Me</span>
+      <h1>Get to Know <span class="gradient-text">Sapna Pareek</span></h1>
+    </section>
+
+    <section class="about-grid container">
+      <div class="about-photo reveal">
+        <div class="photo-frame">
+          <img src="images/profile.jpg" alt="Sapna Pareek — Digital Marketing Specialist" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');" />
+          <div class="photo-placeholder" aria-hidden="true">
+            <span>SP</span>
+            <small>Replace with profile.jpg</small>
+          </div>
+        </div>
+        <div class="photo-accent"></div>
+      </div>
+
+      <div class="about-content reveal">
+        <h2>Hi, I'm Sapna Pareek</h2>
+        <p class="lead">
+          I'm MBA Graduate and AI-Powered Digital Marketing Certified Holder.
+          I help brands in building a strong digital presence through creative
+          strategies, data-driven marketing, engaging content, and AI-powered solutions.
+        </p>
+        <p>
+          Passionate about digital marketing, brand growth, social media, and turning
+          creative ideas into measurable results.
+        </p>
+        <div class="about-highlight">
+          <span class="quote-mark">“</span>
+          <p>Let's Build Something Amazing Together.</p>
+        </div>
+        <div class="about-actions">
+          <a href="toolkit.html" class="btn btn-primary">View My Toolkit <span aria-hidden="true">→</span></a>
+          <a href="projects.html" class="btn btn-secondary">See My Work</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark small">SP</span>
+        <p>Turning Ideas Into Digital Growth.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="toolkit.html">Toolkit</a></li>
+        <li><a href="projects.html">Projects</a></li>
+      </ul>
+      <p class="copyright">© <span id="year"></span> Sapna Pareek. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
