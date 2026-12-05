@@ -1,7 +1,6 @@
 /* ============================================================
    SAPNA PAREEK — DIGITAL MARKETING PORTFOLIO
-   Complete Stylesheet · Blue · White · Black · AI-Tech Theme
-   Includes: Clicking Into the AI World home visual + inline Canva logo
+   Shared stylesheet for index / about / toolkit / projects
    ============================================================ */
 
 /* ---------- RESET & BASE ---------- */
@@ -53,7 +52,6 @@ body {
 }
 
 main { flex: 1; }
-
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
@@ -65,14 +63,14 @@ ul { list-style: none; }
   padding: 0 24px;
 }
 
-/* ---------- BACKGROUND LAYERS ---------- */
+/* ---------- BACKGROUND ---------- */
 #networkCanvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: -2;
-  opacity: 0.65;
+  opacity: 0.6;
   pointer-events: none;
 }
 
@@ -167,7 +165,6 @@ p { color: var(--ink-soft); }
   font-size: 1.05rem;
   color: var(--ink);
   letter-spacing: -0.01em;
-  cursor: pointer;
 }
 
 .logo-mark {
@@ -197,10 +194,6 @@ p { color: var(--ink-soft); }
   color: var(--ink-soft);
   border-radius: 10px;
   transition: color var(--transition), background var(--transition);
-  cursor: pointer;
-  background: none;
-  border: none;
-  font-family: var(--font-body);
 }
 
 .nav-link::after {
@@ -291,17 +284,21 @@ p { color: var(--ink-soft); }
   box-shadow: var(--shadow-sm);
 }
 
-/* ---------- PAGE SECTIONS (SPA) ---------- */
-.page-section {
-  display: none;
-  animation: fadeIn 0.5s ease forwards;
+/* ---------- PAGE HEADER (inner pages) ---------- */
+.page-header {
+  padding: 70px 24px 40px;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
-.page-section.active { display: block; }
+.page-header h1 { margin-bottom: 14px; }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
+.page-lead {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 620px;
+  margin: 0 auto;
 }
 
 /* ============================================================
@@ -340,12 +337,7 @@ p { color: var(--ink-soft); }
   max-width: 560px;
 }
 
-.hero-stats li {
-  font-size: 0.85rem;
-  color: var(--muted);
-  font-weight: 500;
-}
-
+.hero-stats li { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
 .hero-stats li span {
   display: block;
   font-family: var(--font-head);
@@ -355,9 +347,7 @@ p { color: var(--ink-soft); }
   margin-bottom: 2px;
 }
 
-/* ============================================================
-   CREATIVE AI VISUAL — "Clicking Into the AI World"
-   ============================================================ */
+/* Creative AI World visual */
 .hero-visual {
   position: relative;
   display: grid;
@@ -372,14 +362,12 @@ p { color: var(--ink-soft); }
   opacity: 0.5;
   pointer-events: none;
 }
-
 .orb-1 {
   width: 280px; height: 280px;
   background: radial-gradient(circle, #4aa8ff, transparent 70%);
   top: -30px; right: -20px;
   animation: floaty 8s ease-in-out infinite;
 }
-
 .orb-2 {
   width: 240px; height: 240px;
   background: radial-gradient(circle, #0066cc, transparent 70%);
@@ -403,7 +391,6 @@ p { color: var(--ink-soft); }
   border-radius: 50%;
 }
 
-/* Concentric AI rings */
 .world-ring {
   position: absolute;
   border-radius: 50%;
@@ -431,7 +418,6 @@ p { color: var(--ink-soft); }
   to   { transform: rotate(360deg); }
 }
 
-/* Pulsing portal core */
 .world-core {
   position: relative;
   width: 42%;
@@ -451,15 +437,11 @@ p { color: var(--ink-soft); }
 @keyframes corePulse {
   0%, 100% {
     transform: scale(1);
-    box-shadow: 0 0 0 8px rgba(30,144,255,0.12),
-                0 0 40px 8px rgba(30,144,255,0.45),
-                inset 0 0 30px rgba(255,255,255,0.3);
+    box-shadow: 0 0 0 8px rgba(30,144,255,0.12), 0 0 40px 8px rgba(30,144,255,0.45), inset 0 0 30px rgba(255,255,255,0.3);
   }
   50% {
     transform: scale(1.05);
-    box-shadow: 0 0 0 16px rgba(30,144,255,0.06),
-                0 0 60px 14px rgba(30,144,255,0.65),
-                inset 0 0 36px rgba(255,255,255,0.45);
+    box-shadow: 0 0 0 16px rgba(30,144,255,0.06), 0 0 60px 14px rgba(30,144,255,0.65), inset 0 0 36px rgba(255,255,255,0.45);
   }
 }
 
@@ -475,7 +457,6 @@ p { color: var(--ink-soft); }
   50%      { opacity: 1; transform: scale(1.1) rotate(8deg); }
 }
 
-/* Mouse cursor clicking on the AI world */
 .click-cursor {
   position: absolute;
   top: 22%;
@@ -495,7 +476,6 @@ p { color: var(--ink-soft); }
   65%      { transform: translate(-10px, 6px) scale(1.02); }
 }
 
-/* Ripple effect where the cursor clicks */
 .click-ripple {
   position: absolute;
   top: 30%;
@@ -517,16 +497,9 @@ p { color: var(--ink-soft); }
   80%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); }
 }
 
-.click-ripple-2 {
-  animation-delay: 0.4s;
-  border-color: rgba(74, 168, 255, 0.6);
-}
-.click-ripple-3 {
-  animation-delay: 0.8s;
-  border-color: rgba(182, 216, 255, 0.5);
-}
+.click-ripple-2 { animation-delay: 0.4s; border-color: rgba(74, 168, 255, 0.6); }
+.click-ripple-3 { animation-delay: 0.8s; border-color: rgba(182, 216, 255, 0.5); }
 
-/* Floating AI node chips around the world */
 .ai-node {
   position: absolute;
   display: inline-flex;
@@ -566,7 +539,6 @@ p { color: var(--ink-soft); }
   50%      { transform: translateY(-8px); }
 }
 
-/* Small sparkles around the world */
 .spark {
   position: absolute;
   width: 6px; height: 6px;
@@ -587,7 +559,6 @@ p { color: var(--ink-soft); }
   50%      { opacity: 1; transform: scale(1.4); }
 }
 
-/* Click label under the world */
 .click-label {
   position: absolute;
   bottom: -12px;
@@ -613,13 +584,10 @@ p { color: var(--ink-soft); }
   50%      { box-shadow: 0 6px 22px -4px rgba(30, 144, 255, 0.55); }
 }
 
-/* Interactive hover speed-up */
 .ai-world:hover .world-core { animation-duration: 1.2s; }
 .ai-world:hover .click-cursor { animation-duration: 1.2s; }
 
-/* ============================================================
-   VALUE STRIP
-   ============================================================ */
+/* Value strip */
 .value-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -656,23 +624,6 @@ p { color: var(--ink-soft); }
 
 .value-item h3 { font-size: 1rem; margin-bottom: 4px; }
 .value-item p { font-size: 0.88rem; color: var(--muted); }
-
-/* ---------- PAGE HEADER (inner pages) ---------- */
-.page-header {
-  padding: 70px 24px 40px;
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.page-header h1 { margin-bottom: 14px; }
-
-.page-lead {
-  font-size: 1.05rem;
-  color: var(--muted);
-  max-width: 620px;
-  margin: 0 auto;
-}
 
 /* ============================================================
    ABOUT PAGE
@@ -726,12 +677,7 @@ p { color: var(--ink-soft); }
   background: linear-gradient(160deg, #d9ecff, #eef6ff);
 }
 
-.photo-placeholder span {
-  font-size: 3.5rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
+.photo-placeholder span { font-size: 3.5rem; font-weight: 700; letter-spacing: -0.03em; }
 .photo-placeholder small {
   font-size: 0.75rem;
   font-family: var(--font-body);
@@ -755,13 +701,7 @@ p { color: var(--ink-soft); }
 }
 
 .about-content h2 { margin-bottom: 18px; }
-
-.about-content .lead {
-  font-size: 1.08rem;
-  color: var(--ink-soft);
-  margin-bottom: 16px;
-}
-
+.about-content .lead { font-size: 1.08rem; color: var(--ink-soft); margin-bottom: 16px; }
 .about-content p { margin-bottom: 16px; }
 
 .about-highlight {
@@ -792,12 +732,7 @@ p { color: var(--ink-soft); }
   margin: 0;
 }
 
-.about-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 30px;
-}
+.about-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 
 /* ============================================================
    TOOLKIT PAGE
@@ -849,7 +784,6 @@ p { color: var(--ink-soft); }
   margin-bottom: 22px;
 }
 
-/* Works for both <img> (Simple Icons CDN) and inline <svg> (Canva) */
 .tool-logo img,
 .tool-logo svg {
   height: 52px;
@@ -867,12 +801,7 @@ p { color: var(--ink-soft); }
   filter: drop-shadow(0 10px 18px rgba(30, 144, 255, 0.35));
 }
 
-.tool-card h3 {
-  font-size: 1.15rem;
-  margin-bottom: 10px;
-  color: var(--ink);
-}
-
+.tool-card h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--ink); }
 .tool-card p {
   font-size: 0.92rem;
   color: var(--muted);
@@ -916,15 +845,8 @@ p { color: var(--ink-soft); }
   box-shadow: 0 12px 26px -10px rgba(30, 144, 255, 0.6);
 }
 
-.projects-empty-inner h2 {
-  font-size: 1.4rem;
-  margin-bottom: 10px;
-}
-
-.projects-empty-inner p {
-  color: var(--muted);
-  font-size: 0.98rem;
-}
+.projects-empty-inner h2 { font-size: 1.4rem; margin-bottom: 10px; }
+.projects-empty-inner p { color: var(--muted); font-size: 0.98rem; }
 
 /* ============================================================
    FOOTER
@@ -959,7 +881,6 @@ p { color: var(--ink-soft); }
   font-weight: 500;
   position: relative;
   transition: color var(--transition);
-  cursor: pointer;
 }
 
 .footer-links a::after {
@@ -1003,11 +924,7 @@ p { color: var(--ink-soft); }
    RESPONSIVE
    ============================================================ */
 @media (max-width: 960px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 60px;
-    padding: 60px 24px;
-  }
+  .hero { grid-template-columns: 1fr; gap: 60px; padding: 60px 24px; }
   .hero-visual { min-height: 380px; }
   .about-grid { grid-template-columns: 1fr; gap: 44px; }
   .about-photo { max-width: 340px; }
@@ -1049,13 +966,7 @@ p { color: var(--ink-soft); }
     visibility: visible;
   }
 
-  .nav-link {
-    display: block;
-    padding: 14px 14px;
-    border-radius: 10px;
-    font-size: 1rem;
-  }
-
+  .nav-link { display: block; padding: 14px; border-radius: 10px; font-size: 1rem; }
   .nav-link::after { display: none; }
 
   .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 16px 24px; }
