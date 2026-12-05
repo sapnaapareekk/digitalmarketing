@@ -1,577 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI · Digital Growth Portfolio · Sapna Pareek</title>
-  <!-- Font Awesome 6 (free) for icons & some brand logos -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- Google Fonts for clean typography -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(145deg, #f0f7ff 0%, #e6f0fa 100%);
-      color: #0b2b4f;
-      line-height: 1.5;
-      scroll-behavior: smooth;
-      padding: 2rem 1.5rem;
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      background: rgba(255, 255, 255, 0.5);
-      backdrop-filter: blur(2px);
-      border-radius: 2.5rem;
-      padding: 2.5rem 2.8rem;
-      box-shadow: 0 20px 40px -12px rgba(0, 70, 150, 0.25);
-      border: 1px solid rgba(0, 120, 255, 0.15);
-    }
-
-    /* ---------- AI / CLICK / HOVER FEEL ---------- */
-    .ai-glow {
-      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
-    }
-
-    .ai-glow:hover {
-      filter: drop-shadow(0 0 12px #1e90ff) drop-shadow(0 0 20px #4aa8ff);
-      transform: translateY(-3px) scale(1.01);
-    }
-
-    /* --- HEADINGS --- */
-    h1, h2, h3 {
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    h1 {
-      font-size: 3.4rem;
-      line-height: 1.15;
-      font-weight: 800;
-      background: linear-gradient(130deg, #003c8f, #0066cc, #2a7fff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 0.8rem;
-    }
-
-    h2 {
-      font-size: 2.2rem;
-      color: #003c8f;
-      margin-bottom: 1.2rem;
-      display: inline-block;
-      position: relative;
-    }
-
-    h2::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -8px;
-      width: 70px;
-      height: 4px;
-      background: linear-gradient(90deg, #1e90ff, #80b9ff);
-      border-radius: 4px;
-      transition: width 0.3s ease;
-    }
-
-    h2:hover::after {
-      width: 110px;
-      background: linear-gradient(90deg, #0066cc, #4aa8ff);
-    }
-
-    /* --- HERO SECTION --- */
-    .hero {
-      padding-bottom: 2rem;
-      border-bottom: 2px dashed rgba(0, 102, 204, 0.2);
-      margin-bottom: 2.8rem;
-    }
-
-    .hero-sub {
-      font-size: 1.3rem;
-      max-width: 720px;
-      color: #1a426b;
-      margin-top: 0.5rem;
-      font-weight: 400;
-      border-left: 5px solid #1e90ff;
-      padding-left: 1.5rem;
-      background: rgba(30, 144, 255, 0.04);
-      border-radius: 0 20px 20px 0;
-      padding: 0.9rem 1.5rem;
-    }
-
-    /* hover animation for hero text */
-    .hero-sub.ai-glow:hover {
-      box-shadow: 0 8px 26px -6px rgba(30, 144, 255, 0.5);
-      background: rgba(30, 144, 255, 0.1);
-      border-left-color: #0066cc;
-    }
-
-    /* --- ABOUT ME (AI click feel) --- */
-    .about-card {
-      background: white;
-      border-radius: 2rem;
-      padding: 2.2rem 2.4rem;
-      margin: 2rem 0 3.2rem;
-      box-shadow: 0 12px 30px -10px rgba(0, 90, 180, 0.2);
-      border: 1px solid rgba(0, 150, 255, 0.3);
-      transition: all 0.35s ease;
-      cursor: default;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .about-card::before {
-      content: '⚡';
-      position: absolute;
-      top: -10px;
-      right: 10px;
-      font-size: 6rem;
-      opacity: 0.05;
-      transform: rotate(15deg);
-      pointer-events: none;
-    }
-
-    .about-card:hover {
-      box-shadow: 0 28px 40px -14px #0077ff70;
-      border-color: #1e90ff;
-      transform: scale(1.005);
-    }
-
-    .about-card:hover::before {
-      opacity: 0.1;
-    }
-
-    .about-name {
-      font-size: 2.2rem;
-      font-weight: 800;
-      margin-bottom: 1rem;
-      color: #003c8f;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .about-name i {
-      color: #1e90ff;
-      font-size: 2rem;
-      filter: drop-shadow(0 0 6px #1e90ff80);
-    }
-
-    .about-text {
-      font-size: 1.2rem;
-      color: #0b2b4f;
-      margin-bottom: 1rem;
-      font-weight: 400;
-    }
-
-    .highlight-badge {
-      display: inline-block;
-      background: #e6f0ff;
-      color: #004aad;
-      font-weight: 600;
-      padding: 0.35rem 1.2rem;
-      border-radius: 40px;
-      font-size: 0.9rem;
-      margin-top: 0.8rem;
-      border: 1px solid #1e90ff60;
-      transition: all 0.3s;
-    }
-
-    .highlight-badge:hover {
-      background: #1e90ff;
-      color: white;
-      box-shadow: 0 0 18px #1e90ff;
-      transform: translateY(-2px);
-    }
-
-    .cta-line {
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin-top: 1.8rem;
-      background: linear-gradient(135deg, #003c8f, #1e90ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      display: inline-block;
-      transition: letter-spacing 0.3s;
-    }
-
-    .cta-line:hover {
-      letter-spacing: 1px;
-      filter: drop-shadow(0 0 12px #1e90ff);
-    }
-
-    /* --- TOOLKIT GRID (hover & rich icons, exact logos) --- */
-    .toolkit-section {
-      margin: 3.5rem 0 3rem;
-    }
-
-    .toolkit-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 1.8rem;
-      margin-top: 2rem;
-    }
-
-    .tool-card {
-      background: white;
-      border-radius: 1.8rem;
-      padding: 1.8rem 1rem 1.5rem;
-      text-align: center;
-      box-shadow: 0 10px 18px -8px rgba(0, 60, 140, 0.15);
-      border: 1px solid rgba(0, 120, 255, 0.2);
-      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .tool-card::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(30, 144, 255, 0.08), transparent);
-      transition: left 0.6s;
-      pointer-events: none;
-    }
-
-    .tool-card:hover::after {
-      left: 100%;
-    }
-
-    .tool-card:hover {
-      transform: translateY(-10px) scale(1.02);
-      box-shadow: 0 24px 30px -14px #0a6effb0;
-      border-color: #1e90ff;
-      background: linear-gradient(145deg, #ffffff, #f5fbff);
-    }
-
-    /* ICON SIZE & EXACT LOGO STYLES */
-    .tool-icon {
-      font-size: 3.5rem;
-      margin-bottom: 0.8rem;
-      transition: all 0.35s;
-      display: inline-block;
-      filter: drop-shadow(0 4px 6px rgba(0, 60, 140, 0.15));
-    }
-
-    .tool-card:hover .tool-icon {
-      transform: scale(1.18) rotate(2deg);
-      filter: drop-shadow(0 0 18px #1e90ff) drop-shadow(0 0 6px #0066cc);
-    }
-
-    /* brand colors for icons (exact logos) */
-    .fa-google {
-      color: #4285F4;
-    }
-    .fa-meta {
-      color: #0668E1;
-    }
-    .fa-wordpress {
-      color: #21759B;
-    }
-    .fa-canva {
-      color: #00C4CC;
-    }
-    .fa-google-search-console { /* fallback – we use fa-magnifying-glass-chart */
-      color: #4285F4;
-    }
-    .fa-google-analytics {
-      color: #E37400;
-    }
-
-    /* specific icon colors */
-    .tool-icon .fa-google {
-      background: linear-gradient(145deg, #4285F4, #34A853);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .tool-icon .fa-meta {
-      color: #0668E1;
-      filter: drop-shadow(0 0 8px #1877f280);
-    }
-
-    .tool-icon .fa-wordpress {
-      color: #21759B;
-    }
-
-    .tool-icon .fa-canva {
-      color: #00C4CC;
-    }
-
-    .tool-icon .fa-magnifying-glass-chart {
-      color: #34A853;
-    }
-
-    .tool-icon .fa-chart-line {
-      color: #E37400;
-    }
-
-    .tool-card h4 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin: 0.5rem 0 0.4rem;
-      color: #003c8f;
-    }
-
-    .tool-card p {
-      font-size: 0.8rem;
-      color: #2a4a70;
-      line-height: 1.4;
-      opacity: 0.85;
-      max-width: 150px;
-      margin: 0 auto;
-    }
-
-    /* --- PROJECT SECTION --- */
-    .projects-section {
-      margin-top: 3.5rem;
-    }
-
-    .project-showcase {
-      background: linear-gradient(145deg, #ffffff, #eef7ff);
-      border-radius: 2rem;
-      padding: 2rem 2.4rem;
-      border: 1px solid #cce4ff;
-      box-shadow: 0 14px 28px -12px #0a4d9e40;
-      transition: all 0.3s;
-      margin-top: 1.5rem;
-    }
-
-    .project-showcase:hover {
-      box-shadow: 0 26px 40px -16px #0a6effb0;
-      border-color: #1e90ff;
-      background: #ffffff;
-    }
-
-    .project-showcase p {
-      font-size: 1.2rem;
-      color: #0b2b4f;
-      font-weight: 400;
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      flex-wrap: wrap;
-    }
-
-    .project-showcase i {
-      font-size: 2.4rem;
-      color: #1e90ff;
-      transition: all 0.3s;
-      filter: drop-shadow(0 0 6px #1e90ff80);
-    }
-
-    .project-showcase:hover i {
-      transform: rotate(4deg) scale(1.1);
-      filter: drop-shadow(0 0 20px #1e90ff);
-      color: #004aad;
-    }
-
-    /* --- BUTTON / CTA (hover) --- */
-    .cta-button {
-      display: inline-block;
-      background: linear-gradient(135deg, #0066cc, #1e90ff);
-      color: white;
-      font-weight: 700;
-      font-size: 1.2rem;
-      padding: 0.9rem 2.5rem;
-      border-radius: 50px;
-      text-decoration: none;
-      margin-top: 2rem;
-      transition: all 0.3s;
-      border: 1px solid #ffffff40;
-      box-shadow: 0 8px 18px -6px #0066cc80;
-      letter-spacing: 0.3px;
-      cursor: pointer;
-    }
-
-    .cta-button i {
-      margin-right: 8px;
-      transition: transform 0.3s;
-    }
-
-    .cta-button:hover {
-      background: linear-gradient(135deg, #1e90ff, #3d9eff);
-      box-shadow: 0 0 30px #1e90ff, 0 12px 24px -8px #004aad;
-      transform: scale(1.03) translateY(-3px);
-      border-color: #ffffffc0;
-    }
-
-    .cta-button:hover i {
-      transform: translateX(6px);
-    }
-
-    /* --- RESPONSIVE --- */
-    @media (max-width: 700px) {
-      body {
-        padding: 1rem 0.8rem;
-      }
-      .container {
-        padding: 1.8rem 1.2rem;
-        border-radius: 1.8rem;
-      }
-      h1 {
-        font-size: 2.4rem;
-      }
-      .about-name {
-        font-size: 1.8rem;
-      }
-      .toolkit-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1rem;
-      }
-      .tool-icon {
-        font-size: 2.8rem;
-      }
-      .project-showcase p {
-        font-size: 1rem;
-      }
-    }
-
-    @media (max-width: 450px) {
-      .toolkit-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* extra animated AI sparkle */
-    .ai-spark {
-      display: inline-block;
-      animation: pulseGlow 2.2s infinite;
-    }
-
-    @keyframes pulseGlow {
-      0% { filter: drop-shadow(0 0 2px #1e90ff); }
-      50% { filter: drop-shadow(0 0 16px #1e90ff); }
-      100% { filter: drop-shadow(0 0 2px #1e90ff); }
-    }
-
-    /* make sure click (hover) uses transition */
-    .clickable {
-      cursor: pointer;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sapna Pareek — AI-powered digital marketing specialist helping brands grow through SEO, paid ads, content, and data-driven strategies." />
+  <title>Sapna Pareek | Digital Marketing Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
-  <div class="container">
-    <!-- STARTING PAGE / HERO -->
-    <section class="hero">
-      <h1 class="ai-glow clickable">Turning Ideas Into<br>Digital Growth</h1>
-      <div class="hero-sub ai-glow clickable">
-        <i class="fas fa-bolt" style="color:#1e90ff; margin-right: 10px;"></i>
-        Helping brands build their online presence through SEO, paid advertising, content, and data-driven marketing strategies.
-      </div>
-    </section>
+<body class="page-home">
+  <!-- Animated Background -->
+  <canvas id="networkCanvas" aria-hidden="true"></canvas>
+  <div class="bg-gradient" aria-hidden="true"></div>
 
-    <!-- ABOUT ME -->
-    <section class="about-section">
-      <div class="about-card ai-glow clickable">
-        <div class="about-name">
-          <i class="fas fa-user-astronaut"></i> Hi, I’m Sapna Pareek
-        </div>
-        <p class="about-text">
-          I’m MBA Graduate and <strong>AI-Powered Digital Marketing Certified</strong> Holder. 
-          I help brands in building a strong digital presence through creative strategies, 
-          data-driven marketing, engaging content, and AI-powered solutions.
+  <!-- Navigation -->
+  <header class="nav-wrapper">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a href="index.html" class="logo" aria-label="Sapna Pareek home">
+        <span class="logo-mark">SP</span>
+        <span class="logo-text">Sapna<span>Pareek</span></span>
+      </a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navList">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-list" id="navList">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="about.html" class="nav-link">About Me</a></li>
+        <li><a href="toolkit.html" class="nav-link">Digital Toolkit</a></li>
+        <li><a href="projects.html" class="nav-link">Projects</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero container">
+      <div class="hero-content reveal">
+        <span class="eyebrow"><span class="dot"></span> AI-Powered Digital Marketing</span>
+        <h1>Turning Ideas Into <span class="gradient-text">Digital Growth</span></h1>
+        <p class="hero-sub">
+          Helping brands build their online presence through SEO, paid advertising,
+          content, and data-driven marketing strategies.
         </p>
-        <p class="about-text">
-          Passionate about digital marketing, brand growth, social media, and turning creative ideas into measurable results.
-        </p>
-        <div class="highlight-badge">
-          <i class="fas fa-robot" style="margin-right: 6px;"></i> AI + Human creativity
+        <div class="hero-cta">
+          <a href="projects.html" class="btn btn-primary">Explore My Portfolio <span aria-hidden="true">→</span></a>
+          <a href="about.html" class="btn btn-secondary">Get In Touch</a>
         </div>
-        <div class="cta-line ai-glow clickable">
-          Let’s Build Something Amazing Together <i class="fas fa-arrow-right" style="font-size:1.4rem;"></i>
+        <ul class="hero-stats" aria-label="Areas of expertise">
+          <li><span>SEO</span> Strategy</li>
+          <li><span>Paid</span> Ads</li>
+          <li><span>Content</span> Marketing</li>
+          <li><span>AI</span> Solutions</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <span class="pulse-dot"></span> Live Performance
+          </div>
+          <div class="chart-bars">
+            <div class="bar" style="--h:35%"></div>
+            <div class="bar" style="--h:55%"></div>
+            <div class="bar" style="--h:45%"></div>
+            <div class="bar" style="--h:75%"></div>
+            <div class="bar" style="--h:60%"></div>
+            <div class="bar" style="--h:90%"></div>
+            <div class="bar" style="--h:80%"></div>
+          </div>
+          <div class="hero-card-footer">
+            <div><strong>+142%</strong><small>Traffic</small></div>
+            <div><strong>+89%</strong><small>ROAS</small></div>
+            <div><strong>4.2x</strong><small>Leads</small></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- DIGITAL TOOLKIT (exact logos & hover) -->
-    <section class="toolkit-section">
-      <h2>My Digital Toolkit</h2>
-      <div class="toolkit-grid">
-        <!-- Google Ads -->
-        <div class="tool-card ai-glow clickable">
-          <div class="tool-icon"><i class="fab fa-google"></i></div>
-          <h4>Google Ads</h4>
-          <p>Search campaigns, keywords, audience targeting, lead generation.</p>
-        </div>
-        <!-- Meta Ads -->
-        <div class="tool-card ai-glow clickable">
-          <div class="tool-icon"><i class="fab fa-meta"></i></div>
-          <h4>Meta Ads</h4>
-          <p>Facebook & Instagram ad campaigns, targeting, performance monitoring.</p>
-        </div>
-        <!-- WordPress -->
-        <div class="tool-card ai-glow clickable">
-          <div class="tool-icon"><i class="fab fa-wordpress"></i></div>
-          <h4>WordPress</h4>
-          <p>Website creation, web pages, blogs, landing pages.</p>
-        </div>
-        <!-- Canva -->
-        <div class="tool-card ai-glow clickable">
-          <div class="tool-icon"><i class="fab fa-canva"></i></div>
-          <h4>Canva</h4>
-          <p>Social posts, creatives, banners, presentations & visual content.</p>
-        </div>
-        <!-- Google Search Console (using magnifying glass chart icon) -->
-        <div class="tool-card ai-glow clickable">
-          <div class="tool-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
-          <h4>Google Search Console</h4>
-          <p>Search performance, clicks, impressions, keyword queries, indexing.</p>
-        </div>
-        <!-- Google Analytics -->
-        <div class="tool-card ai-glow clickable">
-          <div class="tool-icon"><i class="fas fa-chart-line"></i></div>
-          <h4>Google Analytics</h4>
-          <p>GA4 traffic analysis, user behaviour, engagement & marketing performance.</p>
-        </div>
+    <!-- Value Strip -->
+    <section class="value-strip container reveal">
+      <div class="value-item">
+        <span class="value-icon">◆</span>
+        <div><h3>Data-Driven</h3><p>Every decision backed by analytics and insight.</p></div>
+      </div>
+      <div class="value-item">
+        <span class="value-icon">◆</span>
+        <div><h3>AI-Powered</h3><p>Smart automation blended with human creativity.</p></div>
+      </div>
+      <div class="value-item">
+        <span class="value-icon">◆</span>
+        <div><h3>Brand-Focused</h3><p>Building presence that converts and lasts.</p></div>
       </div>
     </section>
+  </main>
 
-    <!-- CLIENT WORK & PROJECTS -->
-    <section class="projects-section">
-      <h2>Client Work & Projects</h2>
-      <div class="project-showcase ai-glow clickable">
-        <p>
-          <i class="fas fa-briefcase"></i>
-          <span>
-            A showcase of my digital marketing projects, where I apply my skills in campaign planning, SEO, website development, social media marketing, and content creation to solve real business challenges and support brand growth.
-          </span>
-        </p>
-        <!-- extra visual pulse -->
-        <div style="display: flex; gap: 1.2rem; margin-top: 1.4rem; flex-wrap: wrap;">
-          <span style="background: #d9ecff; padding: 0.4rem 1rem; border-radius: 30px; font-size:0.9rem;"><i class="fas fa-chart-simple" style="margin-right:6px;"></i> SEO</span>
-          <span style="background: #d9ecff; padding: 0.4rem 1rem; border-radius: 30px; font-size:0.9rem;"><i class="fas fa-rectangle-ad" style="margin-right:6px;"></i> Paid Ads</span>
-          <span style="background: #d9ecff; padding: 0.4rem 1rem; border-radius: 30px; font-size:0.9rem;"><i class="fas fa-pen-fancy" style="margin-right:6px;"></i> Content</span>
-          <span style="background: #d9ecff; padding: 0.4rem 1rem; border-radius: 30px; font-size:0.9rem;"><i class="fas fa-code" style="margin-right:6px;"></i> Web dev</span>
-        </div>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark small">SP</span>
+        <p>Turning Ideas Into Digital Growth.</p>
       </div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="toolkit.html">Toolkit</a></li>
+        <li><a href="projects.html">Projects</a></li>
+      </ul>
+      <p class="copyright">© <span id="year"></span> Sapna Pareek. All rights reserved.</p>
+    </div>
+  </footer>
 
-      <!-- final CTA -->
-      <div style="text-align: center; margin-top: 2.8rem;">
-        <a href="#" class="cta-button ai-glow clickable">
-          <i class="fas fa-paper-plane"></i> Let’s connect
-        </a>
-      </div>
-    </section>
-  </div>
-  <!-- small note: all hover effects apply "AI click" feel: glow, scale, drop-shadow -->
+  <script src="js/script.js"></script>
 </body>
 </html>
