@@ -804,7 +804,7 @@
     .projects-empty-inner p { color: var(--muted); font-size: 0.98rem; }
 
     /* ============================================================
-       FOOTER — contact CTA + closing line (NO nav links)
+       FOOTER — CTA + closing line (triggers popup)
        ============================================================ */
     .footer {
       position: relative;
@@ -881,41 +881,7 @@
       align-items: center;
     }
 
-    .footer-contact-info {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-      justify-content: center;
-      margin-top: 26px;
-      font-size: 0.92rem;
-      color: var(--ink-soft);
-    }
-
-    .footer-contact-info a,
-    .footer-contact-info span {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--ink-soft);
-      font-weight: 500;
-      transition: color var(--transition);
-    }
-
-    .footer-contact-info a:hover { color: var(--blue-700); }
-
-    .footer-contact-info svg {
-      width: 18px;
-      height: 18px;
-      color: var(--blue-500);
-      flex-shrink: 0;
-      transition: transform var(--transition);
-    }
-
-    .footer-contact-info a:hover svg {
-      transform: scale(1.15) rotate(-4deg);
-    }
-
-    /* Footer bottom — closing line + brand + copyright */
+    /* Footer bottom — closing button + copyright */
     .footer-inner {
       max-width: 1200px;
       margin: 0 auto;
@@ -923,39 +889,45 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       text-align: center;
     }
 
-    .footer-closing {
-      font-family: var(--font-head);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--blue-700);
-      padding: 8px 0 0;
-      letter-spacing: -0.01em;
+    .footer-closing-btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      padding: 14px 28px;
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--blue-700);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(30, 144, 255, 0.3);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-sm);
     }
 
-    .footer-closing::before,
-    .footer-closing::after {
+    .footer-closing-btn:hover {
+      background: linear-gradient(135deg, #004aad, #1e90ff);
+      color: white;
+      border-color: transparent;
+      transform: translateY(-3px);
+      box-shadow: 0 16px 30px -10px rgba(30, 144, 255, 0.75);
+    }
+
+    .footer-closing-btn:hover::before,
+    .footer-closing-btn:hover::after { background: white; }
+
+    .footer-closing-btn::before,
+    .footer-closing-btn::after {
       content: '';
-      width: 40px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--blue-400), transparent);
-    }
-
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      justify-content: center;
-    }
-    .footer-brand p {
-      font-size: 0.9rem;
-      color: var(--muted);
+      width: 24px;
+      height: 1.5px;
+      background: var(--blue-400);
+      transition: background var(--transition);
     }
 
     .copyright {
@@ -965,6 +937,153 @@
       border-top: 1px solid var(--line);
       width: 100%;
       margin-top: 4px;
+    }
+
+    /* ============================================================
+       THANK YOU POPUP MODAL
+       ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 18, 32, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      position: relative;
+      max-width: 480px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(30, 144, 255, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 44px 36px 36px;
+      box-shadow:
+        0 40px 80px -20px rgba(0, 60, 140, 0.45),
+        0 0 0 1px rgba(30, 144, 255, 0.1);
+      text-align: center;
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+
+    .modal-overlay.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(30, 144, 255, 0.3);
+      animation: ringRotate 30s linear infinite;
+      pointer-events: none;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(30, 144, 255, 0.08);
+      border: 1px solid rgba(30, 144, 255, 0.2);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: var(--blue-700);
+      font-size: 1.2rem;
+      line-height: 1;
+      transition: all var(--transition);
+      font-family: Arial, sans-serif;
+      z-index: 2;
+    }
+
+    .modal-close:hover {
+      background: var(--blue-500);
+      color: white;
+      border-color: var(--blue-500);
+      transform: rotate(90deg);
+    }
+
+    .modal-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 22px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #004aad, #1e90ff);
+      box-shadow:
+        0 0 0 8px rgba(30, 144, 255, 0.1),
+        0 16px 34px -10px rgba(30, 144, 255, 0.7);
+      animation: badgeFloat 4s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+    }
+
+    .modal-icon svg {
+      width: 36px;
+      height: 36px;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7));
+    }
+
+    .modal h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      color: var(--ink);
+      position: relative;
+      z-index: 1;
+    }
+
+    .modal p {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .modal p.modal-signature {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--blue-700);
+      margin-top: 16px;
+    }
+
+    .modal-actions {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Prevent background scroll when modal is open */
+    body.modal-open {
+      overflow: hidden;
     }
 
     /* ---------- SCROLL REVEAL ---------- */
@@ -1042,10 +1161,14 @@
 
       .footer-cta { padding: 48px 18px 36px; }
       .footer-cta-inner { padding: 32px 20px; border-radius: var(--radius-md); }
-      .footer-contact-info { flex-direction: column; gap: 12px; }
-      .footer-closing { font-size: 0.95rem; }
-      .footer-closing::before,
-      .footer-closing::after { width: 24px; }
+      .footer-closing-btn { font-size: 0.9rem; padding: 12px 22px; }
+      .footer-closing-btn::before,
+      .footer-closing-btn::after { width: 16px; }
+
+      .modal { padding: 36px 24px 28px; }
+      .modal-icon { width: 60px; height: 60px; border-radius: 18px; }
+      .modal-icon svg { width: 30px; height: 30px; }
+      .modal h3 { font-size: 1.3rem; }
     }
     @media (max-width: 420px) {
       .logo-text { display: none; }
@@ -1065,7 +1188,8 @@
       .orb, .pulse-dot, .eyebrow .dot,
       .world-ring, .world-core, .click-cursor, .click-ripple,
       .ai-node, .spark, .click-label,
-      .about-hero-card::before, .about-badge { animation: none; }
+      .about-hero-card::before, .about-badge,
+      .modal::before, .modal-icon { animation: none; }
       .ai-world, .tool-card { transform: none !important; }
       .btn-primary::before, .btn-secondary::before { display: none; }
     }
@@ -1233,6 +1357,7 @@
       </div>
 
       <div class="toolkit-grid">
+        <!-- 1. Google Ads -->
         <article class="tool-card reveal">
           <div class="tool-logo">
             <img src="https://cdn.simpleicons.org/googleads/4285F4" alt="Google Ads official logo" loading="lazy" />
@@ -1241,6 +1366,7 @@
           <p>I use Google Ads to create search campaigns, research keywords, set audience targeting, and manage paid advertising campaigns to generate leads and traffic.</p>
         </article>
 
+        <!-- 2. Meta Ads -->
         <article class="tool-card reveal">
           <div class="tool-logo">
             <img src="https://cdn.simpleicons.org/meta/0668E1" alt="Meta official logo" loading="lazy" />
@@ -1249,6 +1375,7 @@
           <p>I use Meta Ads Manager to plan and create Facebook and Instagram ad campaigns, define target audiences, and monitor campaign performance.</p>
         </article>
 
+        <!-- 3. WordPress -->
         <article class="tool-card reveal">
           <div class="tool-logo">
             <img src="https://cdn.simpleicons.org/wordpress/21759B" alt="WordPress official logo" loading="lazy" />
@@ -1257,6 +1384,7 @@
           <p>I use WordPress to create and manage websites, design web pages, publish blogs, and build landing pages.</p>
         </article>
 
+        <!-- 4. Canva -->
         <article class="tool-card reveal">
           <div class="tool-logo">
             <svg viewBox="0 0 100 100" role="img" aria-label="Canva official logo" xmlns="http://www.w3.org/2000/svg">
@@ -1280,6 +1408,7 @@
           <p>I use Canva to design social media posts, marketing creatives, promotional banners, presentations, and other visual content.</p>
         </article>
 
+        <!-- 5. Google Search Console -->
         <article class="tool-card reveal">
           <div class="tool-logo">
             <img src="https://cdn.simpleicons.org/googlesearchconsole/458CF5" alt="Google Search Console official logo" loading="lazy" />
@@ -1288,12 +1417,44 @@
           <p>I use Google Search Console to monitor website search performance, analyse clicks and impressions, track keyword queries, and identify indexing issues.</p>
         </article>
 
+        <!-- 6. Google Analytics 4 -->
         <article class="tool-card reveal">
           <div class="tool-logo">
             <img src="https://cdn.simpleicons.org/googleanalytics/E37400" alt="Google Analytics official logo" loading="lazy" />
           </div>
           <h3>Google Analytics 4</h3>
           <p>I use Google Analytics 4 to analyse website traffic, understand user behaviour, track engagement, and measure marketing performance.</p>
+        </article>
+
+        <!-- 7. Google Keyword Planner (inline SVG — reliable) -->
+        <article class="tool-card reveal">
+          <div class="tool-logo">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Google Keyword Planner logo" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="84" height="84" rx="20" fill="#4285F4"/>
+              <rect x="22" y="34" width="56" height="8" rx="4" fill="#ffffff"/>
+              <rect x="22" y="50" width="44" height="8" rx="4" fill="#ffffff" opacity="0.85"/>
+              <rect x="22" y="66" width="34" height="8" rx="4" fill="#ffffff" opacity="0.7"/>
+              <circle cx="76" cy="70" r="14" fill="#ffffff"/>
+              <circle cx="76" cy="70" r="9" fill="#34A853"/>
+              <line x1="84" y1="78" x2="92" y2="86" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Google Keyword Planner</h3>
+          <p>I use Google Keyword Planner to research keywords, analyse search volumes, and identify relevant keywords for SEO and paid campaigns.</p>
+        </article>
+
+        <!-- 8. Google Tag Manager (inline SVG — reliable) -->
+        <article class="tool-card reveal">
+          <div class="tool-logo">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Google Tag Manager logo" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="84" height="84" rx="20" fill="#4285F4"/>
+              <path d="M50 22 L78 50 L50 78 L22 50 Z" fill="#ffffff"/>
+              <path d="M50 34 L66 50 L50 66 L34 50 Z" fill="#4285F4"/>
+              <circle cx="50" cy="50" r="6" fill="#34A853"/>
+            </svg>
+          </div>
+          <h3>Google Tag Manager</h3>
+          <p>I use Google Tag Manager to set up and manage website tracking tags and monitor marketing conversions.</p>
         </article>
       </div>
     </section>
@@ -1325,52 +1486,65 @@
           Have a brand, campaign, or idea in mind? I'd love to hear about it.
         </p>
         <div class="footer-cta-actions">
-          <a href="mailto:sapnapreek19@gmail.com" class="btn btn-primary">
+          <a href="mailto:hello@sapnapareek.com" class="btn btn-primary">
             Email Me <span aria-hidden="true">→</span>
           </a>
           <a href="https://linkedin.com/in/sapnapareek" class="btn btn-secondary" target="_blank" rel="noopener">
             Connect on LinkedIn
           </a>
         </div>
-        <div class="footer-contact-info">
-          <a href="mailto:sapnapareek19@gmail.com">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-              <polyline points="22,6 12,13 2,6"/>
-            </svg>
-            hello@sapnapareek.com
-          </a>
-          <a href="https://linkedin.com/in/sapnapareek" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
-            </svg>
-            linkedin.com/in/sapnapareek
-          </a>
-          <span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-            Available worldwide · Remote
-          </span>
-        </div>
       </div>
     </div>
 
-    <!-- Footer closing line — you're all caught up -->
+    <!-- Footer closing button — opens popup -->
     <div class="footer-inner">
-      <p class="footer-closing">You're all caught up — let's connect</p>
-      <div class="footer-brand">
-        <span class="logo-mark">SP</span>
-        <p>Turning Ideas Into Digital Growth.</p>
-      </div>
+      <button class="footer-closing-btn" id="openThankYou" type="button">
+        You're all caught up — let's connect
+      </button>
       <p class="copyright">© <span id="year"></span> Sapna Pareek. All rights reserved.</p>
     </div>
   </footer>
 
+  <!-- ============================ THANK YOU POPUP ============================ -->
+  <div class="modal-overlay" id="thankYouModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Close popup">×</button>
+
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"
+                fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <h3 id="modalTitle">You're all caught up — thank you!</h3>
+      <p>Thanks for taking the time to explore my portfolio. I'd love to connect and hear about your brand, campaign, or idea.</p>
+      <p class="modal-signature">Let's build something amazing together. ✦</p>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="closeModalBtn" type="button">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
+
+      /* ============================================================
+         FORCE HOME ON EVERY RELOAD
+         Clear any hash so the page always starts at Home section
+         ============================================================ */
+      if (window.location.hash && window.location.hash !== '#home') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      // Always scroll to top on reload (overrides browser's scroll restoration)
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      window.scrollTo(0, 0);
 
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -1450,14 +1624,8 @@
       setupScrollSpy();
 
       function handleInitialHash() {
-        const hash = (window.location.hash || '').replace('#', '');
-        if (hash && sections.includes(hash)) {
-          requestAnimationFrame(function () {
-            setTimeout(function () { scrollToSection(hash); }, 60);
-          });
-        } else {
-          updateActiveNav('home');
-        }
+        // Always start at home — no hash-based navigation on load
+        updateActiveNav('home');
       }
       handleInitialHash();
 
@@ -1492,6 +1660,49 @@
         });
       }
 
+      /* ============================================================
+         THANK YOU POPUP MODAL
+         ============================================================ */
+      const openBtn = document.getElementById('openThankYou');
+      const closeBtn = document.getElementById('closeModal');
+      const closeBtnFooter = document.getElementById('closeModalBtn');
+      const modal = document.getElementById('thankYouModal');
+
+      function openModal() {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        if (openBtn) openBtn.focus();
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (closeBtnFooter) closeBtnFooter.addEventListener('click', closeModal);
+
+      // Close on overlay click (but not modal content click)
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+
+      // Close on Escape key
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+          closeModal();
+        }
+      });
+
+      /* ============================================================
+         SCROLL REVEAL
+         ============================================================ */
       const revealEls = document.querySelectorAll('.reveal');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1511,7 +1722,9 @@
         revealEls.forEach(function (el) { el.classList.add('in-view'); });
       }
 
-      /* ---------- NETWORK PARTICLE BACKGROUND ---------- */
+      /* ============================================================
+         NETWORK PARTICLE BACKGROUND
+         ============================================================ */
       const canvas = document.getElementById('networkCanvas');
       if (!canvas || reduceMotion) return;
 
