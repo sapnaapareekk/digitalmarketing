@@ -1,9 +1,8 @@
 /* ============================================================
    SAPNA PAREEK — DIGITAL MARKETING PORTFOLIO
-   Shared stylesheet for index / about / toolkit / projects
+   Shared CSS for all 4 sections (Home / About / Toolkit / Projects)
    ============================================================ */
 
-/* ---------- RESET & BASE ---------- */
 *, *::before, *::after {
   margin: 0;
   padding: 0;
@@ -63,7 +62,7 @@ ul { list-style: none; }
   padding: 0 24px;
 }
 
-/* ---------- BACKGROUND ---------- */
+/* ---------- BACKGROUND LAYERS ---------- */
 #networkCanvas {
   position: fixed;
   inset: 0;
@@ -165,6 +164,7 @@ p { color: var(--ink-soft); }
   font-size: 1.05rem;
   color: var(--ink);
   letter-spacing: -0.01em;
+  cursor: pointer;
 }
 
 .logo-mark {
@@ -194,6 +194,10 @@ p { color: var(--ink-soft); }
   color: var(--ink-soft);
   border-radius: 10px;
   transition: color var(--transition), background var(--transition);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
 }
 
 .nav-link::after {
@@ -284,26 +288,22 @@ p { color: var(--ink-soft); }
   box-shadow: var(--shadow-sm);
 }
 
-/* ---------- PAGE HEADER (inner pages) ---------- */
-.page-header {
-  padding: 70px 24px 40px;
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.page-header h1 { margin-bottom: 14px; }
-
-.page-lead {
-  font-size: 1.05rem;
-  color: var(--muted);
-  max-width: 620px;
-  margin: 0 auto;
-}
-
 /* ============================================================
-   HOME PAGE
+   PAGE SECTIONS — only ONE visible at a time
    ============================================================ */
+.page-section {
+  display: none;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.page-section.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- HOME ---------- */
 .hero {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -347,7 +347,6 @@ p { color: var(--ink-soft); }
   margin-bottom: 2px;
 }
 
-/* Creative AI World visual */
 .hero-visual {
   position: relative;
   display: grid;
@@ -587,7 +586,6 @@ p { color: var(--ink-soft); }
 .ai-world:hover .world-core { animation-duration: 1.2s; }
 .ai-world:hover .click-cursor { animation-duration: 1.2s; }
 
-/* Value strip */
 .value-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -625,9 +623,23 @@ p { color: var(--ink-soft); }
 .value-item h3 { font-size: 1rem; margin-bottom: 4px; }
 .value-item p { font-size: 0.88rem; color: var(--muted); }
 
-/* ============================================================
-   ABOUT PAGE
-   ============================================================ */
+/* ---------- ABOUT ---------- */
+.page-header {
+  padding: 70px 24px 40px;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.page-header h1 { margin-bottom: 14px; }
+
+.page-lead {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 620px;
+  margin: 0 auto;
+}
+
 .about-grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -734,9 +746,7 @@ p { color: var(--ink-soft); }
 
 .about-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 
-/* ============================================================
-   TOOLKIT PAGE
-   ============================================================ */
+/* ---------- TOOLKIT ---------- */
 .toolkit-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -810,9 +820,7 @@ p { color: var(--ink-soft); }
   z-index: 1;
 }
 
-/* ============================================================
-   PROJECTS PAGE
-   ============================================================ */
+/* ---------- PROJECTS ---------- */
 .projects-empty {
   max-width: 720px;
   margin: 0 auto;
@@ -848,9 +856,7 @@ p { color: var(--ink-soft); }
 .projects-empty-inner h2 { font-size: 1.4rem; margin-bottom: 10px; }
 .projects-empty-inner p { color: var(--muted); font-size: 0.98rem; }
 
-/* ============================================================
-   FOOTER
-   ============================================================ */
+/* ---------- FOOTER ---------- */
 .footer {
   background: linear-gradient(180deg, transparent, rgba(217, 236, 255, 0.4));
   border-top: 1px solid var(--line);
@@ -881,6 +887,7 @@ p { color: var(--ink-soft); }
   font-weight: 500;
   position: relative;
   transition: color var(--transition);
+  cursor: pointer;
 }
 
 .footer-links a::after {
@@ -920,9 +927,7 @@ p { color: var(--ink-soft); }
   transform: translateY(0);
 }
 
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
+/* ---------- RESPONSIVE ---------- */
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; gap: 60px; padding: 60px 24px; }
   .hero-visual { min-height: 380px; }
@@ -988,7 +993,6 @@ p { color: var(--ink-soft); }
   .ai-node { display: none; }
 }
 
-/* ---------- REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
