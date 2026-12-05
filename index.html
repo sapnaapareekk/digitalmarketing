@@ -186,16 +186,15 @@
     }
 
     /* ============================================================
-       ALL SECTIONS ARE STACKED VERTICALLY — NO HIDING!
-       Home page shows Home + About + Toolkit + Projects
+       ALL SECTIONS STACKED — nothing hidden
        ============================================================ */
     .page-section {
       display: block;
-      padding: 40px 0;
+      padding: 60px 0;
       scroll-margin-top: 90px;
       position: relative;
     }
-    .page-section::before {
+    .page-section + .page-section::before {
       content: '';
       display: block;
       height: 1px;
@@ -203,13 +202,12 @@
       margin: 0 auto 60px;
       max-width: 1200px;
     }
-    .page-section:first-of-type::before { display: none; }
 
     /* ---------- HOME ---------- */
     .hero {
       display: grid; grid-template-columns: 1.15fr 0.85fr;
       gap: 60px; align-items: center;
-      padding: 60px 24px 40px;
+      padding: 30px 24px 40px;
     }
     .hero-content h1 { margin: 12px 0 20px; }
     .hero-sub {
@@ -392,7 +390,7 @@
 
     .value-strip {
       display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 24px; padding: 40px 24px 40px;
+      gap: 24px; padding: 40px 24px 20px;
     }
     .value-item {
       display: flex; gap: 16px; padding: 24px;
@@ -416,7 +414,7 @@
 
     /* ---------- PAGE HEADERS ---------- */
     .page-header {
-      padding: 40px 24px 40px;
+      padding: 20px 24px 40px;
       text-align: center; max-width: 800px; margin: 0 auto;
     }
     .page-header h1 { margin-bottom: 14px; }
@@ -429,7 +427,7 @@
     .about-grid {
       display: grid; grid-template-columns: 0.9fr 1.1fr;
       gap: 60px; align-items: center;
-      padding: 20px 24px 60px; max-width: 1200px; margin: 0 auto;
+      padding: 0 24px 40px; max-width: 1200px; margin: 0 auto;
     }
     .about-photo {
       position: relative; max-width: 420px; margin: 0 auto; width: 100%;
@@ -501,7 +499,7 @@
     .toolkit-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px; padding: 20px 24px 60px;
+      gap: 24px; padding: 0 24px 40px;
       max-width: 1200px; margin: 0 auto;
     }
     .tool-card {
@@ -552,7 +550,7 @@
     /* ---------- PROJECTS ---------- */
     .projects-empty {
       max-width: 720px; margin: 0 auto;
-      padding: 20px 24px 60px; text-align: center;
+      padding: 0 24px 40px; text-align: center;
     }
     .projects-empty-inner {
       padding: 56px 36px;
@@ -622,7 +620,7 @@
 
     /* ---------- RESPONSIVE ---------- */
     @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; gap: 60px; padding: 40px 24px; }
+      .hero { grid-template-columns: 1fr; gap: 60px; padding: 20px 24px 40px; }
       .hero-visual { min-height: 380px; }
       .about-grid { grid-template-columns: 1fr; gap: 44px; }
       .about-photo { max-width: 340px; }
@@ -662,13 +660,14 @@
       .hero-cta .btn { padding: 12px 22px; font-size: 0.92rem; }
       .toolkit-grid { grid-template-columns: 1fr; gap: 18px; }
       .tool-logo img, .tool-logo svg { height: 46px; }
-      .page-header { padding: 30px 18px 30px; }
+      .page-header { padding: 20px 18px 30px; }
       .footer { padding: 36px 0 26px; }
       .ai-node { font-size: 0.65rem; padding: 5px 10px; }
       .ai-node-1 { top: 2%; left: 0; }
       .ai-node-2 { top: 6%; right: -2%; }
       .ai-node-3 { bottom: 8%; left: -2%; }
       .ai-node-4 { bottom: 2%; right: 0; }
+      .page-section { padding: 40px 0; }
     }
     @media (max-width: 420px) {
       .logo-text { display: none; }
@@ -713,7 +712,7 @@
   </header>
 
   <main>
-    <!-- ============================ HOME (TOP OF PAGE) ============================ -->
+    <!-- ============================ HOME SECTION ============================ -->
     <section id="home" class="page-section">
       <div class="hero container">
         <div class="hero-content reveal">
@@ -791,7 +790,7 @@
       </div>
     </section>
 
-    <!-- ============================ ABOUT (SCROLLED INTO VIEW) ============================ -->
+    <!-- ============================ ABOUT SECTION ============================ -->
     <section id="about" class="page-section">
       <div class="page-header reveal">
         <span class="eyebrow"><span class="dot"></span> About Me</span>
@@ -834,7 +833,7 @@
       </div>
     </section>
 
-    <!-- ============================ TOOLKIT (SCROLLED INTO VIEW) ============================ -->
+    <!-- ============================ TOOLKIT SECTION ============================ -->
     <section id="toolkit" class="page-section">
       <div class="page-header reveal">
         <span class="eyebrow"><span class="dot"></span> Skills & Tools</span>
@@ -908,7 +907,7 @@
       </div>
     </section>
 
-    <!-- ============================ PROJECTS (SCROLLED INTO VIEW) ============================ -->
+    <!-- ============================ PROJECTS SECTION ============================ -->
     <section id="projects" class="page-section">
       <div class="page-header reveal">
         <span class="eyebrow"><span class="dot"></span> Portfolio</span>
@@ -951,47 +950,34 @@
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
       /* ============================================================
-         CORE BEHAVIOUR
-         - All 4 sections are ALWAYS in the DOM and visible.
-         - Clicking a nav link SMOOTH-SCROLLS to that section.
-         - Clicking "Home" scrolls to the very top where Home is.
-         - Active state on the nav updates as you scroll.
+         SMOOTH SCROLL — every [data-scroll] element scrolls to its section
          ============================================================ */
-
       const sections = ['home', 'about', 'toolkit', 'projects'];
 
-      /* ---------- SMOOTH SCROLL TO SECTION ---------- */
       function scrollToSection(id) {
         const target = document.getElementById(id);
         if (!target) return;
 
-        // Smooth scroll with the sticky header accounted for
         const headerOffset = 80;
         const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
         const offsetPosition = elementPosition - headerOffset;
 
         window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
 
-        // Update URL hash so links are shareable
         if (window.location.hash !== '#' + id) {
           history.pushState(null, '', '#' + id);
         }
 
-        // Update active nav link immediately
         updateActiveNav(id);
-
-        // Close mobile menu
         closeMobileMenu();
       }
 
-      /* ---------- UPDATE ACTIVE NAV BASED ON VISIBLE SECTION ---------- */
       function updateActiveNav(activeId) {
         document.querySelectorAll('.nav-link').forEach(function (link) {
           link.classList.toggle('active', link.getAttribute('data-scroll') === activeId);
         });
       }
 
-      /* ---------- CLOSE MOBILE MENU ---------- */
       function closeMobileMenu() {
         const navList = document.querySelector('.nav-list');
         const hamburger = document.querySelector('.hamburger');
@@ -1002,20 +988,17 @@
         }
       }
 
-      /* ---------- BIND ALL [data-scroll] CLICKS ---------- */
-      // Event delegation — works for every link/button with data-scroll
+      /* ---------- BIND ALL data-scroll CLICKS ---------- */
       document.addEventListener('click', function (e) {
         const trigger = e.target.closest('[data-scroll]');
         if (!trigger) return;
-
         const id = trigger.getAttribute('data-scroll');
         if (!id) return;
-
         e.preventDefault();
         scrollToSection(id);
       });
 
-      /* ---------- SCROLL SPY — update active nav as user scrolls ---------- */
+      /* ---------- SCROLL SPY ---------- */
       function setupScrollSpy() {
         const sectionEls = sections
           .map(function (id) { return document.getElementById(id); })
@@ -1025,7 +1008,6 @@
 
         const io = new IntersectionObserver(
           function (entries) {
-            // Pick the most visible section
             let best = null;
             entries.forEach(function (entry) {
               if (entry.isIntersecting) {
@@ -1046,11 +1028,10 @@
       }
       setupScrollSpy();
 
-      /* ---------- HANDLE INITIAL HASH (e.g. /#about) ---------- */
+      /* ---------- INITIAL HASH ---------- */
       function handleInitialHash() {
         const hash = (window.location.hash || '').replace('#', '');
         if (hash && sections.includes(hash)) {
-          // Wait a tick so the layout is ready, then scroll
           requestAnimationFrame(function () {
             setTimeout(function () { scrollToSection(hash); }, 60);
           });
