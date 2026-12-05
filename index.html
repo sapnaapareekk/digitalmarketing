@@ -67,9 +67,7 @@
       padding: 0 24px;
     }
 
-    /* ============================================================
-       BACKGROUND LAYERS
-       ============================================================ */
+    /* ---------- BACKGROUND LAYERS ---------- */
     #networkCanvas {
       position: fixed;
       inset: 0;
@@ -91,9 +89,7 @@
         linear-gradient(180deg, #ffffff 0%, #f6faff 100%);
     }
 
-    /* ============================================================
-       TYPOGRAPHY
-       ============================================================ */
+    /* ---------- TYPOGRAPHY ---------- */
     h1, h2, h3, h4 {
       font-family: var(--font-head);
       font-weight: 700;
@@ -145,9 +141,7 @@
       50%      { box-shadow: 0 0 0 7px rgba(30, 144, 255, 0.05); }
     }
 
-    /* ============================================================
-       NAVIGATION
-       ============================================================ */
+    /* ---------- NAVIGATION ---------- */
     .nav-wrapper {
       position: sticky;
       top: 0;
@@ -255,9 +249,7 @@
     .hamburger.active span:nth-child(2) { opacity: 0; }
     .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    /* ============================================================
-       BUTTONS
-       ============================================================ */
+    /* ---------- BUTTONS ---------- */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -301,9 +293,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* ============================================================
-       PAGE SECTIONS (SPA)
-       ============================================================ */
+    /* ---------- PAGE SECTIONS (SPA) ---------- */
     .page-section {
       display: none;
       animation: fadeIn 0.5s ease forwards;
@@ -316,9 +306,7 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* ============================================================
-       HOME PAGE
-       ============================================================ */
+    /* ---------- HOME PAGE ---------- */
     .hero {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -543,9 +531,7 @@
     .value-item h3 { font-size: 1rem; margin-bottom: 4px; }
     .value-item p { font-size: 0.88rem; color: var(--muted); }
 
-    /* ============================================================
-       PAGE HEADER (inner pages)
-       ============================================================ */
+    /* ---------- PAGE HEADER (inner pages) ---------- */
     .page-header {
       padding: 70px 24px 40px;
       text-align: center;
@@ -562,9 +548,7 @@
       margin: 0 auto;
     }
 
-    /* ============================================================
-       ABOUT PAGE
-       ============================================================ */
+    /* ---------- ABOUT PAGE ---------- */
     .about-grid {
       display: grid;
       grid-template-columns: 0.9fr 1.1fr;
@@ -687,9 +671,7 @@
       margin-top: 30px;
     }
 
-    /* ============================================================
-       TOOLKIT PAGE
-       ============================================================ */
+    /* ---------- TOOLKIT PAGE ---------- */
     .toolkit-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -766,9 +748,7 @@
       z-index: 1;
     }
 
-    /* ============================================================
-       PROJECTS PAGE
-       ============================================================ */
+    /* ---------- PROJECTS PAGE ---------- */
     .projects-empty {
       max-width: 720px;
       margin: 0 auto;
@@ -811,9 +791,7 @@
       font-size: 0.98rem;
     }
 
-    /* ============================================================
-       FOOTER
-       ============================================================ */
+    /* ---------- FOOTER ---------- */
     .footer {
       background: linear-gradient(180deg, transparent, rgba(217, 236, 255, 0.4));
       border-top: 1px solid var(--line);
@@ -871,9 +849,7 @@
       margin-top: 4px;
     }
 
-    /* ============================================================
-       SCROLL REVEAL
-       ============================================================ */
+    /* ---------- SCROLL REVEAL ---------- */
     .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -886,9 +862,7 @@
       transform: translateY(0);
     }
 
-    /* ============================================================
-       RESPONSIVE
-       ============================================================ */
+    /* ---------- RESPONSIVE ---------- */
     @media (max-width: 960px) {
       .hero {
         grid-template-columns: 1fr;
@@ -958,9 +932,7 @@
       .hero-card { padding: 20px; }
     }
 
-    /* ============================================================
-       REDUCED MOTION
-       ============================================================ */
+    /* ---------- REDUCED MOTION ---------- */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.001ms !important;
@@ -1198,9 +1170,12 @@
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      /* ---------- PAGE SWITCHING (hash-based) ---------- */
+      /* ---------- DOM REFERENCES ---------- */
       const sections = document.querySelectorAll('.page-section');
       const navLinks = document.querySelectorAll('.nav-link');
+      const hamburger = document.querySelector('.hamburger');
+      const navList = document.querySelector('.nav-list');
+
       const pageTitles = {
         home: 'Sapna Pareek | Digital Marketing Portfolio',
         about: 'About Me | Sapna Pareek',
@@ -1208,33 +1183,46 @@
         projects: 'Client Work & Projects | Sapna Pareek'
       };
 
+      /* ---------- PAGE SWITCHING ---------- */
       function showPage(pageId) {
+        // Hide all sections
         sections.forEach((s) => s.classList.remove('active'));
+
+        // Show target
         const target = document.getElementById('page-' + pageId);
         if (target) {
           target.classList.add('active');
           window.scrollTo({ top: 0, behavior: 'smooth' });
-          const reveals = target.querySelectorAll('.reveal');
-          reveals.forEach((el) => {
+
+          // Re-trigger reveal animations inside the target
+          target.querySelectorAll('.reveal').forEach((el) => {
             el.classList.remove('in-view');
             requestAnimationFrame(() => {
               requestAnimationFrame(() => el.classList.add('in-view'));
             });
           });
         }
+
+        // Update active nav
         navLinks.forEach((link) => {
           link.classList.toggle('active', link.dataset.page === pageId);
         });
+
         // Close mobile menu
         if (navList && hamburger) {
           navList.classList.remove('open');
           hamburger.classList.remove('active');
           hamburger.setAttribute('aria-expanded', 'false');
         }
+
+        // Update title & URL hash
         document.title = pageTitles[pageId] || pageTitles.home;
+        if (window.location.hash !== '#' + pageId) {
+          history.replaceState(null, '', '#' + pageId);
+        }
       }
 
-      // All clickable page triggers (nav, footer, CTA buttons)
+      // Bind all data-page triggers (nav, footer, CTA buttons, logo)
       const pageTriggers = document.querySelectorAll('[data-page]');
       pageTriggers.forEach((el) => {
         el.addEventListener('click', (e) => {
@@ -1246,7 +1234,7 @@
         });
       });
 
-      // Hash-based routing (so #about works as a real link)
+      // Hash-based deep linking (so #about works as a real URL)
       function handleHash() {
         const hash = window.location.hash.replace('#', '') || 'home';
         if (['home', 'about', 'toolkit', 'projects'].includes(hash)) {
@@ -1260,9 +1248,6 @@
       handleHash();
 
       /* ---------- MOBILE NAV ---------- */
-      const hamburger = document.querySelector('.hamburger');
-      const navList = document.querySelector('.nav-list');
-
       if (hamburger && navList) {
         hamburger.addEventListener('click', () => {
           const isOpen = navList.classList.toggle('open');
