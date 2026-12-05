@@ -15,7 +15,7 @@
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --blue-50: #eef6ff;
+      --blue-50:  #eef6ff;
       --blue-100: #d9ecff;
       --blue-200: #b6d8ff;
       --blue-400: #4aa8ff;
@@ -23,12 +23,12 @@
       --blue-600: #0066cc;
       --blue-700: #004aad;
       --blue-900: #003c8f;
-      --ink: #0b1220;
+      --ink:      #0b1220;
       --ink-soft: #1a2a44;
-      --muted: #5a6b82;
-      --line: rgba(0, 102, 204, 0.15);
-      --white: #ffffff;
-      --bg: #f6faff;
+      --muted:    #5a6b82;
+      --line:     rgba(0, 102, 204, 0.15);
+      --white:    #ffffff;
+      --bg:       #f6faff;
       --radius-lg: 24px;
       --radius-md: 16px;
       --radius-sm: 10px;
@@ -74,7 +74,7 @@
       width: 100%;
       height: 100%;
       z-index: -2;
-      opacity: 0.65;
+      opacity: 0.6;
       pointer-events: none;
     }
 
@@ -293,7 +293,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* ---------- PAGE SECTIONS (SPA) ---------- */
+    /* ---------- PAGE SECTIONS (multi-section) ---------- */
     .page-section {
       display: none;
       animation: fadeIn 0.5s ease forwards;
@@ -340,12 +340,7 @@
       max-width: 560px;
     }
 
-    .hero-stats li {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
+    .hero-stats li { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
     .hero-stats li span {
       display: block;
       font-family: var(--font-head);
@@ -355,9 +350,7 @@
       margin-bottom: 2px;
     }
 
-    /* ============================================================
-       CREATIVE AI VISUAL — "Clicking Into the AI World"
-       ============================================================ */
+    /* Creative AI World visual */
     .hero-visual {
       position: relative;
       display: grid;
@@ -372,14 +365,12 @@
       opacity: 0.5;
       pointer-events: none;
     }
-
     .orb-1 {
       width: 280px; height: 280px;
       background: radial-gradient(circle, #4aa8ff, transparent 70%);
       top: -30px; right: -20px;
       animation: floaty 8s ease-in-out infinite;
     }
-
     .orb-2 {
       width: 240px; height: 240px;
       background: radial-gradient(circle, #0066cc, transparent 70%);
@@ -403,7 +394,6 @@
       border-radius: 50%;
     }
 
-    /* Concentric AI rings */
     .world-ring {
       position: absolute;
       border-radius: 50%;
@@ -431,7 +421,6 @@
       to   { transform: rotate(360deg); }
     }
 
-    /* Pulsing portal core */
     .world-core {
       position: relative;
       width: 42%;
@@ -449,8 +438,14 @@
     }
 
     @keyframes corePulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 8px rgba(30,144,255,0.12), 0 0 40px 8px rgba(30,144,255,0.45), inset 0 0 30px rgba(255,255,255,0.3); }
-      50%      { transform: scale(1.05); box-shadow: 0 0 0 16px rgba(30,144,255,0.06), 0 0 60px 14px rgba(30,144,255,0.65), inset 0 0 36px rgba(255,255,255,0.45); }
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 8px rgba(30,144,255,0.12), 0 0 40px 8px rgba(30,144,255,0.45), inset 0 0 30px rgba(255,255,255,0.3);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 16px rgba(30,144,255,0.06), 0 0 60px 14px rgba(30,144,255,0.65), inset 0 0 36px rgba(255,255,255,0.45);
+      }
     }
 
     .world-core svg {
@@ -465,7 +460,6 @@
       50%      { opacity: 1; transform: scale(1.1) rotate(8deg); }
     }
 
-    /* Mouse cursor clicking on the AI world */
     .click-cursor {
       position: absolute;
       top: 22%;
@@ -485,7 +479,6 @@
       65%      { transform: translate(-10px, 6px) scale(1.02); }
     }
 
-    /* Ripple effect where the cursor clicks */
     .click-ripple {
       position: absolute;
       top: 30%;
@@ -507,16 +500,9 @@
       80%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); }
     }
 
-    .click-ripple-2 {
-      animation-delay: 0.4s;
-      border-color: rgba(74, 168, 255, 0.6);
-    }
-    .click-ripple-3 {
-      animation-delay: 0.8s;
-      border-color: rgba(182, 216, 255, 0.5);
-    }
+    .click-ripple-2 { animation-delay: 0.4s; border-color: rgba(74, 168, 255, 0.6); }
+    .click-ripple-3 { animation-delay: 0.8s; border-color: rgba(182, 216, 255, 0.5); }
 
-    /* Floating AI node chips around the world */
     .ai-node {
       position: absolute;
       display: inline-flex;
@@ -546,8 +532,8 @@
       box-shadow: 0 0 8px #1e90ff;
     }
 
-    .ai-node-1 { top: 6%; left: 4%;   animation-delay: 0s; }
-    .ai-node-2 { top: 10%; right: 2%; animation-delay: 1s; }
+    .ai-node-1 { top: 6%; left: 4%;    animation-delay: 0s; }
+    .ai-node-2 { top: 10%; right: 2%;  animation-delay: 1s; }
     .ai-node-3 { bottom: 12%; left: 0; animation-delay: 2s; }
     .ai-node-4 { bottom: 6%; right: 4%; animation-delay: 3s; }
 
@@ -556,7 +542,6 @@
       50%      { transform: translateY(-8px); }
     }
 
-    /* Small sparkles around the world */
     .spark {
       position: absolute;
       width: 6px; height: 6px;
@@ -566,18 +551,17 @@
       z-index: 3;
       animation: sparkTwinkle 3s ease-in-out infinite;
     }
-    .spark-1 { top: 20%; left: 12%; animation-delay: 0s; }
-    .spark-2 { top: 35%; right: 8%; animation-delay: 0.6s; }
-    .spark-3 { bottom: 30%; left: 6%; animation-delay: 1.2s; }
+    .spark-1 { top: 20%; left: 12%;    animation-delay: 0s; }
+    .spark-2 { top: 35%; right: 8%;    animation-delay: 0.6s; }
+    .spark-3 { bottom: 30%; left: 6%;  animation-delay: 1.2s; }
     .spark-4 { bottom: 18%; right: 14%; animation-delay: 1.8s; }
-    .spark-5 { top: 55%; left: 0; animation-delay: 2.4s; }
+    .spark-5 { top: 55%; left: 0;      animation-delay: 2.4s; }
 
     @keyframes sparkTwinkle {
       0%, 100% { opacity: 0.3; transform: scale(0.8); }
       50%      { opacity: 1; transform: scale(1.4); }
     }
 
-    /* Click label under the world */
     .click-label {
       position: absolute;
       bottom: -12px;
@@ -603,13 +587,10 @@
       50%      { box-shadow: 0 6px 22px -4px rgba(30, 144, 255, 0.55); }
     }
 
-    /* Make it interactive on hover/click */
     .ai-world:hover .world-core { animation-duration: 1.2s; }
     .ai-world:hover .click-cursor { animation-duration: 1.2s; }
 
-    /* ============================================================
-       VALUE STRIP
-       ============================================================ */
+    /* Value strip */
     .value-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -714,12 +695,7 @@
       background: linear-gradient(160deg, #d9ecff, #eef6ff);
     }
 
-    .photo-placeholder span {
-      font-size: 3.5rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-    }
-
+    .photo-placeholder span { font-size: 3.5rem; font-weight: 700; letter-spacing: -0.03em; }
     .photo-placeholder small {
       font-size: 0.75rem;
       font-family: var(--font-body);
@@ -743,13 +719,7 @@
     }
 
     .about-content h2 { margin-bottom: 18px; }
-
-    .about-content .lead {
-      font-size: 1.08rem;
-      color: var(--ink-soft);
-      margin-bottom: 16px;
-    }
-
+    .about-content .lead { font-size: 1.08rem; color: var(--ink-soft); margin-bottom: 16px; }
     .about-content p { margin-bottom: 16px; }
 
     .about-highlight {
@@ -780,12 +750,7 @@
       margin: 0;
     }
 
-    .about-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 30px;
-    }
+    .about-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 
     /* ---------- TOOLKIT PAGE ---------- */
     .toolkit-grid {
@@ -852,12 +817,7 @@
       filter: drop-shadow(0 10px 18px rgba(30, 144, 255, 0.35));
     }
 
-    .tool-card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 10px;
-      color: var(--ink);
-    }
-
+    .tool-card h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--ink); }
     .tool-card p {
       font-size: 0.92rem;
       color: var(--muted);
@@ -899,15 +859,8 @@
       box-shadow: 0 12px 26px -10px rgba(30, 144, 255, 0.6);
     }
 
-    .projects-empty-inner h2 {
-      font-size: 1.4rem;
-      margin-bottom: 10px;
-    }
-
-    .projects-empty-inner p {
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
+    .projects-empty-inner h2 { font-size: 1.4rem; margin-bottom: 10px; }
+    .projects-empty-inner p { color: var(--muted); font-size: 0.98rem; }
 
     /* ---------- FOOTER ---------- */
     .footer {
@@ -982,11 +935,7 @@
 
     /* ---------- RESPONSIVE ---------- */
     @media (max-width: 960px) {
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 60px;
-        padding: 60px 24px;
-      }
+      .hero { grid-template-columns: 1fr; gap: 60px; padding: 60px 24px; }
       .hero-visual { min-height: 380px; }
       .about-grid { grid-template-columns: 1fr; gap: 44px; }
       .about-photo { max-width: 340px; }
@@ -1028,13 +977,7 @@
         visibility: visible;
       }
 
-      .nav-link {
-        display: block;
-        padding: 14px 14px;
-        border-radius: 10px;
-        font-size: 1rem;
-      }
-
+      .nav-link { display: block; padding: 14px; border-radius: 10px; font-size: 1rem; }
       .nav-link::after { display: none; }
 
       .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 16px 24px; }
@@ -1118,18 +1061,15 @@
           </ul>
         </div>
 
-        <!-- CREATIVE AI WORLD VISUAL (clicking into AI) -->
         <div class="hero-visual reveal" aria-hidden="true">
           <div class="orb orb-1"></div>
           <div class="orb orb-2"></div>
 
           <div class="ai-world">
-            <!-- Rotating rings with orbiting particles -->
             <div class="world-ring world-ring-1"></div>
             <div class="world-ring world-ring-2"></div>
             <div class="world-ring world-ring-3"></div>
 
-            <!-- Pulsing AI portal core -->
             <div class="world-core">
               <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"
@@ -1137,30 +1077,25 @@
               </svg>
             </div>
 
-            <!-- Mouse cursor clicking into the AI world -->
             <svg class="click-cursor" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M4 2L20 12L13 13.5L10 20L4 2Z" fill="#004aad" stroke="white" stroke-width="1.4" stroke-linejoin="round"/>
             </svg>
 
-            <!-- Ripple rings emanating from the click -->
             <div class="click-ripple"></div>
             <div class="click-ripple click-ripple-2"></div>
             <div class="click-ripple click-ripple-3"></div>
 
-            <!-- Floating AI concept chips -->
             <div class="ai-node ai-node-1">SEO</div>
             <div class="ai-node ai-node-2">Paid Ads</div>
             <div class="ai-node ai-node-3">Content</div>
             <div class="ai-node ai-node-4">Analytics</div>
 
-            <!-- Twinkling sparkles -->
             <div class="spark spark-1"></div>
             <div class="spark spark-2"></div>
             <div class="spark spark-3"></div>
             <div class="spark spark-4"></div>
             <div class="spark spark-5"></div>
 
-            <!-- Label under the world -->
             <div class="click-label">Click Into the AI World</div>
           </div>
         </div>
@@ -1258,7 +1193,7 @@
           <p>I use WordPress to create and manage websites, design web pages, publish blogs, and build landing pages.</p>
         </article>
 
-        <!-- CANVA — inline SVG fallback so it always renders -->
+        <!-- Canva — inline SVG so it always shows -->
         <article class="tool-card reveal">
           <div class="tool-logo">
             <svg viewBox="0 0 100 100" role="img" aria-label="Canva official logo" xmlns="http://www.w3.org/2000/svg">
@@ -1389,7 +1324,7 @@
         }
       }
 
-      /* ---------- ALL PAGE TRIGGERS ---------- */
+      /* ---------- PAGE TRIGGERS ---------- */
       const pageTriggers = document.querySelectorAll('[data-page]');
       pageTriggers.forEach((el) => {
         el.addEventListener('click', (e) => {
@@ -1414,11 +1349,9 @@
       window.addEventListener('hashchange', handleHash);
       handleHash();
 
-      /* ---------- AI WORLD CLICK → GO TO TOOLKIT (fun interaction) ---------- */
+      /* ---------- AI WORLD CLICK → TOOLKIT ---------- */
       if (aiWorld) {
-        aiWorld.addEventListener('click', () => {
-          showPage('toolkit');
-        });
+        aiWorld.addEventListener('click', () => showPage('toolkit'));
       }
 
       /* ---------- MOBILE NAV ---------- */
