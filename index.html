@@ -804,7 +804,7 @@
     .projects-empty-inner p { color: var(--muted); font-size: 0.98rem; }
 
     /* ============================================================
-       FOOTER — CTA + closing line (triggers popup)
+       FOOTER — CTA only (no email/LinkedIn buttons, no brand)
        ============================================================ */
     .footer {
       position: relative;
@@ -870,15 +870,7 @@
       font-size: 1.05rem;
       color: var(--muted);
       max-width: 520px;
-      margin: 0 auto 28px;
-    }
-
-    .footer-cta-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      justify-content: center;
-      align-items: center;
+      margin: 0 auto;
     }
 
     /* Footer bottom — closing button + copyright */
@@ -1357,7 +1349,6 @@
       </div>
 
       <div class="toolkit-grid">
-        <!-- 1. Google Ads -->
         <article class="tool-card reveal">
           <div class="tool-logo">
             <img src="https://cdn.simpleicons.org/googleads/4285F4" alt="Google Ads official logo" loading="lazy" />
@@ -1366,7 +1357,6 @@
           <p>I use Google Ads to create search campaigns, research keywords, set audience targeting, and manage paid advertising campaigns to generate leads and traffic.</p>
         </article>
 
-        <!-- 2. Meta Ads -->
         <article class="tool-card reveal">
           <div class="tool-logo">
             <img src="https://cdn.simpleicons.org/meta/0668E1" alt="Meta official logo" loading="lazy" />
@@ -1375,7 +1365,6 @@
           <p>I use Meta Ads Manager to plan and create Facebook and Instagram ad campaigns, define target audiences, and monitor campaign performance.</p>
         </article>
 
-        <!-- 3. WordPress -->
         <article class="tool-card reveal">
           <div class="tool-logo">
             <img src="https://cdn.simpleicons.org/wordpress/21759B" alt="WordPress official logo" loading="lazy" />
@@ -1384,7 +1373,6 @@
           <p>I use WordPress to create and manage websites, design web pages, publish blogs, and build landing pages.</p>
         </article>
 
-        <!-- 4. Canva -->
         <article class="tool-card reveal">
           <div class="tool-logo">
             <svg viewBox="0 0 100 100" role="img" aria-label="Canva official logo" xmlns="http://www.w3.org/2000/svg">
@@ -1408,7 +1396,6 @@
           <p>I use Canva to design social media posts, marketing creatives, promotional banners, presentations, and other visual content.</p>
         </article>
 
-        <!-- 5. Google Search Console -->
         <article class="tool-card reveal">
           <div class="tool-logo">
             <img src="https://cdn.simpleicons.org/googlesearchconsole/458CF5" alt="Google Search Console official logo" loading="lazy" />
@@ -1417,7 +1404,6 @@
           <p>I use Google Search Console to monitor website search performance, analyse clicks and impressions, track keyword queries, and identify indexing issues.</p>
         </article>
 
-        <!-- 6. Google Analytics 4 -->
         <article class="tool-card reveal">
           <div class="tool-logo">
             <img src="https://cdn.simpleicons.org/googleanalytics/E37400" alt="Google Analytics official logo" loading="lazy" />
@@ -1426,7 +1412,6 @@
           <p>I use Google Analytics 4 to analyse website traffic, understand user behaviour, track engagement, and measure marketing performance.</p>
         </article>
 
-        <!-- 7. Google Keyword Planner (inline SVG — reliable) -->
         <article class="tool-card reveal">
           <div class="tool-logo">
             <svg viewBox="0 0 100 100" role="img" aria-label="Google Keyword Planner logo" xmlns="http://www.w3.org/2000/svg">
@@ -1443,7 +1428,6 @@
           <p>I use Google Keyword Planner to research keywords, analyse search volumes, and identify relevant keywords for SEO and paid campaigns.</p>
         </article>
 
-        <!-- 8. Google Tag Manager (inline SVG — reliable) -->
         <article class="tool-card reveal">
           <div class="tool-logo">
             <svg viewBox="0 0 100 100" role="img" aria-label="Google Tag Manager logo" xmlns="http://www.w3.org/2000/svg">
@@ -1485,18 +1469,9 @@
         <p class="footer-cta-sub">
           Have a brand, campaign, or idea in mind? I'd love to hear about it.
         </p>
-        <div class="footer-cta-actions">
-          <a href="mailto:hello@sapnapareek.com" class="btn btn-primary">
-            Email Me <span aria-hidden="true">→</span>
-          </a>
-          <a href="https://linkedin.com/in/sapnapareek" class="btn btn-secondary" target="_blank" rel="noopener">
-            Connect on LinkedIn
-          </a>
-        </div>
       </div>
     </div>
 
-    <!-- Footer closing button — opens popup -->
     <div class="footer-inner">
       <button class="footer-closing-btn" id="openThankYou" type="button">
         You're all caught up — let's connect
@@ -1533,14 +1508,10 @@
     (function () {
       'use strict';
 
-      /* ============================================================
-         FORCE HOME ON EVERY RELOAD
-         Clear any hash so the page always starts at Home section
-         ============================================================ */
+      /* ---------- FORCE HOME ON EVERY RELOAD ---------- */
       if (window.location.hash && window.location.hash !== '#home') {
         history.replaceState(null, '', window.location.pathname + window.location.search);
       }
-      // Always scroll to top on reload (overrides browser's scroll restoration)
       if ('scrollRestoration' in history) {
         history.scrollRestoration = 'manual';
       }
@@ -1624,7 +1595,6 @@
       setupScrollSpy();
 
       function handleInitialHash() {
-        // Always start at home — no hash-based navigation on load
         updateActiveNav('home');
       }
       handleInitialHash();
@@ -1660,9 +1630,7 @@
         });
       }
 
-      /* ============================================================
-         THANK YOU POPUP MODAL
-         ============================================================ */
+      /* ---------- THANK YOU POPUP ---------- */
       const openBtn = document.getElementById('openThankYou');
       const closeBtn = document.getElementById('closeModal');
       const closeBtnFooter = document.getElementById('closeModalBtn');
@@ -1686,23 +1654,19 @@
       if (closeBtn) closeBtn.addEventListener('click', closeModal);
       if (closeBtnFooter) closeBtnFooter.addEventListener('click', closeModal);
 
-      // Close on overlay click (but not modal content click)
       if (modal) {
         modal.addEventListener('click', function (e) {
           if (e.target === modal) closeModal();
         });
       }
 
-      // Close on Escape key
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && modal.classList.contains('open')) {
           closeModal();
         }
       });
 
-      /* ============================================================
-         SCROLL REVEAL
-         ============================================================ */
+      /* ---------- SCROLL REVEAL ---------- */
       const revealEls = document.querySelectorAll('.reveal');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1722,9 +1686,7 @@
         revealEls.forEach(function (el) { el.classList.add('in-view'); });
       }
 
-      /* ============================================================
-         NETWORK PARTICLE BACKGROUND
-         ============================================================ */
+      /* ---------- NETWORK PARTICLE BACKGROUND ---------- */
       const canvas = document.getElementById('networkCanvas');
       if (!canvas || reduceMotion) return;
 
