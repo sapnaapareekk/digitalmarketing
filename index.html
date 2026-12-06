@@ -165,7 +165,6 @@
                   background var(--transition), color var(--transition);
       white-space: nowrap; isolation: isolate;
     }
-
     .btn-primary {
       background: linear-gradient(135deg, #004aad, #1e90ff); color: white;
       box-shadow: 0 12px 24px -10px rgba(30, 144, 255, 0.7);
@@ -255,12 +254,12 @@
     }
 
     /* ============================================================
-       NEURAL BRAIN VISUAL
+       AI WORLD — restored original visual
        ============================================================ */
     .hero-visual {
       position: relative;
       display: grid; place-items: center;
-      min-height: 440px;
+      min-height: 420px;
       perspective: 1100px;
     }
 
@@ -284,137 +283,171 @@
       50% { transform: translate(-14px, 14px); }
     }
 
-    .neural-brain {
+    .ai-world {
       position: relative;
       width: 100%;
-      max-width: 440px;
+      max-width: 380px;
       aspect-ratio: 1 / 1;
       display: grid;
       place-items: center;
       cursor: pointer;
-      perspective: 900px;
-      transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.4, 1);
-      will-change: transform;
-      filter: drop-shadow(0 24px 34px rgba(0, 60, 140, 0.2));
-    }
-
-    .neural-brain:hover {
-      transform: scale(1.03);
-      filter: drop-shadow(0 32px 44px rgba(30, 144, 255, 0.35));
-    }
-
-    .brain-svg {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      transform: perspective(900px) rotateX(8deg);
-      transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.4, 1);
-    }
-
-    .neural-brain:hover .brain-svg {
-      transform: perspective(900px) rotateX(0deg) rotateZ(4deg);
-    }
-
-    .brain-lines line {
-      stroke-dasharray: 4 6;
-      animation: lineDash 12s linear infinite;
-      opacity: 0.6;
-    }
-    @keyframes lineDash {
-      to { stroke-dashoffset: -100; }
-    }
-
-    .brain-nodes .node {
-      fill: #4aa8ff;
-      filter: drop-shadow(0 0 8px rgba(74, 168, 255, 0.9));
-      animation: nodeGlow 3s ease-in-out infinite;
-      transform-origin: center;
-    }
-
-    .node-1 { animation-delay: 0s; }
-    .node-2 { animation-delay: 0.3s; fill: #1e90ff; }
-    .node-3 { animation-delay: 0.6s; fill: #1e90ff; }
-    .node-4 { animation-delay: 0.9s; fill: #0066cc; }
-    .node-5 { animation-delay: 1.2s; fill: #0066cc; }
-    .node-6 { animation-delay: 1.5s; fill: #1e90ff; }
-    .node-7 { animation-delay: 1.8s; fill: #1e90ff; }
-    .node-8 { animation-delay: 2.1s; }
-
-    @keyframes nodeGlow {
-      0%, 100% { opacity: 0.75; }
-      50% { opacity: 1; }
-    }
-
-    .neural-core {
-      position: absolute;
-      width: 24%; height: 24%;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #4aa8ff 0%, #1e90ff 35%, #004aad 75%, #003c8f 100%);
-      box-shadow:
-        0 0 0 6px rgba(30, 144, 255, 0.14),
-        0 0 40px 8px rgba(30, 144, 255, 0.55),
-        inset 0 0 24px rgba(255, 255, 255, 0.35);
-      display: grid; place-items: center;
-      z-index: 3;
-      animation: corePulse 3s ease-in-out infinite;
+      transform-style: preserve-3d;
+      transform: perspective(900px) rotateX(10deg) rotateY(-6deg);
+      transition:
+        transform 0.7s cubic-bezier(0.2, 0.9, 0.4, 1),
+        filter 0.7s cubic-bezier(0.2, 0.9, 0.4, 1);
+      filter: drop-shadow(0 24px 30px rgba(0, 60, 140, 0.18));
+      will-change: transform, filter;
+    }
+    .ai-world:hover {
+      transform: perspective(900px) rotateX(0deg) rotateY(0deg) translateY(-6px) scale(1.02);
+      filter: drop-shadow(0 32px 44px rgba(30, 144, 255, 0.32));
     }
 
-    .neural-core svg {
+    .world-ring {
+      position: absolute; border-radius: 50%;
+      border: 1.5px solid rgba(30, 144, 255, 0.35);
+      animation: ringRotate 20s linear infinite;
+    }
+    .world-ring::before {
+      content: ''; position: absolute;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #1e90ff;
+      box-shadow: 0 0 12px 3px rgba(30, 144, 255, 0.7);
+      top: -5px; left: 50%; transform: translateX(-50%);
+    }
+    .world-ring-1 { width: 100%; height: 100%; animation-duration: 24s; }
+    .world-ring-2 { width: 78%; height: 78%; animation-duration: 18s; animation-direction: reverse; border-color: rgba(0, 102, 204, 0.4); }
+    .world-ring-3 { width: 56%; height: 56%; animation-duration: 12s; border-color: rgba(0, 74, 173, 0.5); }
+    @keyframes ringRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .world-core {
+      position: relative; width: 42%; height: 42%; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #4aa8ff 0%, #1e90ff 35%, #004aad 75%, #003c8f 100%);
+      box-shadow: 0 0 0 8px rgba(30, 144, 255, 0.12),
+                  0 0 40px 8px rgba(30, 144, 255, 0.45),
+                  inset 0 0 30px rgba(255, 255, 255, 0.3);
+      display: grid; place-items: center; z-index: 2;
+      animation: corePulse 3s ease-in-out infinite;
+      transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.4, 1);
+      transform: translateZ(30px);
+    }
+    @keyframes corePulse {
+      0%, 100% { transform: translateZ(30px) scale(1); box-shadow: 0 0 0 8px rgba(30,144,255,0.12), 0 0 40px 8px rgba(30,144,255,0.45), inset 0 0 30px rgba(255,255,255,0.3); }
+      50% { transform: translateZ(30px) scale(1.05); box-shadow: 0 0 0 16px rgba(30,144,255,0.06), 0 0 60px 14px rgba(30,144,255,0.65), inset 0 0 36px rgba(255,255,255,0.45); }
+    }
+    .world-core svg {
       width: 44%; height: 44%;
-      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
       animation: sparkle 2.4s ease-in-out infinite;
     }
-
-    @keyframes corePulse {
-      0%, 100% {
-        box-shadow: 0 0 0 6px rgba(30, 144, 255, 0.14), 0 0 40px 8px rgba(30, 144, 255, 0.55), inset 0 0 24px rgba(255, 255, 255, 0.35);
-      }
-      50% {
-        box-shadow: 0 0 0 16px rgba(30, 144, 255, 0.06), 0 0 60px 14px rgba(30, 144, 255, 0.75), inset 0 0 30px rgba(255, 255, 255, 0.5);
-      }
-    }
-
     @keyframes sparkle {
       0%, 100% { opacity: 0.85; transform: scale(1) rotate(0deg); }
       50% { opacity: 1; transform: scale(1.1) rotate(8deg); }
     }
 
-    .neural-tag {
-      position: absolute;
-      display: inline-flex; align-items: center; gap: 6px;
+    .click-cursor {
+      position: absolute; top: 22%; left: 68%;
+      width: 34px; height: 34px; z-index: 5;
+      pointer-events: none;
+      animation: cursorClick 2.6s ease-in-out infinite;
+      filter: drop-shadow(0 4px 10px rgba(0, 60, 140, 0.45));
+      transform: translateZ(50px);
+    }
+    @keyframes cursorClick {
+      0%, 100% { transform: translateZ(50px) translate(0, 0) scale(1); }
+      30% { transform: translateZ(50px) translate(-10px, 6px) scale(0.92); }
+      50% { transform: translateZ(50px) translate(-10px, 6px) scale(0.85); }
+      65% { transform: translateZ(50px) translate(-10px, 6px) scale(1.02); }
+    }
+
+    .click-ripple {
+      position: absolute; top: 30%; left: 62%;
+      width: 70px; height: 70px; border-radius: 50%;
+      border: 2px solid rgba(30, 144, 255, 0.8);
+      transform: translate(-50%, -50%); z-index: 4;
+      pointer-events: none;
+      animation: rippleOut 2.6s ease-out infinite; opacity: 0;
+    }
+    @keyframes rippleOut {
+      0%, 30% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+      35% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.5); }
+      80%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); }
+    }
+    .click-ripple-2 { animation-delay: 0.4s; border-color: rgba(74, 168, 255, 0.6); }
+    .click-ripple-3 { animation-delay: 0.8s; border-color: rgba(182, 216, 255, 0.5); }
+
+    .ai-node {
+      position: absolute; display: inline-flex; align-items: center; gap: 6px;
       padding: 6px 12px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(30, 144, 255, 0.3);
+      border: 1px solid rgba(30, 144, 255, 0.28);
       font-size: 0.72rem; font-weight: 600; color: var(--blue-700);
       letter-spacing: 0.02em;
-      box-shadow: 0 6px 16px -6px rgba(0, 60, 140, 0.28);
-      white-space: nowrap; z-index: 4;
-      animation: tagFloat 6s ease-in-out infinite;
+      box-shadow: 0 6px 16px -6px rgba(0, 60, 140, 0.25);
+      z-index: 3; white-space: nowrap;
+      animation: nodeFloat 6s ease-in-out infinite;
+      transform: translateZ(60px);
       transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
     }
-    .neural-tag::before {
-      content: '';
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: #1e90ff;
-      box-shadow: 0 0 8px #1e90ff;
+    .ai-node::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: #1e90ff; box-shadow: 0 0 8px #1e90ff;
     }
-    .neural-tag-1 { top: 4%; left: 8%; animation-delay: 0s; }
-    .neural-tag-2 { top: 22%; right: 0%; animation-delay: 1s; }
-    .neural-tag-3 { top: 46%; left: -4%; animation-delay: 2s; }
-    .neural-tag-4 { bottom: 20%; right: -2%; animation-delay: 3s; }
-    .neural-tag-5 { bottom: 4%; left: 12%; animation-delay: 4s; }
-
-    @keyframes tagFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+    .ai-node-1 { top: 6%; left: 4%; animation-delay: 0s; }
+    .ai-node-2 { top: 10%; right: 2%; animation-delay: 1s; }
+    .ai-node-3 { bottom: 12%; left: 0; animation-delay: 2s; }
+    .ai-node-4 { bottom: 6%; right: 4%; animation-delay: 3s; }
+    @keyframes nodeFloat {
+      0%, 100% { transform: translateZ(60px) translateY(0); }
+      50% { transform: translateZ(60px) translateY(-8px); }
     }
 
-    .neural-brain:hover .neural-tag-1 { transform: translate(-4px, -6px); }
-    .neural-brain:hover .neural-tag-2 { transform: translate(6px, -4px); }
-    .neural-brain:hover .neural-tag-3 { transform: translate(-6px, 0); }
-    .neural-brain:hover .neural-tag-4 { transform: translate(4px, 4px); }
-    .neural-brain:hover .neural-tag-5 { transform: translate(0, 6px); }
+    .spark {
+      position: absolute; width: 6px; height: 6px; border-radius: 50%;
+      background: #4aa8ff;
+      box-shadow: 0 0 10px 2px rgba(74, 168, 255, 0.9);
+      z-index: 3; animation: sparkTwinkle 3s ease-in-out infinite;
+      transform: translateZ(40px);
+    }
+    .spark-1 { top: 20%; left: 12%; animation-delay: 0s; }
+    .spark-2 { top: 35%; right: 8%; animation-delay: 0.6s; }
+    .spark-3 { bottom: 30%; left: 6%; animation-delay: 1.2s; }
+    .spark-4 { bottom: 18%; right: 14%; animation-delay: 1.8s; }
+    .spark-5 { top: 55%; left: 0; animation-delay: 2.4s; }
+    @keyframes sparkTwinkle {
+      0%, 100% { opacity: 0.3; transform: translateZ(40px) scale(0.8); }
+      50% { opacity: 1; transform: translateZ(40px) scale(1.4); }
+    }
+
+    .click-label {
+      position: absolute; bottom: -12px; left: 50%;
+      transform: translateX(-50%) translateZ(70px);
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--blue-700);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid rgba(30, 144, 255, 0.28);
+      box-shadow: 0 6px 16px -6px rgba(0, 60, 140, 0.2);
+      white-space: nowrap; z-index: 6;
+      animation: labelPulse 3s ease-in-out infinite;
+    }
+    @keyframes labelPulse {
+      0%, 100% { box-shadow: 0 6px 16px -6px rgba(0, 60, 140, 0.2); }
+      50% { box-shadow: 0 6px 22px -4px rgba(30, 144, 255, 0.55); }
+    }
+
+    .ai-world:hover .world-core { animation-duration: 1.2s; }
+    .ai-world:hover .click-cursor { animation-duration: 1.2s; }
+    .ai-world:hover .ai-node-1 { transform: translateZ(60px) translate(-6px, -6px); }
+    .ai-world:hover .ai-node-2 { transform: translateZ(60px) translate(6px, -6px); }
+    .ai-world:hover .ai-node-3 { transform: translateZ(60px) translate(-6px, 6px); }
+    .ai-world:hover .ai-node-4 { transform: translateZ(60px) translate(6px, 6px); }
 
     /* ---------- VALUE STRIP ---------- */
     .value-strip {
@@ -458,7 +491,6 @@
       margin: 0 auto;
       padding: 0 24px 40px;
     }
-
     .about-hero-card {
       position: relative;
       background: rgba(255, 255, 255, 0.85);
@@ -476,7 +508,6 @@
       box-shadow: 0 40px 70px -26px rgba(0, 60, 140, 0.35);
       border-color: rgba(30, 144, 255, 0.35);
     }
-
     .about-hero-card::before {
       content: '';
       position: absolute;
@@ -487,11 +518,6 @@
       animation: ringRotate 40s linear infinite;
       pointer-events: none;
     }
-    @keyframes ringRotate {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
     .about-hero-card::after {
       content: '';
       position: absolute;
@@ -502,13 +528,11 @@
       filter: blur(20px);
       pointer-events: none;
     }
-
     .about-hero-content {
       position: relative;
       z-index: 1;
       text-align: center;
     }
-
     .about-badge {
       display: inline-grid; place-items: center;
       width: 96px; height: 96px;
@@ -528,7 +552,6 @@
       0%, 100% { transform: translateY(0) rotate(0deg); }
       50% { transform: translateY(-6px) rotate(2deg); }
     }
-
     .about-hero-content h2 {
       font-size: clamp(1.6rem, 3vw, 2.2rem);
       margin-bottom: 20px;
@@ -546,7 +569,6 @@
       margin-left: auto; margin-right: auto;
       margin-bottom: 16px;
     }
-
     .about-highlight {
       position: relative;
       margin: 32px auto;
@@ -567,12 +589,10 @@
       font-family: var(--font-head); font-size: 1.15rem;
       font-weight: 600; color: var(--blue-700); margin: 0;
     }
-
     .about-actions {
       display: flex; flex-wrap: wrap; gap: 14px;
       margin-top: 32px; justify-content: center;
     }
-
     .about-tags {
       display: flex; flex-wrap: wrap; gap: 10px;
       justify-content: center; margin-top: 30px;
@@ -607,7 +627,6 @@
       max-width: 1200px; margin: 0 auto;
       perspective: 1200px;
     }
-
     .tool-card {
       position: relative;
       background: rgba(255, 255, 255, 0.85);
@@ -661,7 +680,6 @@
       transform: scale(1.1) translateY(-2px);
       filter: drop-shadow(0 10px 18px rgba(30, 144, 255, 0.4));
     }
-
     .tool-card h3 {
       font-size: 1.15rem;
       margin-bottom: 10px;
@@ -671,7 +689,6 @@
       transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1);
     }
     .tool-card:hover h3 { transform: translateZ(20px); }
-
     .tool-card p {
       font-size: 0.92rem; color: var(--muted);
       line-height: 1.6; position: relative; z-index: 1;
@@ -717,7 +734,6 @@
       padding: 0 0 34px;
       margin-top: auto; overflow: hidden;
     }
-
     .footer-cta {
       position: relative;
       max-width: 1200px; margin: 0 auto;
@@ -733,7 +749,6 @@
       transform: translateX(-50%);
       background: linear-gradient(90deg, transparent, var(--line), transparent);
     }
-
     .footer-cta-inner {
       position: relative;
       background: rgba(255, 255, 255, 0.75);
@@ -750,7 +765,6 @@
       box-shadow: 0 30px 60px -22px rgba(0, 60, 140, 0.35);
       border-color: rgba(30, 144, 255, 0.4);
     }
-
     .footer-cta .eyebrow { margin-bottom: 18px; }
     .footer-cta h2 {
       font-size: clamp(1.7rem, 3.4vw, 2.4rem);
@@ -762,7 +776,6 @@
       max-width: 520px;
       margin: 0 auto;
     }
-
     .footer-inner {
       max-width: 1200px; margin: 0 auto;
       padding: 0 24px;
@@ -770,7 +783,6 @@
       align-items: center; gap: 18px;
       text-align: center;
     }
-
     .footer-closing-btn {
       display: inline-flex; align-items: center; gap: 10px;
       padding: 14px 28px;
@@ -799,7 +811,6 @@
       background: var(--blue-400);
       transition: background var(--transition);
     }
-
     .copyright {
       font-size: 0.8rem; color: var(--muted);
       padding-top: 18px;
@@ -820,7 +831,6 @@
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
     .modal-overlay.open { opacity: 1; visibility: visible; }
-
     .modal {
       position: relative;
       max-width: 480px; width: 100%;
@@ -838,7 +848,6 @@
       transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
     }
     .modal-overlay.open .modal { transform: translateY(0) scale(1); }
-
     .modal::before {
       content: '';
       position: absolute;
@@ -849,7 +858,6 @@
       animation: ringRotate 30s linear infinite;
       pointer-events: none;
     }
-
     .modal-close {
       position: absolute; top: 14px; right: 14px;
       width: 36px; height: 36px;
@@ -869,7 +877,6 @@
       color: white; border-color: var(--blue-500);
       transform: rotate(90deg);
     }
-
     .modal-icon {
       display: inline-grid; place-items: center;
       width: 72px; height: 72px;
@@ -886,7 +893,6 @@
       width: 36px; height: 36px;
       filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7));
     }
-
     .modal h3 {
       font-size: 1.5rem;
       margin-bottom: 12px;
@@ -906,14 +912,12 @@
       color: var(--blue-700);
       margin-top: 16px;
     }
-
     .modal-actions {
       margin-top: 28px;
       display: flex; justify-content: center;
       gap: 12px; flex-wrap: wrap;
       position: relative; z-index: 1;
     }
-
     body.modal-open { overflow: hidden; }
 
     /* ---------- SCROLL REVEAL ---------- */
@@ -972,8 +976,13 @@
       .about-badge { width: 80px; height: 80px; border-radius: 22px; margin-bottom: 20px; }
       .about-badge svg { width: 40px; height: 40px; }
 
-      .neural-brain { max-width: 320px; }
-      .neural-tag { font-size: 0.65rem; padding: 5px 10px; }
+      .ai-node { font-size: 0.65rem; padding: 5px 10px; }
+      .ai-node-1 { top: 2%; left: 0; }
+      .ai-node-2 { top: 6%; right: -2%; }
+      .ai-node-3 { bottom: 8%; left: -2%; }
+      .ai-node-4 { bottom: 2%; right: 0; }
+      .ai-world { transform: none; }
+      .ai-world:hover { transform: translateY(-4px) scale(1.01); }
 
       .tool-card, .tool-card:hover { transform: none; }
       .tool-card:hover .tool-logo,
@@ -993,7 +1002,7 @@
     }
     @media (max-width: 420px) {
       .logo-text { display: none; }
-      .neural-tag { display: none; }
+      .ai-node { display: none; }
       .about-hero-card { padding: 28px 16px; }
       .about-highlight { padding: 22px 20px 22px 40px; }
     }
@@ -1007,11 +1016,11 @@
       #networkCanvas { display: none; }
       .reveal { opacity: 1; transform: none; }
       .orb, .pulse-dot, .eyebrow .dot,
-      .brain-lines line, .brain-nodes .node,
-      .neural-core, .neural-tag,
+      .world-ring, .world-core, .click-cursor, .click-ripple,
+      .ai-node, .spark, .click-label,
       .about-hero-card::before, .about-badge,
       .modal::before, .modal-icon { animation: none; }
-      .neural-brain, .tool-card { transform: none !important; }
+      .ai-world, .tool-card { transform: none !important; }
       .btn-primary::before, .btn-secondary::before { display: none; }
     }
   </style>
@@ -1061,55 +1070,43 @@
           </ul>
         </div>
 
-        <!-- NEURAL BRAIN VISUAL -->
+        <!-- AI WORLD VISUAL (original) -->
         <div class="hero-visual reveal" aria-hidden="true">
           <div class="orb orb-1"></div>
           <div class="orb orb-2"></div>
 
-          <div class="neural-brain">
-            <svg class="brain-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-              <g class="brain-lines" stroke="rgba(30,144,255,0.4)" stroke-width="1.4" fill="none">
-                <line x1="200" y1="80" x2="120" y2="130" />
-                <line x1="200" y1="80" x2="280" y2="130" />
-                <line x1="120" y1="130" x2="80" y2="200" />
-                <line x1="120" y1="130" x2="200" y2="200" />
-                <line x1="280" y1="130" x2="320" y2="200" />
-                <line x1="280" y1="130" x2="200" y2="200" />
-                <line x1="80" y1="200" x2="140" y2="270" />
-                <line x1="80" y1="200" x2="200" y2="200" />
-                <line x1="320" y1="200" x2="260" y2="270" />
-                <line x1="320" y1="200" x2="200" y2="200" />
-                <line x1="140" y1="270" x2="200" y2="320" />
-                <line x1="260" y1="270" x2="200" y2="320" />
-                <line x1="200" y1="200" x2="140" y2="270" />
-                <line x1="200" y1="200" x2="260" y2="270" />
-                <line x1="200" y1="200" x2="200" y2="80" />
-                <line x1="200" y1="200" x2="200" y2="320" />
-              </g>
-              <g class="brain-nodes">
-                <circle cx="200" cy="80" r="10" class="node node-1" />
-                <circle cx="120" cy="130" r="8" class="node node-2" />
-                <circle cx="280" cy="130" r="8" class="node node-3" />
-                <circle cx="80" cy="200" r="7" class="node node-4" />
-                <circle cx="320" cy="200" r="7" class="node node-5" />
-                <circle cx="140" cy="270" r="8" class="node node-6" />
-                <circle cx="260" cy="270" r="8" class="node node-7" />
-                <circle cx="200" cy="320" r="10" class="node node-8" />
-              </g>
-            </svg>
+          <div class="ai-world">
+            <div class="world-ring world-ring-1"></div>
+            <div class="world-ring world-ring-2"></div>
+            <div class="world-ring world-ring-3"></div>
 
-            <div class="neural-core">
+            <div class="world-core">
               <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"
                       fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/>
               </svg>
             </div>
 
-            <div class="neural-tag neural-tag-1">SEO</div>
-            <div class="neural-tag neural-tag-2">Paid Ads</div>
-            <div class="neural-tag neural-tag-3">Content</div>
-            <div class="neural-tag neural-tag-4">Analytics</div>
-            <div class="neural-tag neural-tag-5">AI</div>
+            <svg class="click-cursor" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 2L20 12L13 13.5L10 20L4 2Z" fill="#004aad" stroke="white" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+
+            <div class="click-ripple"></div>
+            <div class="click-ripple click-ripple-2"></div>
+            <div class="click-ripple click-ripple-3"></div>
+
+            <div class="ai-node ai-node-1">SEO</div>
+            <div class="ai-node ai-node-2">Paid Ads</div>
+            <div class="ai-node ai-node-3">Content</div>
+            <div class="ai-node ai-node-4">Analytics</div>
+
+            <div class="spark spark-1"></div>
+            <div class="spark spark-2"></div>
+            <div class="spark spark-3"></div>
+            <div class="spark spark-4"></div>
+            <div class="spark spark-5"></div>
+
+            <div class="click-label">Click Into the AI World</div>
           </div>
         </div>
       </div>
@@ -1427,10 +1424,10 @@
         if (sections.includes(hash)) scrollToSection(hash);
       });
 
-      /* ---------- NEURAL BRAIN CLICK → TOOLKIT ---------- */
-      const neuralBrain = document.querySelector('.neural-brain');
-      if (neuralBrain) {
-        neuralBrain.addEventListener('click', function (e) {
+      /* ---------- AI WORLD CLICK → TOOLKIT ---------- */
+      const aiWorld = document.querySelector('.ai-world');
+      if (aiWorld) {
+        aiWorld.addEventListener('click', function (e) {
           e.stopPropagation();
           scrollToSection('toolkit');
         });
@@ -1452,7 +1449,7 @@
         });
       }
 
-      /* ---------- CURSOR SPOTLIGHT ON HERO ---------- */
+      /* ---------- CURSOR SPOTLIGHT ---------- */
       const heroSpotlight = document.querySelector('[data-spotlight]');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (heroSpotlight && !reduceMotion) {
@@ -1514,13 +1511,11 @@
       /* ---------- NETWORK PARTICLE BACKGROUND ---------- */
       const canvas = document.getElementById('networkCanvas');
       if (!canvas || reduceMotion) return;
-
       const ctx = canvas.getContext('2d');
       let width = 0, height = 0;
       let particles = [];
       let rafId = null;
       let isVisible = true;
-
       const DENSITY = 0.00009;
       const MAX_PARTICLES = 70;
       const LINK_DISTANCE = 140;
