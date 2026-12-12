@@ -1,6 +1,6 @@
 /* ============================================================
    SAPNA PAREEK — DIGITAL MARKETING PORTFOLIO
-   Latest: bigger hero · grain texture · serif accent · progress bar
+   Latest: grammar polish · focus badge · email + LinkedIn in footer
    ============================================================ */
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -84,7 +84,6 @@ h1, h2, h3, h4 {
   letter-spacing: -0.02em; line-height: 1.15; color: var(--ink);
 }
 
-/* Bigger, bolder hero headline */
 h1 {
   font-size: clamp(2.8rem, 6vw, 4.5rem);
   font-weight: 800;
@@ -95,7 +94,6 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1rem; }
 h3 { font-size: 1.25rem; }
 p { color: var(--ink-soft); }
 
-/* Serif accent font for gradient words */
 .gradient-text {
   background: linear-gradient(120deg, #004aad 0%, #1e90ff 55%, #4aa8ff 100%);
   -webkit-background-clip: text;
@@ -462,17 +460,36 @@ p { color: var(--ink-soft); }
   50% { opacity: 1; transform: translateZ(40px) scale(1.4); }
 }
 
+/* Badge below the AI world — concrete focus */
 .click-label {
-  position: absolute; bottom: -12px; left: 50%;
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
   transform: translateX(-50%) translateZ(70px);
-  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--blue-700);
-  background: rgba(255, 255, 255, 0.9);
-  padding: 6px 14px; border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue-700);
+  background: rgba(255, 255, 255, 0.94);
+  padding: 8px 18px;
+  border-radius: 999px;
   border: 1px solid rgba(30, 144, 255, 0.28);
   box-shadow: 0 6px 16px -6px rgba(0, 60, 140, 0.2);
-  white-space: nowrap; z-index: 6;
+  white-space: nowrap;
+  z-index: 6;
   animation: labelPulse 3s ease-in-out infinite;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.click-label::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  flex-shrink: 0;
 }
 @keyframes labelPulse {
   0%, 100% { box-shadow: 0 6px 16px -6px rgba(0, 60, 140, 0.2); }
@@ -741,7 +758,9 @@ p { color: var(--ink-soft); }
 .projects-empty-inner h2 { font-size: 1.4rem; margin-bottom: 10px; }
 .projects-empty-inner p { color: var(--muted); font-size: 0.98rem; }
 
-/* ---------- FOOTER ---------- */
+/* ============================================================
+   FOOTER
+   ============================================================ */
 .footer {
   position: relative;
   background:
@@ -790,15 +809,80 @@ p { color: var(--ink-soft); }
   font-size: 1.05rem;
   color: var(--muted);
   max-width: 520px;
+  margin: 0 auto 28px;
+}
+
+/* ============================================================
+   NEW: FOOTER CONTACT LIST — email + LinkedIn pills
+   ============================================================ */
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  max-width: 520px;
   margin: 0 auto;
 }
-.footer-inner {
-  max-width: 1200px; margin: 0 auto;
-  padding: 0 24px;
-  display: flex; flex-direction: column;
-  align-items: center; gap: 18px;
-  text-align: center;
+
+.footer-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(30, 144, 255, 0.28);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: all var(--transition);
+  text-decoration: none;
+  word-break: break-all;
 }
+
+.footer-contact-item:hover {
+  background: var(--blue-500);
+  color: #fff;
+  border-color: var(--blue-500);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -8px rgba(30, 144, 255, 0.6);
+}
+
+.footer-contact-item:hover .footer-contact-icon {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.footer-contact-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(30, 144, 255, 0.12);
+  color: var(--blue-600);
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.footer-contact-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- FOOTER BOTTOM ---------- */
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+  margin-top: 32px;
+}
+
 .footer-closing-btn {
   display: inline-flex; align-items: center; gap: 10px;
   padding: 14px 28px;
@@ -826,6 +910,7 @@ p { color: var(--ink-soft); }
   background: var(--blue-400);
   transition: background var(--transition);
 }
+
 .copyright {
   font-size: 0.8rem; color: var(--muted);
   padding-top: 18px;
@@ -1003,6 +1088,17 @@ body.modal-open { overflow: hidden; }
   .footer-closing-btn::before,
   .footer-closing-btn::after { width: 16px; }
 
+  .footer-contact-item {
+    font-size: 0.82rem;
+    padding: 12px 18px;
+    word-break: break-all;
+  }
+  .footer-contact-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+
   .modal { padding: 36px 24px 28px; }
   .modal-icon { width: 60px; height: 60px; border-radius: 18px; }
   .modal-icon svg { width: 30px; height: 30px; }
@@ -1013,6 +1109,7 @@ body.modal-open { overflow: hidden; }
   .ai-node { display: none; }
   .about-hero-card { padding: 28px 16px; }
   .about-highlight { padding: 22px 20px 22px 40px; }
+  .click-label { font-size: 0.62rem; padding: 6px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
