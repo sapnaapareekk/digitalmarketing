@@ -152,14 +152,53 @@ p{color:var(--ink-soft)}
 .wf-ai-core{opacity:1;animation:wfAiPulse 2s ease-in-out infinite;transform-origin:360px 375px}
 @keyframes wfAiPulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.15);opacity:1}}
 
-.wf-meter{opacity:1}
-.wf-meter-seg{fill:rgba(30,144,255,.15);animation:wfMeterFill 3.6s ease-in-out infinite}
-.wf-meter-seg.s1{animation-delay:0s}
-.wf-meter-seg.s2{animation-delay:1.2s}
-.wf-meter-seg.s3{animation-delay:2.4s}
-@keyframes wfMeterFill{0%,20%{fill:rgba(30,144,255,.15)}25%,100%{fill:#1e90ff}}
+/* ============================================================
+   FLOW METER — upgraded to a continuous race track
+   ============================================================ */
+.wf-meter-track{opacity:.35}
+.wf-meter-progress{opacity:1}
+.wf-meter-dot{
+  fill:#1e90ff;
+  filter:drop-shadow(0 0 4px rgba(30,144,255,.8));
+  animation:wfMeterDotPulse 1.2s ease-in-out infinite;
+}
+.wf-meter-dot.d1{animation-delay:0s}
+.wf-meter-dot.d2{animation-delay:.4s}
+.wf-meter-dot.d3{animation-delay:.8s}
+@keyframes wfMeterDotPulse{
+  0%,100%{opacity:.4;r:3}
+  50%{opacity:1;r:4.5}
+}
+.wf-meter-fill{
+  stroke-dasharray:6 4;
+  animation:wfMeterFill 3.6s linear infinite;
+  stroke-linecap:round;
+}
+@keyframes wfMeterFill{
+  0%{stroke-dashoffset:0}
+  100%{stroke-dashoffset:-20}
+}
 
-/* VALUE STRIP */
+/* ============================================================
+   DATA FLOW BACKGROUND PATTERN
+   ============================================================ */
+.wf-data-flow line{
+  stroke:#1e90ff;
+  stroke-opacity:.12;
+  stroke-width:.8;
+  stroke-dasharray:2 8;
+  animation:wfDataFlow 4s linear infinite;
+}
+.wf-data-flow line:nth-child(2n){animation-duration:5s}
+.wf-data-flow line:nth-child(3n){animation-duration:6s;stroke-opacity:.08}
+.wf-data-flow line:nth-child(5n){stroke:#7c4dff;stroke-opacity:.08}
+@keyframes wfDataFlow{
+  to{stroke-dashoffset:-60}
+}
+
+/* ============================================================
+   VALUE STRIP
+   ============================================================ */
 .value-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:40px 24px 20px}
 .value-item{display:flex;gap:16px;padding:24px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:var(--radius-md);transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
 .value-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(30,144,255,.35)}
@@ -171,352 +210,93 @@ p{color:var(--ink-soft)}
 .page-header h1{margin-bottom:14px}
 .page-lead{font-size:1.05rem;color:var(--muted);max-width:620px;margin:0 auto}
 
-/* ============================================================
-   ABOUT — with SIGNATURE badge (replaces star)
-   ============================================================ */
+/* ABOUT */
 .about-no-photo{max-width:860px;margin:0 auto;padding:0 24px 40px}
-.about-hero-card{
-  position:relative;
-  background:linear-gradient(160deg,rgba(255,255,255,.88) 0%,rgba(238,246,255,.75) 100%);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border:1px solid rgba(30,144,255,.18);
-  border-radius:var(--radius-lg);
-  box-shadow:0 24px 50px -20px rgba(0,60,140,.22),0 0 0 1px rgba(30,144,255,.05),inset 0 1px 0 rgba(255,255,255,.9);
-  padding:56px 48px 48px;
-  overflow:hidden;
-  transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition);
-}
-.about-hero-card:hover{
-  transform:translateY(-4px);
-  box-shadow:0 36px 64px -24px rgba(0,60,140,.32),0 0 0 1px rgba(30,144,255,.15);
-  border-color:rgba(30,144,255,.32);
-}
-.about-hero-card::before{
-  content:'';position:absolute;top:-60px;right:-60px;
-  width:220px;height:220px;border-radius:50%;
-  border:1.5px dashed rgba(30,144,255,.28);
-  animation:ringRotate 40s linear infinite;pointer-events:none;
-}
-.about-hero-card::after{
-  content:'';position:absolute;top:-20px;right:-20px;
-  width:140px;height:140px;border-radius:50%;
-  background:radial-gradient(circle,rgba(74,168,255,.28),transparent 70%);
-  filter:blur(24px);pointer-events:none;
-}
+.about-hero-card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.88) 0%,rgba(238,246,255,.75) 100%);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(30,144,255,.18);border-radius:var(--radius-lg);box-shadow:0 24px 50px -20px rgba(0,60,140,.22),0 0 0 1px rgba(30,144,255,.05),inset 0 1px 0 rgba(255,255,255,.9);padding:56px 48px 48px;overflow:hidden;transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
+.about-hero-card:hover{transform:translateY(-4px);box-shadow:0 36px 64px -24px rgba(0,60,140,.32),0 0 0 1px rgba(30,144,255,.15);border-color:rgba(30,144,255,.32)}
+.about-hero-card::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;border:1.5px dashed rgba(30,144,255,.28);animation:ringRotate 40s linear infinite;pointer-events:none}
+.about-hero-card::after{content:'';position:absolute;top:-20px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(74,168,255,.28),transparent 70%);filter:blur(24px);pointer-events:none}
 @keyframes ringRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-
 .about-hero-content{position:relative;z-index:1;text-align:center}
-
-/* SIGNATURE — replaces star badge */
-.about-signature{
-  display:inline-block;
-  font-family:var(--font-serif);
-  font-style:italic;
-  font-weight:600;
-  font-size:2.6rem;
-  line-height:1;
-  color:var(--blue-700);
-  margin:0 auto 20px;
-  padding:0 12px;
-  position:relative;
-  letter-spacing:-.02em;
-  filter:drop-shadow(0 4px 12px rgba(30,144,255,.15));
-}
-.about-signature::after{
-  content:'';
-  position:absolute;
-  bottom:-8px;
-  left:50%;
-  transform:translateX(-50%);
-  width:60%;
-  height:2px;
-  background:linear-gradient(90deg,transparent,var(--blue-500),transparent);
-  border-radius:2px;
-  opacity:.6;
-}
-
-.about-hero-content h2{
-  font-size:clamp(1.7rem,3vw,2.3rem);
-  margin-bottom:14px;
-  font-weight:700;
-  color:var(--ink);
-  letter-spacing:-.025em;
-}
-
-.about-tagline{
-  font-family:var(--font-serif);
-  font-style:italic;
-  font-size:1.15rem;
-  font-weight:500;
-  color:var(--blue-700);
-  margin-bottom:28px;
-  opacity:.85;
-}
-
-/* 3 MINI-STAT BADGES */
+.about-signature{display:inline-block;font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:2.6rem;line-height:1;color:var(--blue-700);margin:0 auto 20px;padding:0 12px;position:relative;letter-spacing:-.02em;filter:drop-shadow(0 4px 12px rgba(30,144,255,.15))}
+.about-signature::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:60%;height:2px;background:linear-gradient(90deg,transparent,var(--blue-500),transparent);border-radius:2px;opacity:.6}
+.about-hero-content h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:14px;font-weight:700;color:var(--ink);letter-spacing:-.025em}
+.about-tagline{font-family:var(--font-serif);font-style:italic;font-size:1.15rem;font-weight:500;color:var(--blue-700);margin-bottom:28px;opacity:.85}
 .about-mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:520px;margin:0 auto 36px}
 .about-mini-stat{padding:16px 14px;background:rgba(255,255,255,.7);border:1px solid rgba(30,144,255,.2);border-radius:14px;transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
 .about-mini-stat:hover{transform:translateY(-3px);box-shadow:0 10px 22px -8px rgba(30,144,255,.35);border-color:rgba(30,144,255,.4)}
 .about-mini-stat .stat-number{display:block;font-family:var(--font-head);font-size:1.5rem;font-weight:800;color:var(--blue-700);line-height:1.1;margin-bottom:4px;letter-spacing:-.03em}
 .about-mini-stat .stat-label{display:block;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-
-/* SCANNABLE BIO */
 .about-bio{max-width:640px;margin:0 auto 8px;text-align:left}
 .about-bio-block{margin-bottom:22px}
 .about-bio-block p{font-size:1.02rem;color:var(--ink-soft);line-height:1.7;margin-bottom:10px}
 .about-bio-block p:last-child{margin-bottom:0}
 .about-bio-block strong{color:var(--blue-700);font-weight:600}
-
 .about-bullets{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-direction:column;gap:10px}
 .about-bullets li{position:relative;display:flex;align-items:flex-start;gap:12px;font-size:.98rem;color:var(--ink-soft);line-height:1.55;padding-left:30px}
 .about-bullets li::before{content:'';position:absolute;left:0;top:2px;flex-shrink:0;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#004aad,#1e90ff);box-shadow:0 4px 10px -3px rgba(30,144,255,.5)}
 .about-bullets li::after{content:'✓';position:absolute;left:6px;top:3px;color:#fff;font-size:.7rem;font-weight:700;line-height:1}
-
 .about-highlight{position:relative;margin:32px auto 28px;max-width:580px;padding:24px 28px 24px 52px;background:linear-gradient(135deg,rgba(238,246,255,.9),rgba(255,255,255,.95));border-left:4px solid var(--blue-500);border-radius:var(--radius-md);box-shadow:0 6px 18px -8px rgba(30,144,255,.22);text-align:left}
 .about-highlight .quote-mark{position:absolute;top:4px;left:16px;font-family:var(--font-serif);font-size:2.8rem;line-height:1;color:var(--blue-400);opacity:.55}
 .about-highlight p{font-family:var(--font-head);font-size:1.05rem;font-weight:600;color:var(--blue-700);margin:0;line-height:1.55}
-
 .about-open-to{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.28);border-radius:999px;font-size:.82rem;font-weight:600;color:#15803d;margin:8px auto 0}
 .about-open-to::before{content:'';width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2);animation:openToPulse 2s infinite}
 @keyframes openToPulse{0%,100%{box-shadow:0 0 0 3px rgba(34,197,94,.2)}50%{box-shadow:0 0 0 6px rgba(34,197,94,.05)}}
-
 .about-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;justify-content:center}
-
 .about-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px;position:relative;z-index:1;padding-top:28px;border-top:1px solid rgba(30,144,255,.12)}
 .about-tag{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;font-size:.82rem;font-weight:600;color:var(--blue-700);background:rgba(30,144,255,.07);border:1px solid rgba(30,144,255,.22);border-radius:999px;transition:all var(--transition);cursor:default}
 .about-tag:hover{background:linear-gradient(135deg,#004aad,#1e90ff);color:#fff;border-color:transparent;box-shadow:0 8px 20px -6px rgba(30,144,255,.65);transform:translateY(-3px)}
 .about-tag svg{width:14px;height:14px;flex-shrink:0;color:var(--blue-500);transition:color var(--transition),transform var(--transition)}
 .about-tag:hover svg{color:#fff;transform:scale(1.1)}
 
-/* ============================================================
-   TOOLKIT — with FOCUS TAGS + CLICK TO OPEN MODAL
-   ============================================================ */
+/* TOOLKIT */
 .toolkit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;padding:0 24px 40px;max-width:1200px;margin:0 auto;perspective:1200px}
-.tool-card{
-  position:relative;
-  background:rgba(255,255,255,.85);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border:1px solid var(--line);
-  border-radius:var(--radius-md);
-  padding:32px 26px 28px;
-  transform-style:preserve-3d;
-  transform:perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0);
-  transition:transform .5s cubic-bezier(.2,.9,.4,1),box-shadow .5s cubic-bezier(.2,.9,.4,1),border-color .35s ease,background .35s ease;
-  overflow:hidden;
-  will-change:transform;
-  cursor:pointer;
-}
+.tool-card{position:relative;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--radius-md);padding:32px 26px 28px;transform-style:preserve-3d;transform:perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0);transition:transform .5s cubic-bezier(.2,.9,.4,1),box-shadow .5s cubic-bezier(.2,.9,.4,1),border-color .35s ease,background .35s ease;overflow:hidden;will-change:transform;cursor:pointer}
 .tool-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(30,144,255,.06));opacity:0;transition:opacity var(--transition);pointer-events:none;border-radius:inherit}
 .tool-card:hover{transform:perspective(900px) rotateX(4deg) rotateY(-4deg) translateY(-8px);box-shadow:0 30px 50px -20px rgba(0,60,140,.35),0 0 0 1px rgba(30,144,255,.15);border-color:rgba(30,144,255,.4);background:rgba(255,255,255,.95)}
 .tool-card:hover::before{opacity:1}
 .tool-card:focus-visible{outline:2px solid var(--blue-500);outline-offset:4px}
-
 .tool-logo{display:flex;align-items:center;justify-content:flex-start;height:62px;margin-bottom:14px;transform:translateZ(20px);transition:transform .5s cubic-bezier(.2,.9,.4,1)}
 .tool-logo img,.tool-logo svg{height:52px;width:auto;max-width:100%;object-fit:contain;background:transparent;transition:transform var(--transition),filter var(--transition);filter:drop-shadow(0 4px 8px rgba(0,60,140,.12))}
 .tool-card:hover .tool-logo{transform:translateZ(30px)}
 .tool-card:hover .tool-logo img,.tool-card:hover .tool-logo svg{transform:scale(1.1) translateY(-2px);filter:drop-shadow(0 10px 18px rgba(30,144,255,.4))}
-
-.tool-focus-tags{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  margin-bottom:14px;
-  position:relative;
-  z-index:1;
-  transform:translateZ(12px);
-  transition:transform .5s cubic-bezier(.2,.9,.4,1);
-}
+.tool-focus-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;position:relative;z-index:1;transform:translateZ(12px);transition:transform .5s cubic-bezier(.2,.9,.4,1)}
 .tool-card:hover .tool-focus-tags{transform:translateZ(16px)}
-.tool-focus-tag{
-  display:inline-flex;
-  align-items:center;
-  padding:4px 10px;
-  font-size:.68rem;
-  font-weight:700;
-  letter-spacing:.04em;
-  text-transform:uppercase;
-  color:var(--blue-700);
-  background:rgba(30,144,255,.1);
-  border:1px solid rgba(30,144,255,.25);
-  border-radius:999px;
-}
-.tool-focus-tag.core{
-  background:rgba(30,144,255,.15);
-  border-color:rgba(30,144,255,.4);
-  color:var(--blue-900);
-}
-
+.tool-focus-tag{display:inline-flex;align-items:center;padding:4px 10px;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue-700);background:rgba(30,144,255,.1);border:1px solid rgba(30,144,255,.25);border-radius:999px}
+.tool-focus-tag.core{background:rgba(30,144,255,.15);border-color:rgba(30,144,255,.4);color:var(--blue-900)}
 .tool-card h3{font-size:1.15rem;margin-bottom:8px;color:var(--ink);position:relative;z-index:1;transform:translateZ(15px);transition:transform .5s cubic-bezier(.2,.9,.4,1)}
 .tool-card:hover h3{transform:translateZ(20px)}
 .tool-card p{font-size:.92rem;color:var(--muted);line-height:1.55;position:relative;z-index:1;transform:translateZ(8px);transition:transform .5s cubic-bezier(.2,.9,.4,1);margin-bottom:12px}
 .tool-card:hover p{transform:translateZ(12px)}
-
-.tool-card-more{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  font-size:.78rem;
-  font-weight:600;
-  color:var(--blue-600);
-  position:relative;
-  z-index:1;
-  opacity:.7;
-  transition:opacity var(--transition),color var(--transition);
-}
+.tool-card-more{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--blue-600);position:relative;z-index:1;opacity:.7;transition:opacity var(--transition),color var(--transition)}
 .tool-card:hover .tool-card-more{opacity:1;color:var(--blue-700)}
-.tool-card-more::after{
-  content:'→';
-  transition:transform var(--transition);
-  display:inline-block;
-}
+.tool-card-more::after{content:'→';transition:transform var(--transition);display:inline-block}
 .tool-card:hover .tool-card-more::after{transform:translateX(4px)}
 
-/* ---------- TOOL MODAL ---------- */
-.tool-modal-overlay{
-  position:fixed;inset:0;
-  background:rgba(11,18,32,.62);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  z-index:1000;
-  display:flex;align-items:center;justify-content:center;
-  padding:24px;
-  opacity:0;visibility:hidden;
-  transition:opacity .3s ease,visibility .3s ease;
-}
+/* TOOL MODAL */
+.tool-modal-overlay{position:fixed;inset:0;background:rgba(11,18,32,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
 .tool-modal-overlay.open{opacity:1;visibility:visible}
-.tool-modal{
-  position:relative;
-  max-width:620px;
-  width:100%;
-  max-height:85vh;
-  overflow-y:auto;
-  background:rgba(255,255,255,.99);
-  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
-  border:1px solid rgba(30,144,255,.28);
-  border-radius:var(--radius-lg);
-  padding:44px 40px 36px;
-  box-shadow:0 40px 90px -20px rgba(0,60,140,.5),0 0 0 1px rgba(30,144,255,.1);
-  transform:translateY(24px) scale(.96);
-  transition:transform .35s cubic-bezier(.2,.9,.4,1);
-}
+.tool-modal{position:relative;max-width:620px;width:100%;max-height:85vh;overflow-y:auto;background:rgba(255,255,255,.99);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(30,144,255,.28);border-radius:var(--radius-lg);padding:44px 40px 36px;box-shadow:0 40px 90px -20px rgba(0,60,140,.5),0 0 0 1px rgba(30,144,255,.1);transform:translateY(24px) scale(.96);transition:transform .35s cubic-bezier(.2,.9,.4,1)}
 .tool-modal-overlay.open .tool-modal{transform:translateY(0) scale(1)}
-
-.tool-modal-close{
-  position:absolute;top:16px;right:16px;
-  width:38px;height:38px;
-  border-radius:50%;
-  background:rgba(30,144,255,.08);
-  border:1px solid rgba(30,144,255,.2);
-  cursor:pointer;
-  display:grid;place-items:center;
-  color:var(--blue-700);
-  font-size:1.3rem;line-height:1;
-  transition:all var(--transition);
-  font-family:Arial,sans-serif;
-  z-index:2;
-}
+.tool-modal-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;background:rgba(30,144,255,.08);border:1px solid rgba(30,144,255,.2);cursor:pointer;display:grid;place-items:center;color:var(--blue-700);font-size:1.3rem;line-height:1;transition:all var(--transition);font-family:Arial,sans-serif;z-index:2}
 .tool-modal-close:hover{background:var(--blue-500);color:#fff;border-color:var(--blue-500);transform:rotate(90deg)}
-
-.tool-modal-header{
-  display:flex;
-  align-items:center;
-  gap:18px;
-  margin-bottom:20px;
-  padding-right:40px;
-}
-.tool-modal-logo{
-  flex-shrink:0;
-  width:72px;height:72px;
-  display:grid;place-items:center;
-  background:rgba(30,144,255,.06);
-  border:1px solid rgba(30,144,255,.15);
-  border-radius:18px;
-}
+.tool-modal-header{display:flex;align-items:center;gap:18px;margin-bottom:20px;padding-right:40px}
+.tool-modal-logo{flex-shrink:0;width:72px;height:72px;display:grid;place-items:center;background:rgba(30,144,255,.06);border:1px solid rgba(30,144,255,.15);border-radius:18px}
 .tool-modal-logo img,.tool-modal-logo svg{height:44px;width:auto;max-width:100%;object-fit:contain}
 .tool-modal-title-group{flex:1;min-width:0}
-.tool-modal-category{
-  display:inline-block;
-  font-size:.68rem;
-  font-weight:700;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:var(--blue-600);
-  margin-bottom:4px;
-}
-.tool-modal h3{
-  font-size:1.4rem;
-  color:var(--ink);
-  margin:0;
-  line-height:1.2;
-  font-weight:700;
-}
-
-.tool-modal-focus-tags{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  margin-bottom:20px;
-}
-.tool-modal-focus-tag{
-  display:inline-flex;
-  align-items:center;
-  padding:5px 12px;
-  font-size:.72rem;
-  font-weight:700;
-  letter-spacing:.04em;
-  text-transform:uppercase;
-  color:var(--blue-700);
-  background:rgba(30,144,255,.1);
-  border:1px solid rgba(30,144,255,.25);
-  border-radius:999px;
-}
-
-.tool-modal-section{
-  padding:20px 0;
-  border-top:1px solid rgba(30,144,255,.12);
-}
+.tool-modal-category{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-600);margin-bottom:4px}
+.tool-modal h3{font-size:1.4rem;color:var(--ink);margin:0;line-height:1.2;font-weight:700}
+.tool-modal-focus-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.tool-modal-focus-tag{display:inline-flex;align-items:center;padding:5px 12px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue-700);background:rgba(30,144,255,.1);border:1px solid rgba(30,144,255,.25);border-radius:999px}
+.tool-modal-section{padding:20px 0;border-top:1px solid rgba(30,144,255,.12)}
 .tool-modal-section:first-of-type{border-top:none;padding-top:8px}
-.tool-modal-section h4{
-  font-family:var(--font-head);
-  font-size:.82rem;
-  font-weight:700;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  color:var(--blue-700);
-  margin-bottom:10px;
-}
-.tool-modal-section p{
-  font-size:.98rem;
-  color:var(--ink-soft);
-  line-height:1.65;
-  margin:0;
-}
+.tool-modal-section h4{font-family:var(--font-head);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-700);margin-bottom:10px}
+.tool-modal-section p{font-size:.98rem;color:var(--ink-soft);line-height:1.65;margin:0}
+.tool-modal-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.tool-modal-list li{position:relative;padding-left:22px;font-size:.94rem;color:var(--ink-soft);line-height:1.55}
+.tool-modal-list li::before{content:'';position:absolute;left:4px;top:10px;width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#004aad,#1e90ff);box-shadow:0 0 8px rgba(30,144,255,.5)}
 
-.tool-modal-list{
-  list-style:none;
-  padding:0;
-  margin:0;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.tool-modal-list li{
-  position:relative;
-  padding-left:22px;
-  font-size:.94rem;
-  color:var(--ink-soft);
-  line-height:1.55;
-}
-.tool-modal-list li::before{
-  content:'';
-  position:absolute;
-  left:4px;top:10px;
-  width:7px;height:7px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#004aad,#1e90ff);
-  box-shadow:0 0 8px rgba(30,144,255,.5);
-}
-
-/* ---------- PROJECTS ---------- */
+/* PROJECTS */
 .projects-empty{max-width:720px;margin:0 auto;padding:0 24px 40px;text-align:center}
 .projects-empty-inner{padding:56px 36px;background:rgba(255,255,255,.7);border:1px dashed rgba(0,102,204,.3);border-radius:var(--radius-lg);transition:border-color var(--transition),background var(--transition)}
 .projects-empty-inner:hover{border-color:var(--blue-500);background:rgba(255,255,255,.9)}
@@ -524,7 +304,7 @@ p{color:var(--ink-soft)}
 .projects-empty-inner h2{font-size:1.4rem;margin-bottom:10px}
 .projects-empty-inner p{color:var(--muted);font-size:.98rem}
 
-/* ---------- FOOTER ---------- */
+/* FOOTER */
 .footer{position:relative;background:
   radial-gradient(600px 300px at 20% 0%,rgba(74,168,255,.18),transparent 70%),
   radial-gradient(600px 300px at 80% 100%,rgba(0,102,204,.12),transparent 70%),
@@ -537,7 +317,6 @@ p{color:var(--ink-soft)}
 .footer-cta .eyebrow{margin-bottom:18px}
 .footer-cta h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:14px;line-height:1.2}
 .footer-cta p.footer-cta-sub{font-size:1.05rem;color:var(--muted);max-width:520px;margin:0 auto 32px}
-
 .footer-contact-icons{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap}
 .footer-icon-btn{position:relative;display:inline-grid;place-items:center;width:60px;height:60px;border-radius:18px;background:rgba(255,255,255,.95);border:1px solid rgba(30,144,255,.28);color:var(--blue-700);transition:all var(--transition);text-decoration:none;box-shadow:0 6px 16px -6px rgba(0,60,140,.18)}
 .footer-icon-btn svg{width:26px;height:26px;transition:transform var(--transition)}
@@ -545,7 +324,6 @@ p{color:var(--ink-soft)}
 .footer-icon-btn:hover svg{transform:scale(1.15)}
 .footer-icon-btn::after{content:attr(data-label);position:absolute;bottom:-34px;left:50%;transform:translateX(-50%) translateY(4px);font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--blue-700);background:rgba(255,255,255,.96);padding:4px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity var(--transition),transform var(--transition);box-shadow:0 4px 12px -4px rgba(0,60,140,.22);border:1px solid rgba(30,144,255,.22)}
 .footer-icon-btn:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
-
 .footer-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;margin-top:32px}
 .footer-closing-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;font-family:var(--font-head);font-size:1rem;font-weight:600;color:var(--blue-700);background:rgba(255,255,255,.9);border:1px solid rgba(30,144,255,.3);border-radius:999px;cursor:pointer;transition:all var(--transition);box-shadow:var(--shadow-sm)}
 .footer-closing-btn:hover{background:linear-gradient(135deg,#004aad,#1e90ff);color:#fff;border-color:transparent;transform:translateY(-3px);box-shadow:0 16px 30px -10px rgba(30,144,255,.75)}
@@ -553,7 +331,7 @@ p{color:var(--ink-soft)}
 .footer-closing-btn::before,.footer-closing-btn::after{content:'';width:24px;height:1.5px;background:var(--blue-400);transition:background var(--transition)}
 .copyright{font-size:.8rem;color:var(--muted);padding-top:18px;border-top:1px solid var(--line);width:100%;margin-top:4px}
 
-/* ---------- THANK YOU MODAL ---------- */
+/* THANK YOU MODAL */
 .modal-overlay{position:fixed;inset:0;background:rgba(11,18,32,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:999;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
 .modal-overlay.open{opacity:1;visibility:visible}
 .modal{position:relative;max-width:480px;width:100%;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(30,144,255,.25);border-radius:var(--radius-lg);padding:44px 36px 36px;box-shadow:0 40px 80px -20px rgba(0,60,140,.45),0 0 0 1px rgba(30,144,255,.1);text-align:center;transform:translateY(20px) scale(.96);transition:transform .4s cubic-bezier(.2,.9,.4,1)}
@@ -568,7 +346,6 @@ p{color:var(--ink-soft)}
 .modal p.modal-signature{font-family:var(--font-head);font-size:1.05rem;font-weight:600;color:var(--blue-700);margin-top:16px}
 .modal-actions{margin-top:28px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
 body.modal-open{overflow:hidden}
-
 @keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.9,.4,1),transform .7s cubic-bezier(.2,.9,.4,1);will-change:opacity,transform}
@@ -642,8 +419,8 @@ body.modal-open{overflow:hidden}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   #networkCanvas{display:none}
   .reveal{opacity:1;transform:none}
-  .pulse-dot,.eyebrow .dot,.about-hero-card::before,.about-badge,.modal::before,.modal-icon,.workflow-card::before,.wf-status-dot,.wf-stage,.wf-flow-line,.wf-particle,.wf-ai-core,.wf-meter-seg,.about-open-to::before{animation:none}
-  .wf-flow-line,.wf-particle,.wf-ai-core,.wf-meter{opacity:1}
+  .pulse-dot,.eyebrow .dot,.about-hero-card::before,.about-badge,.modal::before,.modal-icon,.workflow-card::before,.wf-status-dot,.wf-stage,.wf-flow-line,.wf-particle,.wf-ai-core,.wf-meter-fill,.wf-meter-dot,.wf-data-flow line,.about-open-to::before{animation:none}
+  .wf-flow-line,.wf-particle,.wf-ai-core,.wf-meter-track,.wf-meter-progress,.wf-meter-fill{opacity:1}
   .tool-card{transform:none!important}
   .btn-primary::before,.btn-secondary::before{display:none}
 }
@@ -701,10 +478,6 @@ body.modal-open{overflow:hidden}
 
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="100%" height="100%" font-family="Inter, sans-serif" style="overflow:visible">
           <defs>
-            <linearGradient id="wfGlass" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#1e90ff" stop-opacity="0.08"/>
-              <stop offset="100%" stop-color="#1e90ff" stop-opacity="0.02"/>
-            </linearGradient>
             <linearGradient id="wfGlassCard" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
               <stop offset="100%" stop-color="#f6faff" stop-opacity="0.75"/>
@@ -726,22 +499,49 @@ body.modal-open{overflow:hidden}
               <feGaussianBlur stdDeviation="2" result="b"/>
               <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
-            <pattern id="wfCircuit" x="0" y="0" width="140" height="140" patternUnits="userSpaceOnUse">
-              <path d="M0,70 L50,70 L50,20 L100,20" stroke="#1e90ff" stroke-opacity="0.08" stroke-width="0.8" fill="none"/>
-              <circle cx="100" cy="20" r="1.5" fill="#1e90ff" fill-opacity="0.2"/>
-            </pattern>
           </defs>
 
-          <rect x="0" y="0" width="720" height="640" fill="url(#wfCircuit)" opacity="0.6"/>
+          <!-- ============================================================
+               DATA FLOW BACKGROUND PATTERN (replaces circuit pattern)
+               Subtle diagonal lines flowing top to bottom
+               ============================================================ -->
+          <g class="wf-data-flow" opacity="0.9">
+            <line x1="40" y1="0" x2="40" y2="640"/>
+            <line x1="120" y1="0" x2="120" y2="640"/>
+            <line x1="200" y1="0" x2="200" y2="640"/>
+            <line x1="280" y1="0" x2="280" y2="640"/>
+            <line x1="360" y1="0" x2="360" y2="640"/>
+            <line x1="440" y1="0" x2="440" y2="640"/>
+            <line x1="520" y1="0" x2="520" y2="640"/>
+            <line x1="600" y1="0" x2="600" y2="640"/>
+            <line x1="680" y1="0" x2="680" y2="640"/>
+            <!-- Diagonal accents -->
+            <line x1="0" y1="80" x2="720" y2="80" stroke-dasharray="1 12"/>
+            <line x1="0" y1="240" x2="720" y2="240" stroke-dasharray="1 12"/>
+            <line x1="0" y1="400" x2="720" y2="400" stroke-dasharray="1 12"/>
+            <line x1="0" y1="560" x2="720" y2="560" stroke-dasharray="1 12"/>
+          </g>
 
+          <!-- ============================================================
+               FLOW METER — continuous race track with 3 animated dots
+               ============================================================ -->
           <g class="wf-meter">
-            <rect class="wf-meter-seg s1" x="310" y="8" width="30" height="3" rx="1.5"/>
-            <rect class="wf-meter-seg s2" x="345" y="8" width="30" height="3" rx="1.5"/>
-            <rect class="wf-meter-seg s3" x="380" y="8" width="30" height="3" rx="1.5"/>
+            <!-- Track -->
+            <line class="wf-meter-track" x1="290" y1="10" x2="430" y2="10" stroke="#1e90ff" stroke-width="2" stroke-opacity="0.2" stroke-linecap="round"/>
+            <!-- Progress fill -->
+            <line class="wf-meter-progress" x1="290" y1="10" x2="430" y2="10" stroke="#1e90ff" stroke-width="2" stroke-linecap="round" stroke-opacity="0.35"/>
+            <line class="wf-meter-fill" x1="290" y1="10" x2="430" y2="10" stroke="#1e90ff" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- 3 dots along the track -->
+            <circle class="wf-meter-dot d1" cx="310" cy="10" r="3"/>
+            <circle class="wf-meter-dot d2" cx="360" cy="10" r="3"/>
+            <circle class="wf-meter-dot d3" cx="410" cy="10" r="3"/>
           </g>
 
           <text x="360" y="34" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="17" font-weight="800" fill="#004aad" letter-spacing="-0.02em">AI-POWERED PAID ADS WORKFLOW</text>
 
+          <!-- ============================================================
+               STAGE 1
+               ============================================================ -->
           <g class="wf-stage">
             <text x="50" y="88" font-family="'Space Grotesk', sans-serif" font-size="52" font-weight="800" fill="#1e90ff" opacity="0.08">01</text>
             <text x="46" y="80" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700" fill="#1e90ff" letter-spacing="2">STAGE 1</text>
@@ -783,17 +583,23 @@ body.modal-open{overflow:hidden}
           <line class="wf-flow-line" x1="360" y1="188" x2="360" y2="220" stroke="#1e90ff" stroke-width="2"/>
           <circle class="wf-particle p1" cx="360" cy="188" r="3.5"/>
 
+          <!-- ============================================================
+               STAGE 2 — Google and Meta cards (now distinct)
+               ============================================================ -->
           <g class="wf-stage">
             <text x="50" y="248" font-family="'Space Grotesk', sans-serif" font-size="52" font-weight="800" fill="#7c4dff" opacity="0.08">02</text>
             <text x="46" y="248" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700" fill="#7c4dff" letter-spacing="2">STAGE 2</text>
             <text x="46" y="266" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="700" fill="#0b1220">Paid Ads Execution</text>
 
+            <!-- GOOGLE ADS CARD — shorter height, search/display/video placements -->
             <g>
-              <rect x="60" y="285" width="280" height="180" rx="12" fill="url(#wfGlassCard)" stroke="#1e90ff" stroke-opacity="0.28" stroke-width="1"/>
+              <rect x="60" y="285" width="280" height="170" rx="12" fill="url(#wfGlassCard)" stroke="#1e90ff" stroke-opacity="0.28" stroke-width="1"/>
               <rect x="60" y="285" width="280" height="4" rx="2" fill="url(#googleTop)"/>
+              <!-- Watermark -->
               <g transform="translate(310, 320)" opacity="0.06">
                 <path d="M-14,-14 L14,-14 L0,14 Z" fill="none" stroke="#4285F4" stroke-width="4" stroke-linejoin="round"/>
               </g>
+              <!-- Logo -->
               <g transform="translate(86, 315)">
                 <path d="M-6,-6 L6,-6 L0,6 Z" fill="none" stroke="#4285F4" stroke-width="1.4" stroke-linejoin="round"/>
                 <path d="M-6,-6 L0,6" stroke="#EA4335" stroke-width="1.4" stroke-linecap="round"/>
@@ -801,50 +607,84 @@ body.modal-open{overflow:hidden}
               </g>
               <text x="104" y="319" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#0b1220" letter-spacing="0.05em">GOOGLE ADS</text>
 
+              <!-- Channel icons top-right -->
+              <g transform="translate(316, 314)" opacity="0.55">
+                <!-- Search icon -->
+                <circle cx="0" cy="0" r="3" fill="none" stroke="#1e90ff" stroke-width="1"/>
+                <line x1="2" y1="2" x2="3.5" y2="3.5" stroke="#1e90ff" stroke-width="1" stroke-linecap="round"/>
+                <!-- Display icon -->
+                <rect x="6" y="-3" width="5" height="6" rx="0.5" fill="none" stroke="#1e90ff" stroke-width="1"/>
+              </g>
+
+              <!-- Bullet pills -->
               <g font-family="Inter, sans-serif" font-size="8" font-weight="500" fill="#0b1220">
                 <rect x="80" y="335" width="118" height="16" rx="8" fill="rgba(30,144,255,0.08)" stroke="rgba(30,144,255,0.25)" stroke-width="0.6"/>
                 <text x="90" y="346">Search Intent Campaigns</text>
 
-                <rect x="80" y="357" width="130" height="16" rx="8" fill="rgba(30,144,255,0.08)" stroke="rgba(30,144,255,0.25)" stroke-width="0.6"/>
-                <text x="90" y="368">High-Intent Keywords</text>
+                <rect x="80" y="355" width="130" height="16" rx="8" fill="rgba(30,144,255,0.08)" stroke="rgba(30,144,255,0.25)" stroke-width="0.6"/>
+                <text x="90" y="366">High-Intent Keywords</text>
 
-                <rect x="80" y="379" width="122" height="16" rx="8" fill="rgba(30,144,255,0.08)" stroke="rgba(30,144,255,0.25)" stroke-width="0.6"/>
-                <text x="90" y="390">Negative Keyword Control</text>
+                <rect x="80" y="375" width="122" height="16" rx="8" fill="rgba(30,144,255,0.08)" stroke="rgba(30,144,255,0.25)" stroke-width="0.6"/>
+                <text x="90" y="386">Negative Keyword Control</text>
 
-                <rect x="80" y="401" width="118" height="16" rx="8" fill="rgba(30,144,255,0.08)" stroke="rgba(30,144,255,0.25)" stroke-width="0.6"/>
-                <text x="90" y="412">Performance Max Setup</text>
+                <rect x="80" y="395" width="118" height="16" rx="8" fill="rgba(30,144,255,0.08)" stroke="rgba(30,144,255,0.25)" stroke-width="0.6"/>
+                <text x="90" y="406">Performance Max Setup</text>
+              </g>
+
+              <!-- Placement chips at bottom -->
+              <g font-family="Inter, sans-serif" font-size="6.5" font-weight="600" fill="#1e90ff">
+                <text x="80" y="430" opacity="0.75">Search · Display · Video</text>
               </g>
             </g>
 
+            <!-- AI CORE between cards (RUN BOTH text removed) -->
             <g class="wf-ai-core" transform="translate(360, 375)">
               <circle r="22" fill="#ffffff" stroke="#1e90ff" stroke-width="1.4" stroke-opacity="0.4" filter="url(#wfGlowCyan)"/>
               <path d="M0,-10 L2,-2 L10,0 L2,2 L0,10 L-2,2 L-10,0 L-2,-2 Z" fill="#1e90ff" opacity="0.85"/>
             </g>
-            <text class="wf-ai-core" x="360" y="405" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="700" fill="#1e90ff" letter-spacing="0.5">RUN BOTH</text>
 
+            <!-- META ADS CARD — taller, full-funnel placements -->
             <g>
               <rect x="380" y="285" width="280" height="180" rx="12" fill="url(#wfGlassCard)" stroke="#7c4dff" stroke-opacity="0.28" stroke-width="1"/>
               <rect x="380" y="285" width="280" height="4" rx="2" fill="url(#metaTop)"/>
+              <!-- Watermark -->
               <g transform="translate(630, 320)" opacity="0.06">
                 <path d="M-14,0 Q-14,-10 0,-10 Q10,-10 12,-4 Q14,2 18,0 Q20,-10 12,-12 Q-4,-14 -14,0 Z" fill="none" stroke="#0081FB" stroke-width="4" stroke-linecap="round"/>
               </g>
+              <!-- Logo -->
               <g transform="translate(406, 315)">
                 <path d="M-6,0 Q-6,-6 0,-6 Q5,-6 6,-2 Q7,2 8,0 Q9,-5 6,-6 Q-1,-7 -6,0 Z" fill="none" stroke="#0081FB" stroke-width="1.3" stroke-linecap="round"/>
               </g>
               <text x="424" y="319" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#0b1220" letter-spacing="0.05em">META ADS</text>
 
+              <!-- Channel icons top-right (FB + IG) -->
+              <g transform="translate(636, 314)" opacity="0.55">
+                <!-- Facebook f -->
+                <path d="M-1,-4 L-1,-1 L-3,-1 L-3,1 L-1,1 L-1,4 L1,4 L1,1 L3,1 L3,-1 L1,-1 L1,-3 Q1,-4 2,-4 L2,-5 Q0,-5 -1,-4 Z" fill="#0081FB"/>
+                <!-- Instagram circle -->
+                <rect x="5" y="-4" width="6" height="6" rx="1.5" fill="none" stroke="#7c4dff" stroke-width="0.9"/>
+                <circle cx="8" cy="-1" r="1.2" fill="none" stroke="#7c4dff" stroke-width="0.9"/>
+                <circle cx="10.5" cy="-3.5" r="0.4" fill="#7c4dff"/>
+              </g>
+
+              <!-- Bullet pills -->
               <g font-family="Inter, sans-serif" font-size="8" font-weight="500" fill="#0b1220">
                 <rect x="400" y="335" width="108" height="16" rx="8" fill="rgba(124,77,255,0.08)" stroke="rgba(124,77,255,0.25)" stroke-width="0.6"/>
                 <text x="410" y="346">Full-Funnel Social Ads</text>
 
-                <rect x="400" y="357" width="122" height="16" rx="8" fill="rgba(124,77,255,0.08)" stroke="rgba(124,77,255,0.25)" stroke-width="0.6"/>
-                <text x="410" y="368">Prospecting &amp; Retargeting</text>
+                <rect x="400" y="355" width="122" height="16" rx="8" fill="rgba(124,77,255,0.08)" stroke="rgba(124,77,255,0.25)" stroke-width="0.6"/>
+                <text x="410" y="366">Prospecting &amp; Retargeting</text>
 
-                <rect x="400" y="379" width="118" height="16" rx="8" fill="rgba(124,77,255,0.08)" stroke="rgba(124,77,255,0.25)" stroke-width="0.6"/>
-                <text x="410" y="390">Creative &amp; Ad Testing</text>
+                <rect x="400" y="375" width="118" height="16" rx="8" fill="rgba(124,77,255,0.08)" stroke="rgba(124,77,255,0.25)" stroke-width="0.6"/>
+                <text x="410" y="386">Creative &amp; Ad Testing</text>
 
-                <rect x="400" y="401" width="128" height="16" rx="8" fill="rgba(124,77,255,0.08)" stroke="rgba(124,77,255,0.25)" stroke-width="0.6"/>
-                <text x="410" y="412">Custom &amp; Lookalike Audiences</text>
+                <rect x="400" y="395" width="128" height="16" rx="8" fill="rgba(124,77,255,0.08)" stroke="rgba(124,77,255,0.25)" stroke-width="0.6"/>
+                <text x="410" y="406">Custom &amp; Lookalike Audiences</text>
+              </g>
+
+              <!-- Placement chips at bottom -->
+              <g font-family="Inter, sans-serif" font-size="6.5" font-weight="600" fill="#7c4dff">
+                <text x="400" y="440" opacity="0.75">Facebook · Instagram · Reels</text>
               </g>
             </g>
           </g>
@@ -852,6 +692,9 @@ body.modal-open{overflow:hidden}
           <line class="wf-flow-line" x1="360" y1="472" x2="360" y2="504" stroke="#7c4dff" stroke-width="2"/>
           <circle class="wf-particle p2" cx="360" cy="472" r="3.5"/>
 
+          <!-- ============================================================
+               STAGE 3
+               ============================================================ -->
           <g class="wf-stage">
             <text x="50" y="532" font-family="'Space Grotesk', sans-serif" font-size="52" font-weight="800" fill="#10b981" opacity="0.08">03</text>
             <text x="46" y="524" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700" fill="#10b981" letter-spacing="2">STAGE 3</text>
@@ -926,7 +769,6 @@ body.modal-open{overflow:hidden}
   <div class="about-no-photo">
     <div class="about-hero-card reveal">
       <div class="about-hero-content">
-        <!-- SIGNATURE replaces star badge -->
         <div class="about-signature" aria-hidden="true">Sapna</div>
 
         <h2>Hi, I'm Sapna Pareek</h2>
@@ -1020,7 +862,6 @@ body.modal-open{overflow:hidden}
   </div>
 
   <div class="toolkit-grid" id="toolkitGrid">
-    <!-- Google Ads -->
     <article class="tool-card reveal" tabindex="0" role="button"
       data-title="Google Ads"
       data-category="Paid Advertising"
@@ -1039,7 +880,6 @@ body.modal-open{overflow:hidden}
       <span class="tool-card-more">See how I use it</span>
     </article>
 
-    <!-- Meta Ads -->
     <article class="tool-card reveal" tabindex="0" role="button"
       data-title="Meta Ads"
       data-category="Paid Advertising"
@@ -1058,7 +898,6 @@ body.modal-open{overflow:hidden}
       <span class="tool-card-more">See how I use it</span>
     </article>
 
-    <!-- WordPress -->
     <article class="tool-card reveal" tabindex="0" role="button"
       data-title="WordPress"
       data-category="Content & Web"
@@ -1077,7 +916,6 @@ body.modal-open{overflow:hidden}
       <span class="tool-card-more">See how I use it</span>
     </article>
 
-    <!-- Canva -->
     <article class="tool-card reveal" tabindex="0" role="button"
       data-title="Canva"
       data-category="Content & Design"
@@ -1102,7 +940,6 @@ body.modal-open{overflow:hidden}
       <span class="tool-card-more">See how I use it</span>
     </article>
 
-    <!-- Google Search Console -->
     <article class="tool-card reveal" tabindex="0" role="button"
       data-title="Google Search Console"
       data-category="Analytics & Tracking"
@@ -1121,7 +958,6 @@ body.modal-open{overflow:hidden}
       <span class="tool-card-more">See how I use it</span>
     </article>
 
-    <!-- Google Analytics 4 -->
     <article class="tool-card reveal" tabindex="0" role="button"
       data-title="Google Analytics 4"
       data-category="Analytics & Tracking"
@@ -1140,7 +976,6 @@ body.modal-open{overflow:hidden}
       <span class="tool-card-more">See how I use it</span>
     </article>
 
-    <!-- Google Keyword Planner -->
     <article class="tool-card reveal" tabindex="0" role="button"
       data-title="Google Keyword Planner"
       data-category="Paid Advertising & SEO"
@@ -1169,7 +1004,6 @@ body.modal-open{overflow:hidden}
       <span class="tool-card-more">See how I use it</span>
     </article>
 
-    <!-- Google Tag Manager -->
     <article class="tool-card reveal" tabindex="0" role="button"
       data-title="Google Tag Manager"
       data-category="Analytics & Tracking"
@@ -1435,9 +1269,8 @@ body.modal-open{overflow:hidden}
     toolModalLogo.innerHTML = getLogoHTML(logo);
 
     toolModalFocusTags.innerHTML = focus.map(function(tag, i){
-      const cls = i === 0 && tag === 'Core' ? 'tool-modal-focus-tag' : 'tool-modal-focus-tag';
       const style = i === 0 && tag === 'Core' ? ' style="background:rgba(30,144,255,0.18);border-color:rgba(30,144,255,0.45);color:#003c8f;"' : '';
-      return '<span class="' + cls + '"' + style + '>' + tag + '</span>';
+      return '<span class="tool-modal-focus-tag"' + style + '>' + tag + '</span>';
     }).join('');
 
     toolModalLong.textContent = long;
