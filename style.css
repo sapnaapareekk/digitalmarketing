@@ -1,6 +1,6 @@
 /* ============================================================
    SAPNA PAREEK — DIGITAL MARKETING PORTFOLIO
-   Hero right column: AI-Powered Paid Ads Workflow diagram
+   Full stylesheet · Light theme · Click-to-animate workflow
    ============================================================ */
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -112,7 +112,11 @@ p { color: var(--ink-soft); }
   border-bottom: 1px solid var(--line);
 }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
-.logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; color: var(--ink); cursor: pointer; }
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-head); font-weight: 700;
+  font-size: 1.05rem; color: var(--ink); cursor: pointer;
+}
 .logo-mark {
   display: inline-grid; place-items: center;
   width: 38px; height: 38px; border-radius: 12px;
@@ -130,7 +134,8 @@ p { color: var(--ink-soft); }
   padding: 10px 16px; font-size: 0.94rem; font-weight: 500;
   color: var(--ink-soft); border-radius: 10px;
   transition: color var(--transition), background var(--transition);
-  cursor: pointer; background: none; border: none; font-family: var(--font-body);
+  cursor: pointer; background: none; border: none;
+  font-family: var(--font-body);
 }
 .nav-link::after {
   content: ''; position: absolute;
@@ -256,52 +261,195 @@ p { color: var(--ink-soft); }
 }
 
 /* ============================================================
-   HERO RIGHT: AI-POWERED PAID ADS WORKFLOW DIAGRAM CARD
+   WORKFLOW DIAGRAM — light theme + click-to-animate
    ============================================================ */
 .hero-visual {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 520px;
+  min-height: 540px;
+  perspective: 1200px;
 }
 
 .workflow-card {
   position: relative;
   width: 100%;
   max-width: 660px;
-  background: linear-gradient(160deg, #0B132B 0%, #0A1024 60%, #070C1C 100%);
-  border: 1px solid rgba(0, 229, 255, 0.28);
-  border-radius: 20px;
-  padding: 22px 22px 18px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(30, 144, 255, 0.28);
+  border-radius: 22px;
+  padding: 20px 20px 16px;
   box-shadow:
-    0 30px 60px -22px rgba(0, 60, 140, 0.45),
-    0 0 0 1px rgba(0, 229, 255, 0.08),
-    inset 0 0 40px rgba(0, 229, 255, 0.04);
+    0 30px 60px -22px rgba(0, 60, 140, 0.28),
+    0 0 0 1px rgba(30, 144, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   overflow: hidden;
-  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.9, 0.4, 1),
+    box-shadow 0.6s cubic-bezier(0.2, 0.9, 0.4, 1),
+    border-color 0.6s ease;
+  transform-style: preserve-3d;
 }
-
 .workflow-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px) rotateX(2deg);
   box-shadow:
-    0 40px 80px -25px rgba(0, 229, 255, 0.35),
-    0 0 0 1px rgba(0, 229, 255, 0.15),
-    inset 0 0 50px rgba(0, 229, 255, 0.06);
+    0 45px 80px -25px rgba(0, 80, 200, 0.38),
+    0 0 0 1px rgba(30, 144, 255, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  border-color: rgba(30, 144, 255, 0.45);
 }
 
-/* Circuit pattern overlay */
+/* Soft blue aura behind card */
 .workflow-card::before {
   content: '';
-  position: absolute; inset: 0; pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cpath d='M0,70 L50,70 L50,20 L100,20' stroke='%2300E5FF' stroke-opacity='0.10' stroke-width='1' fill='none'/%3E%3Ccircle cx='100' cy='20' r='2' fill='%2300E5FF' fill-opacity='0.3'/%3E%3Cpath d='M70,140 L70,90 L120,90' stroke='%237C4DFF' stroke-opacity='0.08' stroke-width='1' fill='none'/%3E%3Ccircle cx='120' cy='90' r='2' fill='%237C4DFF' fill-opacity='0.25'/%3E%3C/svg%3E");
-  opacity: 0.7;
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(circle at 50% 50%, rgba(30, 144, 255, 0.18), transparent 60%);
+  z-index: -1;
+  opacity: 0.8;
+  filter: blur(30px);
+  animation: auraShift 8s ease-in-out infinite;
+}
+@keyframes auraShift {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50%      { transform: scale(1.1); opacity: 0.9; }
+}
+
+/* Subtle grid texture */
+.workflow-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(30, 144, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 144, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  border-radius: inherit;
+  mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 80%);
 }
 
 .workflow-card svg {
-  position: relative; z-index: 1;
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* Status pill */
+.wf-status {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-700);
+  background: rgba(30, 144, 255, 0.1);
+  border: 1px solid rgba(30, 144, 255, 0.25);
+  padding: 5px 10px;
+  border-radius: 999px;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.workflow-card.flow-active .wf-status { opacity: 1; transform: translateY(0); }
+.wf-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  animation: wfStatusDot 1.4s ease-in-out infinite;
+}
+@keyframes wfStatusDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+  50%      { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+}
+
+/* Hint */
+.wf-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(30, 144, 255, 0.7);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(30, 144, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 3;
+  animation: wfHintPulse 2.4s ease-in-out infinite;
+  transition: opacity 0.4s ease;
+}
+.workflow-card.flow-active .wf-hint { opacity: 0; }
+@keyframes wfHintPulse {
+  0%, 100% { opacity: 0.55; transform: translateX(-50%) scale(1); }
+  50%      { opacity: 0.95; transform: translateX(-50%) scale(1.03); }
+}
+
+/* Flow lines & particles (hidden by default) */
+.wf-flow-line {
+  stroke-dasharray: 6 8;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.workflow-card.flow-active .wf-flow-line {
+  opacity: 1;
+  animation: wfFlowDash 1.2s linear infinite;
+}
+@keyframes wfFlowDash { to { stroke-dashoffset: -28; } }
+
+.wf-particle {
+  fill: #1e90ff;
+  filter: drop-shadow(0 0 6px rgba(30, 144, 255, 0.9));
+  opacity: 0;
+}
+.workflow-card.flow-active .wf-particle {
+  opacity: 1;
+  animation: wfParticleTravel 3.6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+.workflow-card.flow-active .wf-particle:nth-of-type(1) { animation-delay: 0s; }
+.workflow-card.flow-active .wf-particle:nth-of-type(2) { animation-delay: 0.8s; }
+.workflow-card.flow-active .wf-particle:nth-of-type(3) { animation-delay: 1.6s; }
+.workflow-card.flow-active .wf-particle:nth-of-type(4) { animation-delay: 2.4s; }
+@keyframes wfParticleTravel {
+  0%   { transform: translateY(0); opacity: 0; }
+  10%  { opacity: 1; }
+  50%  { transform: translateY(80px); opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(160px); opacity: 0; }
+}
+
+/* Stage glow sequencing */
+.wf-stage { transition: filter 0.4s ease, opacity 0.4s ease; }
+.workflow-card.flow-active .wf-stage { animation: wfStagePulse 3.6s ease-in-out infinite; }
+.workflow-card.flow-active .wf-stage:nth-of-type(1) { animation-delay: 0s; }
+.workflow-card.flow-active .wf-stage:nth-of-type(2) { animation-delay: 0.6s; }
+.workflow-card.flow-active .wf-stage:nth-of-type(3) { animation-delay: 1.2s; }
+@keyframes wfStagePulse {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(30, 144, 255, 0)); }
+  40%      { filter: drop-shadow(0 0 12px rgba(30, 144, 255, 0.55)); }
+  60%      { filter: drop-shadow(0 0 14px rgba(30, 144, 255, 0.65)); }
 }
 
 /* ---------- VALUE STRIP ---------- */
@@ -341,11 +489,7 @@ p { color: var(--ink-soft); }
 }
 
 /* ---------- ABOUT ---------- */
-.about-no-photo {
-  max-width: 820px;
-  margin: 0 auto;
-  padding: 0 24px 40px;
-}
+.about-no-photo { max-width: 820px; margin: 0 auto; padding: 0 24px 40px; }
 .about-hero-card {
   position: relative;
   background: rgba(255, 255, 255, 0.85);
@@ -508,8 +652,7 @@ p { color: var(--ink-soft); }
   filter: drop-shadow(0 4px 8px rgba(0, 60, 140, 0.12));
 }
 .tool-card:hover .tool-logo { transform: translateZ(30px); }
-.tool-card:hover .tool-logo img,
-.tool-card:hover .tool-logo svg {
+.tool-card:hover .tool-logo img, .tool-card:hover .tool-logo svg {
   transform: scale(1.1) translateY(-2px);
   filter: drop-shadow(0 10px 18px rgba(30, 144, 255, 0.4));
 }
@@ -529,10 +672,7 @@ p { color: var(--ink-soft); }
 .tool-card:hover p { transform: translateZ(12px); }
 
 /* ---------- PROJECTS ---------- */
-.projects-empty {
-  max-width: 720px; margin: 0 auto;
-  padding: 0 24px 40px; text-align: center;
-}
+.projects-empty { max-width: 720px; margin: 0 auto; padding: 0 24px 40px; text-align: center; }
 .projects-empty-inner {
   padding: 56px 36px;
   background: rgba(255, 255, 255, 0.7);
@@ -828,6 +968,8 @@ body.modal-open { overflow: hidden; }
   .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 16px 24px; }
   .hero-cta .btn { padding: 12px 22px; font-size: 0.92rem; }
   .workflow-card { padding: 16px 14px 14px; border-radius: 16px; }
+  .wf-hint { font-size: 0.6rem; padding: 3px 10px; }
+  .wf-status { font-size: 0.6rem; padding: 4px 8px; top: 10px; right: 10px; }
   .toolkit-grid { grid-template-columns: 1fr; gap: 18px; }
   .tool-logo img, .tool-logo svg { height: 46px; }
   .page-header { padding: 20px 18px 30px; }
@@ -838,14 +980,11 @@ body.modal-open { overflow: hidden; }
   .about-badge { width: 80px; height: 80px; border-radius: 22px; margin-bottom: 20px; }
   .about-badge svg { width: 40px; height: 40px; }
   .tool-card, .tool-card:hover { transform: none; }
-  .tool-card:hover .tool-logo,
-  .tool-card:hover h3,
-  .tool-card:hover p { transform: none; }
+  .tool-card:hover .tool-logo, .tool-card:hover h3, .tool-card:hover p { transform: none; }
   .footer-cta { padding: 48px 18px 36px; }
   .footer-cta-inner { padding: 32px 20px; border-radius: var(--radius-md); }
   .footer-closing-btn { font-size: 0.9rem; padding: 12px 22px; }
-  .footer-closing-btn::before,
-  .footer-closing-btn::after { width: 16px; }
+  .footer-closing-btn::before, .footer-closing-btn::after { width: 16px; }
   .footer-icon-btn { width: 54px; height: 54px; border-radius: 16px; }
   .footer-icon-btn svg { width: 22px; height: 22px; }
   .footer-icon-btn::after { bottom: -30px; font-size: 0.65rem; padding: 3px 8px; }
@@ -874,7 +1013,13 @@ body.modal-open { overflow: hidden; }
   .reveal { opacity: 1; transform: none; }
   .pulse-dot, .eyebrow .dot,
   .about-hero-card::before, .about-badge,
-  .modal::before, .modal-icon { animation: none; }
+  .modal::before, .modal-icon,
+  .workflow-card::before, .wf-hint, .wf-status-dot { animation: none; }
+  .workflow-card.flow-active .wf-stage,
+  .workflow-card.flow-active .wf-flow-line,
+  .workflow-card.flow-active .wf-particle { animation: none !important; }
+  .workflow-card.flow-active .wf-flow-line,
+  .workflow-card.flow-active .wf-particle { opacity: 1; }
   .tool-card { transform: none !important; }
   .btn-primary::before, .btn-secondary::before { display: none; }
 }
