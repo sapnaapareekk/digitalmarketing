@@ -1,6 +1,7 @@
 /* ============================================================
    SAPNA PAREEK — PORTFOLIO
-   External stylesheet for index.html
+   Signature removed · AI Running removed · MBA corrected ·
+   "How I use it" modal section removed · Mobile optimized
    ============================================================ */
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -260,14 +261,14 @@ p { color: var(--ink-soft); }
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 620px;
+  min-height: 600px;
   perspective: 1400px;
 }
 
 .workflow-card {
   position: relative;
   width: 100%;
-  max-width: 720px;
+  max-width: 700px;
   background: transparent;
   border: none;
   padding: 16px;
@@ -293,39 +294,6 @@ p { color: var(--ink-soft); }
 
 .diagram-desktop { display: block; width: 100%; height: auto; }
 .diagram-mobile { display: none; width: 100%; height: auto; }
-
-.wf-status {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-body);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--blue-700);
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(30, 144, 255, 0.3);
-  padding: 5px 12px;
-  border-radius: 999px;
-  z-index: 4;
-  box-shadow: 0 4px 12px -4px rgba(0, 60, 140, 0.2);
-}
-.wf-status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-  animation: wfStatusDot 1.4s ease-in-out infinite;
-}
-@keyframes wfStatusDot {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
-  50%      { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
-}
 
 .wf-flow-line {
   stroke-dasharray: 5 7;
@@ -486,35 +454,9 @@ p { color: var(--ink-soft); }
 }
 
 .about-hero-content { position: relative; z-index: 1; text-align: center; }
-.about-signature {
-  display: inline-block;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 600;
-  font-size: clamp(1.9rem, 4vw, 2.6rem);
-  line-height: 1;
-  color: var(--blue-700);
-  margin: 0 auto 20px;
-  padding: 0 12px;
-  position: relative;
-  letter-spacing: -0.02em;
-  filter: drop-shadow(0 4px 12px rgba(30, 144, 255, 0.15));
-}
-.about-signature::after {
-  content: '';
-  position: absolute;
-  bottom: -8px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--blue-500), transparent);
-  border-radius: 2px;
-  opacity: 0.6;
-}
 
 .about-hero-content h2 {
-  font-size: clamp(1.4rem, 3vw, 2.3rem);
+  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
   margin-bottom: 14px;
   font-weight: 700;
   color: var(--ink);
@@ -526,8 +468,8 @@ p { color: var(--ink-soft); }
   font-size: clamp(1rem, 2vw, 1.15rem);
   font-weight: 500;
   color: var(--blue-700);
-  margin-bottom: 28px;
-  opacity: 0.85;
+  margin-bottom: 32px;
+  opacity: 0.9;
 }
 
 .about-mini-stats {
@@ -732,7 +674,7 @@ p { color: var(--ink-soft); }
   overflow: hidden;
   will-change: transform;
   cursor: pointer;
-  min-height: 260px;
+  min-height: 240px;
 }
 .tool-card::before {
   content: '';
@@ -832,7 +774,7 @@ p { color: var(--ink-soft); }
 }
 .tool-card:hover .tool-card-more::after { transform: translateX(4px); }
 
-/* TOOL MODAL */
+/* TOOL MODAL — "How I use it" section removed */
 .tool-modal-overlay {
   position: fixed;
   inset: 0;
@@ -1296,6 +1238,7 @@ body.modal-open { overflow: hidden; }
   50%      { transform: translateY(-6px); }
 }
 
+/* SCROLL REVEAL */
 .reveal {
   opacity: 0;
   transform: translateY(22px);
@@ -1305,7 +1248,9 @@ body.modal-open { overflow: hidden; }
 }
 .reveal.in-view { opacity: 1; transform: translateY(0); }
 
-/* RESPONSIVE */
+/* ============================================================
+   RESPONSIVE — DESKTOP FIRST
+   ============================================================ */
 @media (max-width: 1100px) {
   .hero { grid-template-columns: 1fr; gap: 50px; padding: 60px 24px 40px; }
   .hero-visual { min-height: auto; }
@@ -1316,6 +1261,8 @@ body.modal-open { overflow: hidden; }
   .about-hero-card { padding: 44px 32px 38px; }
   .footer-cta-inner { padding: 36px 24px; }
 }
+
+/* TABLET */
 @media (max-width: 720px) {
   .container { padding: 0 18px; }
   .nav { height: 64px; }
@@ -1350,8 +1297,6 @@ body.modal-open { overflow: hidden; }
   .diagram-mobile { display: block; }
 
   .workflow-card { padding: 8px; max-width: 100%; }
-  .wf-status { font-size: 0.6rem; padding: 4px 8px; top: 14px; right: 14px; }
-  .wf-status-dot { width: 5px; height: 5px; }
 
   .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 16px 24px; }
   .hero-cta { width: 100%; }
@@ -1404,6 +1349,8 @@ body.modal-open { overflow: hidden; }
   .tool-card:hover p,
   .tool-card:hover .tool-focus-tags { transform: none; }
 }
+
+/* MOBILE */
 @media (max-width: 480px) {
   body { font-size: 15px; }
   h1 { font-size: clamp(1.85rem, 7vw, 2.4rem); letter-spacing: -0.03em; }
@@ -1419,9 +1366,7 @@ body.modal-open { overflow: hidden; }
   .about-hero-card { padding: 28px 18px; border-radius: 20px; }
   .about-hero-card::before { width: 140px; height: 140px; top: -40px; right: -40px; }
   .about-hero-card::after { width: 100px; height: 100px; filter: blur(18px); }
-  .about-signature { font-size: 1.9rem; margin-bottom: 16px; }
-  .about-signature::after { bottom: -6px; height: 1.5px; }
-  .about-hero-content h2 { font-size: 1.3rem; margin-bottom: 10px; }
+  .about-hero-content h2 { font-size: 1.35rem; margin-bottom: 12px; }
   .about-tagline { font-size: 0.98rem; margin-bottom: 22px; }
   .about-mini-stats { gap: 8px; margin-bottom: 22px; }
   .about-mini-stat { padding: 12px 14px; border-radius: 12px; }
@@ -1455,90 +1400,4 @@ body.modal-open { overflow: hidden; }
   .footer-closing-btn::before, .footer-closing-btn::after { width: 14px; }
   .copyright { font-size: 0.72rem; }
 
-  .tool-card { padding: 22px 18px 20px; border-radius: 14px; }
-  .tool-logo img, .tool-logo svg { height: 42px; }
-  .tool-card h3 { font-size: 1.05rem; }
-  .tool-card p { font-size: 0.88rem; }
-  .tool-focus-tag { font-size: 0.62rem; padding: 3px 8px; }
-
-  .tool-modal-overlay { padding: 12px; }
-  .tool-modal { padding: 24px 18px 20px; border-radius: 20px; }
-  .tool-modal h3 { font-size: 1.1rem; }
-  .tool-modal-category { font-size: 0.62rem; }
-  .tool-modal-focus-tag { font-size: 0.65rem; padding: 4px 10px; }
-  .tool-modal-section h4 { font-size: 0.76rem; }
-  .tool-modal-section p { font-size: 0.9rem; }
-  .tool-modal-list li { font-size: 0.88rem; }
-
-  .modal { padding: 32px 20px 26px; }
-  .modal h3 { font-size: 1.15rem; }
-  .modal p { font-size: 0.92rem; }
-  .modal-icon { width: 56px; height: 56px; }
-
-  .value-strip { padding: 30px 18px 15px; gap: 16px; }
-  .value-item { padding: 20px; gap: 14px; }
-  .value-item h3 { font-size: 0.98rem; }
-  .value-item p { font-size: 0.85rem; }
-  .page-header { padding: 16px 18px 26px; }
-  .page-lead { font-size: 0.95rem; }
-  .projects-empty { padding: 0 18px 30px; }
-  .projects-empty-inner { padding: 40px 24px; }
-  .projects-empty-inner h2 { font-size: 1.2rem; }
-}
-@media (max-width: 375px) {
-  .logo-text { display: none; }
-  .about-signature { font-size: 1.7rem; }
-  .about-hero-card { padding: 24px 16px; }
-  .about-mini-stat .stat-number { font-size: 1.15rem; }
-  .about-bullets li { font-size: 0.88rem; }
-  .about-tag { font-size: 0.68rem; padding: 7px 10px; }
-  .footer-icon-btn { width: 48px; height: 48px; }
-  .tool-modal-close { width: 36px; height: 36px; }
-}
-
-@media (hover: none) {
-  .tool-card:hover,
-  .value-item:hover,
-  .about-mini-stat:hover,
-  .about-tag:hover,
-  .about-hero-card:hover,
-  .footer-cta-inner:hover { transform: none; }
-  .tool-card:hover .tool-logo,
-  .tool-card:hover h3,
-  .tool-card:hover p,
-  .tool-card:hover .tool-focus-tags { transform: none; }
-  .btn-primary:hover, .btn-secondary:hover {
-    transform: none;
-    box-shadow: 0 12px 24px -10px rgba(30, 144, 255, 0.7);
-  }
-  .btn-primary:hover::before, .btn-secondary:hover::before { transform: translateX(-120%); }
-  .btn-primary:hover span { transform: none; }
-  .about-tag { min-height: 44px; padding: 11px 16px; }
-  .footer-icon-btn { min-height: 44px; }
-  .tool-modal-close { min-height: 44px; }
-  .modal-close { min-height: 44px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-  #networkCanvas { display: none; }
-  .reveal { opacity: 1; transform: none; }
-  .pulse-dot, .eyebrow .dot,
-  .about-hero-card::before, .about-badge,
-  .modal::before, .modal-icon,
-  .workflow-card::before, .wf-status-dot,
-  .wf-stage, .wf-flow-line, .wf-particle,
-  .wf-ai-core, .wf-meter-fill, .wf-meter-dot,
-  .wf-data-flow line,
-  .about-open-to::before { animation: none; }
-  .wf-flow-line, .wf-particle, .wf-ai-core,
-  .wf-meter-track, .wf-meter-progress,
-  .wf-meter-fill { opacity: 1; }
-  .tool-card { transform: none !important; }
-  .btn-primary::before, .btn-secondary::before { display: none; }
-}
+  .tool-card { padding: 22px 18px
