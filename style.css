@@ -1,7 +1,6 @@
 /* ============================================================
    SAPNA PAREEK — DIGITAL MARKETING PORTFOLIO
-   Latest: workflow diagram with no box, sequential reveal,
-   flow meter, gradient particles, softened background
+   Latest: workflow diagram runs continuously (no click needed)
    ============================================================ */
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -263,7 +262,7 @@ p { color: var(--ink-soft); }
 }
 
 /* ============================================================
-   WORKFLOW DIAGRAM — no box, floats directly on page bg
+   WORKFLOW DIAGRAM — auto-running, no click required
    ============================================================ */
 .hero-visual {
   position: relative;
@@ -280,7 +279,6 @@ p { color: var(--ink-soft); }
   background: transparent;
   border: none;
   padding: 16px;
-  cursor: pointer;
   transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.4, 1);
   transform-style: preserve-3d;
 }
@@ -311,7 +309,7 @@ p { color: var(--ink-soft); }
   height: auto;
 }
 
-/* Status pill (top-right) */
+/* Status pill (top-right) — always visible, shows current stage */
 .wf-status {
   position: absolute;
   top: 20px;
@@ -330,14 +328,9 @@ p { color: var(--ink-soft); }
   padding: 5px 12px;
   border-radius: 999px;
   z-index: 4;
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
   box-shadow: 0 4px 12px -4px rgba(0, 60, 140, 0.2);
-}
-.workflow-card.flow-active .wf-status {
   opacity: 1;
-  transform: translateY(0);
+  transition: opacity 0.3s ease;
 }
 .wf-status-dot {
   width: 6px;
@@ -352,63 +345,27 @@ p { color: var(--ink-soft); }
   50%      { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
 }
 
-/* Hint */
-.wf-hint {
-  position: absolute;
-  bottom: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: var(--font-body);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(30, 144, 255, 0.75);
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(30, 144, 255, 0.25);
-  padding: 5px 14px;
-  border-radius: 999px;
-  white-space: nowrap;
-  pointer-events: none;
-  z-index: 4;
-  animation: wfHintPulse 2.4s ease-in-out infinite;
-  transition: opacity 0.4s ease;
-  box-shadow: 0 4px 12px -4px rgba(0, 60, 140, 0.15);
-}
-.workflow-card.flow-active .wf-hint { opacity: 0; }
-@keyframes wfHintPulse {
-  0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
-  50%      { opacity: 0.95; transform: translateX(-50%) scale(1.02); }
-}
-
-/* Flow lines (hidden until active) */
+/* Flow lines — always animating */
 .wf-flow-line {
   stroke-dasharray: 5 7;
   stroke-linecap: round;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.workflow-card.flow-active .wf-flow-line {
   opacity: 1;
   animation: wfFlowDash 1.2s linear infinite;
 }
 @keyframes wfFlowDash { to { stroke-dashoffset: -24; } }
 
-/* Particles — colored by stage */
+/* Particles — always traveling */
 .wf-particle {
-  opacity: 0;
-  filter: drop-shadow(0 0 6px currentColor);
-}
-.workflow-card.flow-active .wf-particle {
   opacity: 1;
+  filter: drop-shadow(0 0 6px currentColor);
   animation: wfParticleTravel 3.6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
 }
 .wf-particle.p1 { fill: #1e90ff; color: #1e90ff; }
 .wf-particle.p2 { fill: #7c4dff; color: #7c4dff; }
-.workflow-card.flow-active .wf-particle:nth-of-type(1) { animation-delay: 0s; }
-.workflow-card.flow-active .wf-particle:nth-of-type(2) { animation-delay: 0.9s; }
-.workflow-card.flow-active .wf-particle:nth-of-type(3) { animation-delay: 1.8s; }
-.workflow-card.flow-active .wf-particle:nth-of-type(4) { animation-delay: 2.7s; }
+.wf-particle:nth-of-type(1) { animation-delay: 0s; }
+.wf-particle:nth-of-type(2) { animation-delay: 0.9s; }
+.wf-particle:nth-of-type(3) { animation-delay: 1.8s; }
+.wf-particle:nth-of-type(4) { animation-delay: 2.7s; }
 @keyframes wfParticleTravel {
   0%   { transform: translateY(0); opacity: 0; }
   10%  { opacity: 1; }
@@ -417,28 +374,21 @@ p { color: var(--ink-soft); }
   100% { transform: translateY(180px); opacity: 0; }
 }
 
-/* Stage glow sequence */
+/* Stage glow sequence — always pulsing in order */
 .wf-stage {
-  transition: filter 0.4s ease, opacity 0.4s ease;
-}
-.workflow-card.flow-active .wf-stage {
   animation: wfStagePulse 3.6s ease-in-out infinite;
 }
-.workflow-card.flow-active .wf-stage:nth-of-type(1) { animation-delay: 0s; }
-.workflow-card.flow-active .wf-stage:nth-of-type(2) { animation-delay: 0.6s; }
-.workflow-card.flow-active .wf-stage:nth-of-type(3) { animation-delay: 1.2s; }
+.wf-stage:nth-of-type(1) { animation-delay: 0s; }
+.wf-stage:nth-of-type(2) { animation-delay: 0.6s; }
+.wf-stage:nth-of-type(3) { animation-delay: 1.2s; }
 @keyframes wfStagePulse {
   0%, 100% { filter: drop-shadow(0 0 0 rgba(30, 144, 255, 0)); }
   40%      { filter: drop-shadow(0 0 10px rgba(30, 144, 255, 0.45)); }
   60%      { filter: drop-shadow(0 0 14px rgba(30, 144, 255, 0.6)); }
 }
 
-/* AI thinking pulse between Google & Meta */
+/* AI thinking pulse — always pulsing */
 .wf-ai-core {
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.workflow-card.flow-active .wf-ai-core {
   opacity: 1;
   animation: wfAiPulse 2s ease-in-out infinite;
   transform-origin: 360px 375px;
@@ -448,25 +398,17 @@ p { color: var(--ink-soft); }
   50%      { transform: scale(1.15); opacity: 1; }
 }
 
-/* Flow meter at top — 3 segments */
-.wf-meter {
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.workflow-card.flow-active .wf-meter { opacity: 1; }
-
+/* Flow meter — always filling */
+.wf-meter { opacity: 1; }
 .wf-meter-seg {
   fill: rgba(30, 144, 255, 0.15);
-  transition: fill 0.3s ease;
-}
-.workflow-card.flow-active .wf-meter-seg {
   animation: wfMeterFill 3.6s ease-in-out infinite;
 }
-.workflow-card.flow-active .wf-meter-seg.s1 { animation-delay: 0s; }
-.workflow-card.flow-active .wf-meter-seg.s2 { animation-delay: 1.2s; }
-.workflow-card.flow-active .wf-meter-seg.s3 { animation-delay: 2.4s; }
+.wf-meter-seg.s1 { animation-delay: 0s; }
+.wf-meter-seg.s2 { animation-delay: 1.2s; }
+.wf-meter-seg.s3 { animation-delay: 2.4s; }
 @keyframes wfMeterFill {
-  0%, 20% { fill: rgba(30, 144, 255, 0.15); }
+  0%, 20%   { fill: rgba(30, 144, 255, 0.15); }
   25%, 100% { fill: #1e90ff; }
 }
 
@@ -988,7 +930,6 @@ body.modal-open { overflow: hidden; }
   .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 16px 24px; }
   .hero-cta .btn { padding: 12px 22px; font-size: 0.92rem; }
   .workflow-card { padding: 10px; }
-  .wf-hint { font-size: 0.6rem; padding: 4px 10px; }
   .wf-status { font-size: 0.6rem; padding: 4px 8px; top: 14px; right: 14px; }
   .toolkit-grid { grid-template-columns: 1fr; gap: 18px; }
   .tool-logo img, .tool-logo svg { height: 46px; }
@@ -1037,16 +978,11 @@ body.modal-open { overflow: hidden; }
   .pulse-dot, .eyebrow .dot,
   .about-hero-card::before, .about-badge,
   .modal::before, .modal-icon,
-  .workflow-card::before, .wf-hint, .wf-status-dot { animation: none; }
-  .workflow-card.flow-active .wf-stage,
-  .workflow-card.flow-active .wf-flow-line,
-  .workflow-card.flow-active .wf-particle,
-  .workflow-card.flow-active .wf-ai-core,
-  .workflow-card.flow-active .wf-meter-seg { animation: none !important; }
-  .workflow-card.flow-active .wf-flow-line,
-  .workflow-card.flow-active .wf-particle,
-  .workflow-card.flow-active .wf-ai-core,
-  .workflow-card.flow-active .wf-meter { opacity: 1; }
+  .workflow-card::before, .wf-status-dot,
+  .wf-stage, .wf-flow-line, .wf-particle,
+  .wf-ai-core, .wf-meter-seg { animation: none; }
+  .wf-flow-line, .wf-particle,
+  .wf-ai-core, .wf-meter { opacity: 1; }
   .tool-card { transform: none !important; }
   .btn-primary::before, .btn-secondary::before { display: none; }
 }
