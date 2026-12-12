@@ -1,6 +1,7 @@
 /* ============================================================
    SAPNA PAREEK — DIGITAL MARKETING PORTFOLIO
-   Latest: signature badge · focus tags · clickable tool cards
+   Latest: distinct channel cards · data flow pattern ·
+   race track flow meter · AI core only (no RUN BOTH label)
    ============================================================ */
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -214,7 +215,10 @@ p { color: var(--ink-soft); }
 .btn-secondary:active { transform: translateY(-1px) scale(0.98); }
 
 /* ---------- SECTIONS ---------- */
-.page-section { display: block; padding: 60px 0; scroll-margin-top: 90px; position: relative; }
+.page-section {
+  display: block; padding: 60px 0;
+  scroll-margin-top: 90px; position: relative;
+}
 .page-section + .page-section::before {
   content: ''; display: block; height: 1px;
   background: linear-gradient(90deg, transparent, var(--line), transparent);
@@ -250,40 +254,79 @@ p { color: var(--ink-soft); }
   font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-bottom: 2px;
 }
 
-/* WORKFLOW DIAGRAM */
-.hero-visual { position: relative; display: grid; place-items: center; min-height: 600px; perspective: 1400px; }
+/* ============================================================
+   WORKFLOW DIAGRAM
+   ============================================================ */
+.hero-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 600px;
+  perspective: 1400px;
+}
+
 .workflow-card {
-  position: relative; width: 100%; max-width: 700px;
-  background: transparent; border: none;
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  background: transparent;
+  border: none;
   padding: 16px;
   transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.4, 1);
   transform-style: preserve-3d;
 }
 .workflow-card:hover { transform: translateY(-4px); }
+
 .workflow-card::before {
-  content: ''; position: absolute; inset: -30px;
+  content: '';
+  position: absolute;
+  inset: -30px;
   background: radial-gradient(ellipse at 50% 45%, rgba(30, 144, 255, 0.14), transparent 65%);
-  z-index: -1; pointer-events: none; opacity: 0.75; filter: blur(20px);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.75;
+  filter: blur(20px);
   animation: auraShift 8s ease-in-out infinite;
 }
 @keyframes auraShift {
   0%, 100% { transform: scale(1); opacity: 0.55; }
   50%      { transform: scale(1.08); opacity: 0.85; }
 }
-.workflow-card svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
 
+.workflow-card svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Status pill */
 .wf-status {
-  position: absolute; top: 20px; right: 20px;
-  display: inline-flex; align-items: center; gap: 6px;
-  font-family: var(--font-body); font-size: 0.68rem; font-weight: 700;
-  letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--blue-700); background: rgba(255, 255, 255, 0.95);
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-700);
+  background: rgba(255, 255, 255, 0.95);
   border: 1px solid rgba(30, 144, 255, 0.3);
-  padding: 5px 12px; border-radius: 999px; z-index: 4;
+  padding: 5px 12px;
+  border-radius: 999px;
+  z-index: 4;
   box-shadow: 0 4px 12px -4px rgba(0, 60, 140, 0.2);
 }
 .wf-status-dot {
-  width: 6px; height: 6px; border-radius: 50%; background: #22c55e;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
   box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
   animation: wfStatusDot 1.4s ease-in-out infinite;
 }
@@ -292,10 +335,20 @@ p { color: var(--ink-soft); }
   50%      { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
 }
 
-.wf-flow-line { stroke-dasharray: 5 7; stroke-linecap: round; opacity: 1; animation: wfFlowDash 1.2s linear infinite; }
+/* Flow lines & particles */
+.wf-flow-line {
+  stroke-dasharray: 5 7;
+  stroke-linecap: round;
+  opacity: 1;
+  animation: wfFlowDash 1.2s linear infinite;
+}
 @keyframes wfFlowDash { to { stroke-dashoffset: -24; } }
 
-.wf-particle { opacity: 1; filter: drop-shadow(0 0 6px currentColor); animation: wfParticleTravel 3.6s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
+.wf-particle {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px currentColor);
+  animation: wfParticleTravel 3.6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
 .wf-particle.p1 { fill: #1e90ff; color: #1e90ff; }
 .wf-particle.p2 { fill: #7c4dff; color: #7c4dff; }
 .wf-particle:nth-of-type(1) { animation-delay: 0s; }
@@ -310,6 +363,7 @@ p { color: var(--ink-soft); }
   100% { transform: translateY(180px); opacity: 0; }
 }
 
+/* Stage glow */
 .wf-stage { animation: wfStagePulse 3.6s ease-in-out infinite; }
 .wf-stage:nth-of-type(1) { animation-delay: 0s; }
 .wf-stage:nth-of-type(2) { animation-delay: 0.6s; }
@@ -320,24 +374,69 @@ p { color: var(--ink-soft); }
   60%      { filter: drop-shadow(0 0 14px rgba(30, 144, 255, 0.6)); }
 }
 
-.wf-ai-core { opacity: 1; animation: wfAiPulse 2s ease-in-out infinite; transform-origin: 360px 375px; }
+/* AI core between cards — sparkle only, no "RUN BOTH" label */
+.wf-ai-core {
+  opacity: 1;
+  animation: wfAiPulse 2s ease-in-out infinite;
+  transform-origin: 360px 375px;
+}
 @keyframes wfAiPulse {
   0%, 100% { transform: scale(1); opacity: 0.6; }
   50%      { transform: scale(1.15); opacity: 1; }
 }
 
-.wf-meter { opacity: 1; }
-.wf-meter-seg { fill: rgba(30, 144, 255, 0.15); animation: wfMeterFill 3.6s ease-in-out infinite; }
-.wf-meter-seg.s1 { animation-delay: 0s; }
-.wf-meter-seg.s2 { animation-delay: 1.2s; }
-.wf-meter-seg.s3 { animation-delay: 2.4s; }
-@keyframes wfMeterFill {
-  0%, 20%   { fill: rgba(30, 144, 255, 0.15); }
-  25%, 100% { fill: #1e90ff; }
+/* ============================================================
+   FLOW METER — continuous race track with 3 animated dots
+   ============================================================ */
+.wf-meter-track { opacity: 0.35; }
+.wf-meter-progress { opacity: 1; }
+
+.wf-meter-dot {
+  fill: #1e90ff;
+  filter: drop-shadow(0 0 4px rgba(30, 144, 255, 0.8));
+  animation: wfMeterDotPulse 1.2s ease-in-out infinite;
+}
+.wf-meter-dot.d1 { animation-delay: 0s; }
+.wf-meter-dot.d2 { animation-delay: 0.4s; }
+.wf-meter-dot.d3 { animation-delay: 0.8s; }
+@keyframes wfMeterDotPulse {
+  0%, 100% { opacity: 0.4; r: 3; }
+  50%      { opacity: 1; r: 4.5; }
 }
 
-/* VALUE STRIP */
-.value-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 40px 24px 20px; }
+.wf-meter-fill {
+  stroke-dasharray: 6 4;
+  animation: wfMeterFill 3.6s linear infinite;
+  stroke-linecap: round;
+}
+@keyframes wfMeterFill {
+  0%   { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -20; }
+}
+
+/* ============================================================
+   DATA FLOW BACKGROUND PATTERN
+   (replaces the old circuit pattern)
+   ============================================================ */
+.wf-data-flow line {
+  stroke: #1e90ff;
+  stroke-opacity: 0.12;
+  stroke-width: 0.8;
+  stroke-dasharray: 2 8;
+  animation: wfDataFlow 4s linear infinite;
+}
+.wf-data-flow line:nth-child(2n) { animation-duration: 5s; }
+.wf-data-flow line:nth-child(3n) { animation-duration: 6s; stroke-opacity: 0.08; }
+.wf-data-flow line:nth-child(5n) { stroke: #7c4dff; stroke-opacity: 0.08; }
+@keyframes wfDataFlow {
+  to { stroke-dashoffset: -60; }
+}
+
+/* ---------- VALUE STRIP ---------- */
+.value-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px; padding: 40px 24px 20px;
+}
 .value-item {
   display: flex; gap: 16px; padding: 24px;
   background: rgba(255, 255, 255, 0.7);
@@ -345,7 +444,10 @@ p { color: var(--ink-soft); }
   border-radius: var(--radius-md);
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
-.value-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(30, 144, 255, 0.35); }
+.value-item:hover {
+  transform: translateY(-4px); box-shadow: var(--shadow-md);
+  border-color: rgba(30, 144, 255, 0.35);
+}
 .value-icon {
   flex-shrink: 0; display: grid; place-items: center;
   width: 40px; height: 40px; border-radius: 10px;
@@ -355,13 +457,19 @@ p { color: var(--ink-soft); }
 .value-item h3 { font-size: 1rem; margin-bottom: 4px; }
 .value-item p { font-size: 0.88rem; color: var(--muted); }
 
-/* PAGE HEADERS */
-.page-header { padding: 20px 24px 40px; text-align: center; max-width: 800px; margin: 0 auto; }
+/* ---------- PAGE HEADERS ---------- */
+.page-header {
+  padding: 20px 24px 40px;
+  text-align: center; max-width: 800px; margin: 0 auto;
+}
 .page-header h1 { margin-bottom: 14px; }
-.page-lead { font-size: 1.05rem; color: var(--muted); max-width: 620px; margin: 0 auto; }
+.page-lead {
+  font-size: 1.05rem; color: var(--muted);
+  max-width: 620px; margin: 0 auto;
+}
 
 /* ============================================================
-   ABOUT — with SIGNATURE (replaces star badge)
+   ABOUT
    ============================================================ */
 .about-no-photo { max-width: 860px; margin: 0 auto; padding: 0 24px 40px; }
 
@@ -410,7 +518,6 @@ p { color: var(--ink-soft); }
 
 .about-hero-content { position: relative; z-index: 1; text-align: center; }
 
-/* SIGNATURE — replaces star badge */
 .about-signature {
   display: inline-block;
   font-family: var(--font-serif);
@@ -456,8 +563,13 @@ p { color: var(--ink-soft); }
   opacity: 0.85;
 }
 
-/* 3 MINI-STAT BADGES */
-.about-mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 520px; margin: 0 auto 36px; }
+.about-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 520px;
+  margin: 0 auto 36px;
+}
 .about-mini-stat {
   padding: 16px 14px;
   background: rgba(255, 255, 255, 0.7);
@@ -489,7 +601,6 @@ p { color: var(--ink-soft); }
   letter-spacing: 0.06em;
 }
 
-/* SCANNABLE BIO */
 .about-bio { max-width: 640px; margin: 0 auto 8px; text-align: left; }
 .about-bio-block { margin-bottom: 22px; }
 .about-bio-block p { font-size: 1.02rem; color: var(--ink-soft); line-height: 1.7; margin-bottom: 10px; }
@@ -527,7 +638,6 @@ p { color: var(--ink-soft); }
   line-height: 1;
 }
 
-/* SPECIFIC QUOTE */
 .about-highlight {
   position: relative;
   margin: 32px auto 28px;
@@ -557,7 +667,6 @@ p { color: var(--ink-soft); }
   line-height: 1.55;
 }
 
-/* OPEN TO LINE */
 .about-open-to {
   display: inline-flex;
   align-items: center;
@@ -592,7 +701,6 @@ p { color: var(--ink-soft); }
   justify-content: center;
 }
 
-/* SKILL TAGS WITH ICONS */
 .about-tags {
   display: flex;
   flex-wrap: wrap;
@@ -638,7 +746,7 @@ p { color: var(--ink-soft); }
 }
 
 /* ============================================================
-   TOOLKIT — focus tags + clickable cards
+   TOOLKIT
    ============================================================ */
 .toolkit-grid {
   display: grid;
@@ -666,7 +774,6 @@ p { color: var(--ink-soft); }
   will-change: transform;
   cursor: pointer;
 }
-
 .tool-card::before {
   content: '';
   position: absolute; inset: 0;
@@ -703,7 +810,6 @@ p { color: var(--ink-soft); }
   filter: drop-shadow(0 10px 18px rgba(30, 144, 255, 0.4));
 }
 
-/* FOCUS TAGS */
 .tool-focus-tags {
   display: flex;
   flex-wrap: wrap;
@@ -751,7 +857,6 @@ p { color: var(--ink-soft); }
 }
 .tool-card:hover p { transform: translateZ(12px); }
 
-/* "See how I use it" hint */
 .tool-card-more {
   display: inline-flex;
   align-items: center;
@@ -945,7 +1050,7 @@ p { color: var(--ink-soft); }
   box-shadow: 0 0 8px rgba(30, 144, 255, 0.5);
 }
 
-/* PROJECTS */
+/* ---------- PROJECTS ---------- */
 .projects-empty { max-width: 720px; margin: 0 auto; padding: 0 24px 40px; text-align: center; }
 .projects-empty-inner {
   padding: 56px 36px;
@@ -966,7 +1071,7 @@ p { color: var(--ink-soft); }
 .projects-empty-inner h2 { font-size: 1.4rem; margin-bottom: 10px; }
 .projects-empty-inner p { color: var(--muted); font-size: 0.98rem; }
 
-/* FOOTER */
+/* ---------- FOOTER ---------- */
 .footer {
   position: relative;
   background:
@@ -1122,7 +1227,7 @@ p { color: var(--ink-soft); }
   margin-top: 4px;
 }
 
-/* THANK YOU MODAL */
+/* ---------- THANK YOU MODAL ---------- */
 .modal-overlay {
   position: fixed; inset: 0;
   background: rgba(11, 18, 32, 0.55);
@@ -1249,7 +1354,7 @@ body.modal-open { overflow: hidden; }
 }
 .reveal.in-view { opacity: 1; transform: translateY(0); }
 
-/* RESPONSIVE */
+/* ---------- RESPONSIVE ---------- */
 @media (max-width: 1100px) {
   .hero { grid-template-columns: 1fr; gap: 50px; padding: 60px 24px 40px; }
   .hero-visual { min-height: auto; }
@@ -1357,9 +1462,12 @@ body.modal-open { overflow: hidden; }
   .modal::before, .modal-icon,
   .workflow-card::before, .wf-status-dot,
   .wf-stage, .wf-flow-line, .wf-particle,
-  .wf-ai-core, .wf-meter-seg,
+  .wf-ai-core, .wf-meter-fill, .wf-meter-dot,
+  .wf-data-flow line,
   .about-open-to::before { animation: none; }
-  .wf-flow-line, .wf-particle, .wf-ai-core, .wf-meter { opacity: 1; }
+  .wf-flow-line, .wf-particle, .wf-ai-core,
+  .wf-meter-track, .wf-meter-progress,
+  .wf-meter-fill { opacity: 1; }
   .tool-card { transform: none !important; }
   .btn-primary::before, .btn-secondary::before { display: none; }
 }
