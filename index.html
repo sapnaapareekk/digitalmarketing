@@ -16,6 +16,7 @@
   --blue-600:#0066cc;--blue-700:#004aad;--blue-900:#003c8f;
   --ink:#0b1220;--ink-soft:#1a2a44;--muted:#5a6b82;
   --line:rgba(0,102,204,0.15);--white:#fff;--bg:#f6faff;
+  --purple:#7c4dff;--emerald:#10b981;
   --radius-lg:24px;--radius-md:16px;
   --shadow-sm:0 4px 14px -6px rgba(0,60,140,.12);
   --shadow-md:0 14px 34px -14px rgba(0,60,140,.20);
@@ -98,7 +99,7 @@ p{color:var(--ink-soft)}
 .page-section{display:block;padding:60px 0;scroll-margin-top:90px;position:relative}
 .page-section + .page-section::before{content:'';display:block;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:0 auto 60px;max-width:1200px}
 
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;padding:70px 24px 50px;position:relative;isolation:isolate}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center;padding:70px 24px 50px;position:relative;isolation:isolate}
 .hero[data-spotlight]::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(30,144,255,.10),rgba(30,144,255,.04) 30%,transparent 55%);transition:background .15s ease}
 .hero > *{position:relative;z-index:1}
 .hero-content h1{margin:0 0 24px}
@@ -109,71 +110,49 @@ p{color:var(--ink-soft)}
 .hero-stats li span{display:block;font-family:var(--font-head);font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:2px}
 
 /* ============================================================
-   WORKFLOW DIAGRAM — light theme + click-to-animate
+   WORKFLOW DIAGRAM — no box, floats directly on page bg
    ============================================================ */
-.hero-visual{position:relative;display:grid;place-items:center;min-height:540px;perspective:1200px}
+.hero-visual{position:relative;display:grid;place-items:center;min-height:600px;perspective:1400px}
 
 .workflow-card{
   position:relative;
   width:100%;
-  max-width:660px;
-  background:rgba(255,255,255,.92);
-  backdrop-filter:blur(20px) saturate(180%);
-  -webkit-backdrop-filter:blur(20px) saturate(180%);
-  border:1px solid rgba(30,144,255,.28);
-  border-radius:22px;
-  padding:20px 20px 16px;
-  box-shadow:
-    0 30px 60px -22px rgba(0,60,140,.28),
-    0 0 0 1px rgba(30,144,255,.06),
-    inset 0 1px 0 rgba(255,255,255,.9);
-  overflow:hidden;
+  max-width:700px;
+  background:transparent;
+  border:none;
+  padding:16px;
   cursor:pointer;
-  transition:transform .6s cubic-bezier(.2,.9,.4,1),box-shadow .6s cubic-bezier(.2,.9,.4,1),border-color .6s ease;
+  transition:transform .6s cubic-bezier(.2,.9,.4,1);
   transform-style:preserve-3d;
 }
-.workflow-card:hover{
-  transform:translateY(-6px) rotateX(2deg);
-  box-shadow:
-    0 45px 80px -25px rgba(0,80,200,.38),
-    0 0 0 1px rgba(30,144,255,.15),
-    inset 0 1px 0 rgba(255,255,255,1);
-  border-color:rgba(30,144,255,.45);
-}
+.workflow-card:hover{transform:translateY(-4px)}
+
 .workflow-card::before{
-  content:'';position:absolute;inset:-40px;
-  background:radial-gradient(circle at 50% 50%,rgba(30,144,255,.18),transparent 60%);
-  z-index:-1;opacity:.8;filter:blur(30px);
+  content:'';position:absolute;inset:-30px;
+  background:radial-gradient(ellipse at 50% 45%,rgba(30,144,255,.14),transparent 65%);
+  z-index:-1;pointer-events:none;opacity:.75;filter:blur(20px);
   animation:auraShift 8s ease-in-out infinite;
 }
 @keyframes auraShift{
-  0%,100%{transform:scale(1);opacity:.6}
-  50%{transform:scale(1.1);opacity:.9}
+  0%,100%{transform:scale(1);opacity:.55}
+  50%{transform:scale(1.08);opacity:.85}
 }
-.workflow-card::after{
-  content:'';position:absolute;inset:0;
-  background-image:
-    linear-gradient(rgba(30,144,255,.04) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(30,144,255,.04) 1px,transparent 1px);
-  background-size:24px 24px;
-  pointer-events:none;border-radius:inherit;
-  mask-image:radial-gradient(circle at 50% 50%,black 30%,transparent 80%);
-  -webkit-mask-image:radial-gradient(circle at 50% 50%,black 30%,transparent 80%);
-}
+
 .workflow-card svg{position:relative;z-index:1;display:block;width:100%;height:auto}
 
-/* Status pill */
+/* Status pill (top-right) */
 .wf-status{
-  position:absolute;top:14px;right:14px;
+  position:absolute;top:20px;right:20px;
   display:inline-flex;align-items:center;gap:6px;
-  font-family:'Inter',sans-serif;font-size:.68rem;font-weight:700;
+  font-family:var(--font-body);font-size:.68rem;font-weight:700;
   letter-spacing:.08em;text-transform:uppercase;
   color:var(--blue-700);
-  background:rgba(30,144,255,.1);
-  border:1px solid rgba(30,144,255,.25);
-  padding:5px 10px;border-radius:999px;z-index:3;
+  background:rgba(255,255,255,.95);
+  border:1px solid rgba(30,144,255,.3);
+  padding:5px 12px;border-radius:999px;z-index:4;
   opacity:0;transform:translateY(-4px);
   transition:opacity .3s ease,transform .3s ease;
+  box-shadow:0 4px 12px -4px rgba(0,60,140,.2);
 }
 .workflow-card.flow-active .wf-status{opacity:1;transform:translateY(0)}
 .wf-status-dot{
@@ -188,58 +167,50 @@ p{color:var(--ink-soft)}
 
 /* Hint */
 .wf-hint{
-  position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
-  font-family:'Inter',sans-serif;font-size:.66rem;font-weight:600;
+  position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+  font-family:var(--font-body);font-size:.66rem;font-weight:600;
   letter-spacing:.1em;text-transform:uppercase;
-  color:rgba(30,144,255,.7);
-  background:rgba(255,255,255,.85);
-  border:1px solid rgba(30,144,255,.2);
-  padding:4px 12px;border-radius:999px;
-  white-space:nowrap;pointer-events:none;z-index:3;
+  color:rgba(30,144,255,.75);
+  background:rgba(255,255,255,.95);
+  border:1px solid rgba(30,144,255,.25);
+  padding:5px 14px;border-radius:999px;
+  white-space:nowrap;pointer-events:none;z-index:4;
   animation:wfHintPulse 2.4s ease-in-out infinite;
   transition:opacity .4s ease;
+  box-shadow:0 4px 12px -4px rgba(0,60,140,.15);
 }
 .workflow-card.flow-active .wf-hint{opacity:0}
 @keyframes wfHintPulse{
-  0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}
-  50%{opacity:.95;transform:translateX(-50%) scale(1.03)}
+  0%,100%{opacity:.6;transform:translateX(-50%) scale(1)}
+  50%{opacity:.95;transform:translateX(-50%) scale(1.02)}
 }
 
-/* Flow lines & particles (hidden by default) */
-.wf-flow-line{
-  stroke-dasharray:6 8;
-  stroke-linecap:round;
-  opacity:0;
-  transition:opacity .3s ease;
-}
-.workflow-card.flow-active .wf-flow-line{
-  opacity:1;
-  animation:wfFlowDash 1.2s linear infinite;
-}
-@keyframes wfFlowDash{to{stroke-dashoffset:-28}}
+/* Flow lines (hidden until active) */
+.wf-flow-line{stroke-dasharray:5 7;stroke-linecap:round;opacity:0;transition:opacity .3s ease}
+.workflow-card.flow-active .wf-flow-line{opacity:1;animation:wfFlowDash 1.2s linear infinite}
+@keyframes wfFlowDash{to{stroke-dashoffset:-24}}
 
-.wf-particle{
-  fill:#1e90ff;
-  filter:drop-shadow(0 0 6px rgba(30,144,255,.9));
-  opacity:0;
-}
+/* Particles — colored by stage */
+.wf-particle{opacity:0;filter:drop-shadow(0 0 6px currentColor)}
 .workflow-card.flow-active .wf-particle{
   opacity:1;
   animation:wfParticleTravel 3.6s cubic-bezier(.6,0,.4,1) infinite;
 }
+.wf-particle.p1{fill:#1e90ff;color:#1e90ff}
+.wf-particle.p2{fill:#7c4dff;color:#7c4dff}
 .workflow-card.flow-active .wf-particle:nth-of-type(1){animation-delay:0s}
-.workflow-card.flow-active .wf-particle:nth-of-type(2){animation-delay:.8s}
-.workflow-card.flow-active .wf-particle:nth-of-type(3){animation-delay:1.6s}
-.workflow-card.flow-active .wf-particle:nth-of-type(4){animation-delay:2.4s}
+.workflow-card.flow-active .wf-particle:nth-of-type(2){animation-delay:.9s}
+.workflow-card.flow-active .wf-particle:nth-of-type(3){animation-delay:1.8s}
+.workflow-card.flow-active .wf-particle:nth-of-type(4){animation-delay:2.7s}
 @keyframes wfParticleTravel{
   0%{transform:translateY(0);opacity:0}
   10%{opacity:1}
-  50%{transform:translateY(80px);opacity:1}
+  50%{transform:translateY(90px);opacity:1}
   90%{opacity:1}
-  100%{transform:translateY(160px);opacity:0}
+  100%{transform:translateY(180px);opacity:0}
 }
 
-/* Stage glow sequencing */
+/* Stage glow sequence */
 .wf-stage{transition:filter .4s ease,opacity .4s ease}
 .workflow-card.flow-active .wf-stage{animation:wfStagePulse 3.6s ease-in-out infinite}
 .workflow-card.flow-active .wf-stage:nth-of-type(1){animation-delay:0s}
@@ -247,11 +218,32 @@ p{color:var(--ink-soft)}
 .workflow-card.flow-active .wf-stage:nth-of-type(3){animation-delay:1.2s}
 @keyframes wfStagePulse{
   0%,100%{filter:drop-shadow(0 0 0 rgba(30,144,255,0))}
-  40%{filter:drop-shadow(0 0 12px rgba(30,144,255,.55))}
-  60%{filter:drop-shadow(0 0 14px rgba(30,144,255,.65))}
+  40%{filter:drop-shadow(0 0 10px rgba(30,144,255,.45))}
+  60%{filter:drop-shadow(0 0 14px rgba(30,144,255,.6))}
 }
 
-/* Value strip */
+/* AI thinking pulse between Google & Meta */
+.wf-ai-core{opacity:0;transition:opacity .3s ease}
+.workflow-card.flow-active .wf-ai-core{opacity:1;animation:wfAiPulse 2s ease-in-out infinite}
+@keyframes wfAiPulse{
+  0%,100%{transform:scale(1);opacity:.6}
+  50%{transform:scale(1.15);opacity:1}
+}
+
+/* Flow meter at top — 3 segments */
+.wf-meter{opacity:0;transition:opacity .3s ease}
+.workflow-card.flow-active .wf-meter{opacity:1}
+.wf-meter-seg{fill:rgba(30,144,255,.15);transition:fill .3s ease}
+.workflow-card.flow-active .wf-meter-seg{animation:wfMeterFill 3.6s ease-in-out infinite}
+.workflow-card.flow-active .wf-meter-seg.s1{animation-delay:0s}
+.workflow-card.flow-active .wf-meter-seg.s2{animation-delay:1.2s}
+.workflow-card.flow-active .wf-meter-seg.s3{animation-delay:2.4s}
+@keyframes wfMeterFill{
+  0%,20%{fill:rgba(30,144,255,.15)}
+  25%,100%{fill:#1e90ff}
+}
+
+/* ---------- VALUE STRIP ---------- */
 .value-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:40px 24px 20px}
 .value-item{display:flex;gap:16px;padding:24px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:var(--radius-md);transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
 .value-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(30,144,255,.35)}
@@ -378,9 +370,9 @@ body.modal-open{overflow:hidden}
   .nav-link::after{display:none}
   .hero-stats{grid-template-columns:repeat(2,1fr);gap:16px 24px}
   .hero-cta .btn{padding:12px 22px;font-size:.92rem}
-  .workflow-card{padding:16px 14px 14px;border-radius:16px}
-  .wf-hint{font-size:.6rem;padding:3px 10px}
-  .wf-status{font-size:.6rem;padding:4px 8px;top:10px;right:10px}
+  .workflow-card{padding:10px}
+  .wf-hint{font-size:.6rem;padding:4px 10px}
+  .wf-status{font-size:.6rem;padding:4px 8px;top:14px;right:14px}
   .toolkit-grid{grid-template-columns:1fr;gap:18px}
   .tool-logo img,.tool-logo svg{height:46px}
   .page-header{padding:20px 18px 30px}
@@ -408,7 +400,7 @@ body.modal-open{overflow:hidden}
   .logo-text{display:none}
   .about-hero-card{padding:28px 16px}
   .about-highlight{padding:22px 20px 22px 40px}
-  .workflow-card{padding:12px 10px}
+  .workflow-card{padding:8px}
   .footer-contact-icons{gap:14px}
   .footer-icon-btn{width:50px;height:50px;border-radius:14px}
   .footer-icon-btn svg{width:20px;height:20px}
@@ -418,8 +410,8 @@ body.modal-open{overflow:hidden}
   #networkCanvas{display:none}
   .reveal{opacity:1;transform:none}
   .pulse-dot,.eyebrow .dot,.about-hero-card::before,.about-badge,.modal::before,.modal-icon,.workflow-card::before,.wf-hint,.wf-status-dot{animation:none}
-  .workflow-card.flow-active .wf-stage,.workflow-card.flow-active .wf-flow-line,.workflow-card.flow-active .wf-particle{animation:none!important}
-  .workflow-card.flow-active .wf-flow-line,.workflow-card.flow-active .wf-particle{opacity:1}
+  .workflow-card.flow-active .wf-stage,.workflow-card.flow-active .wf-flow-line,.workflow-card.flow-active .wf-particle,.workflow-card.flow-active .wf-ai-core,.workflow-card.flow-active .wf-meter-seg{animation:none!important}
+  .workflow-card.flow-active .wf-flow-line,.workflow-card.flow-active .wf-particle,.workflow-card.flow-active .wf-ai-core,.workflow-card.flow-active .wf-meter{opacity:1}
   .tool-card{transform:none!important}
   .btn-primary::before,.btn-secondary::before{display:none}
 }
@@ -472,177 +464,244 @@ body.modal-open{overflow:hidden}
       <div class="workflow-card" id="workflowCard" role="button" tabindex="0" aria-label="Click to run the AI workflow animation">
         <div class="wf-status">
           <span class="wf-status-dot"></span>
-          AI Running
+          <span id="wfStatusText">AI Running</span>
         </div>
         <div class="wf-hint">Click to run workflow</div>
 
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 620" width="100%" height="100%" font-family="Inter, sans-serif">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="100%" height="100%" font-family="Inter, sans-serif" style="overflow:visible">
           <defs>
             <linearGradient id="wfGlass" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stop-color="#1e90ff" stop-opacity="0.08"/>
               <stop offset="100%" stop-color="#1e90ff" stop-opacity="0.02"/>
             </linearGradient>
-            <linearGradient id="wfGlassDark" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="#f6faff" stop-opacity="0.7"/>
+            <linearGradient id="wfGlassCard" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#f6faff" stop-opacity="0.75"/>
             </linearGradient>
-            <marker id="wfArrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+            <linearGradient id="googleTop" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#4285F4"/>
+              <stop offset="50%" stop-color="#EA4335"/>
+              <stop offset="100%" stop-color="#FBBC04"/>
+            </linearGradient>
+            <linearGradient id="metaTop" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0081FB"/>
+              <stop offset="100%" stop-color="#7c4dff"/>
+            </linearGradient>
+            <marker id="wfArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" fill="#1e90ff"/>
             </marker>
-            <marker id="wfArrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" fill="#7c4dff"/>
-            </marker>
             <filter id="wfGlowCyan" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="2.5" result="b"/>
+              <feGaussianBlur stdDeviation="2" result="b"/>
               <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
             <filter id="wfGlowEmerald" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="2.5" result="b"/>
+              <feGaussianBlur stdDeviation="2" result="b"/>
               <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
+            <pattern id="wfCircuit" x="0" y="0" width="140" height="140" patternUnits="userSpaceOnUse">
+              <path d="M0,70 L50,70 L50,20 L100,20" stroke="#1e90ff" stroke-opacity="0.08" stroke-width="0.8" fill="none"/>
+              <circle cx="100" cy="20" r="1.5" fill="#1e90ff" fill-opacity="0.2"/>
+            </pattern>
           </defs>
 
+          <!-- Subtle background circuit pattern -->
+          <rect x="0" y="0" width="720" height="640" fill="url(#wfCircuit)" opacity="0.6"/>
+
+          <!-- Flow meter (top) -->
+          <g class="wf-meter">
+            <rect class="wf-meter-seg s1" x="310" y="8" width="30" height="3" rx="1.5"/>
+            <rect class="wf-meter-seg s2" x="345" y="8" width="30" height="3" rx="1.5"/>
+            <rect class="wf-meter-seg s3" x="380" y="8" width="30" height="3" rx="1.5"/>
+          </g>
+
           <!-- TITLE -->
-          <text x="350" y="22" text-anchor="middle" font-size="15" font-weight="800" fill="#004aad" letter-spacing="0.3">AI-POWERED PAID ADS WORKFLOW</text>
-          <text x="350" y="38" text-anchor="middle" font-size="8" font-weight="600" fill="#5a6b82" letter-spacing="2">PERFORMANCE MARKETING ARCHITECTURE</text>
+          <text x="360" y="34" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="17" font-weight="800" fill="#004aad" letter-spacing="-0.02em">AI-POWERED PAID ADS WORKFLOW</text>
 
-          <!-- STAGE 1 -->
-          <rect class="wf-stage" x="20" y="54" width="660" height="112" rx="14" fill="url(#wfGlass)" stroke="#1e90ff" stroke-opacity="0.35" stroke-width="1.2"/>
-          <text x="38" y="72" font-size="8" font-weight="700" fill="#1e90ff" letter-spacing="1.8">STAGE 1</text>
-          <text x="38" y="86" font-size="11" font-weight="700" fill="#0b1220">AI RESEARCH &amp; STRATEGY</text>
+          <!-- ============================
+               STAGE 1
+               ============================ -->
+          <g class="wf-stage">
+            <!-- Big stage number behind -->
+            <text x="50" y="88" font-family="'Space Grotesk', sans-serif" font-size="52" font-weight="800" fill="#1e90ff" opacity="0.08">01</text>
 
-          <g transform="translate(120, 116)">
-            <circle r="16" fill="#ffffff" stroke="#1e90ff" stroke-width="1.2" stroke-opacity="0.5" filter="url(#wfGlowCyan)"/>
-            <path d="M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z" fill="#1e90ff"/>
-          </g>
-          <text x="120" y="144" text-anchor="middle" font-size="7" font-weight="600" fill="#1a2a44">Competitor Ad</text>
-          <text x="120" y="154" text-anchor="middle" font-size="7" font-weight="600" fill="#1a2a44">Library Audits</text>
+            <text x="46" y="80" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700" fill="#1e90ff" letter-spacing="2">STAGE 1</text>
+            <text x="46" y="98" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="700" fill="#0b1220">AI Research &amp; Strategy</text>
 
-          <g transform="translate(290, 116)">
-            <circle r="16" fill="#ffffff" stroke="#1e90ff" stroke-width="1.2" stroke-opacity="0.5" filter="url(#wfGlowCyan)"/>
-            <circle cx="-2" cy="-2" r="5.5" fill="none" stroke="#1e90ff" stroke-width="1.4"/>
-            <line x1="3" y1="3" x2="7" y2="7" stroke="#1e90ff" stroke-width="1.5" stroke-linecap="round"/>
-            <text x="-2" y="0" text-anchor="middle" font-size="4" font-weight="700" fill="#1e90ff">AI</text>
-          </g>
-          <text x="290" y="144" text-anchor="middle" font-size="7" font-weight="600" fill="#1a2a44">AI Keyword</text>
-          <text x="290" y="154" text-anchor="middle" font-size="7" font-weight="600" fill="#1a2a44">Clustering</text>
+            <!-- 4 icons — single line labels with micro-verbs -->
+            <!-- Icon 1: Sparkles -->
+            <g transform="translate(140, 130)">
+              <circle r="17" fill="#ffffff" stroke="#1e90ff" stroke-width="1.3" stroke-opacity="0.55" filter="url(#wfGlowCyan)"/>
+              <path d="M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z" fill="none" stroke="#1e90ff" stroke-width="1.4" stroke-linejoin="round"/>
+            </g>
+            <text x="140" y="160" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#0b1220">Competitor Audits</text>
+            <text x="140" y="172" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="500" fill="#5a6b82" opacity="0.7">scan · library</text>
 
-          <g transform="translate(460, 116)">
-            <circle r="16" fill="#ffffff" stroke="#1e90ff" stroke-width="1.2" stroke-opacity="0.5" filter="url(#wfGlowCyan)"/>
-            <circle cx="-4" cy="-3" r="3" fill="none" stroke="#1e90ff" stroke-width="1.2"/>
-            <circle cx="4" cy="-3" r="3" fill="none" stroke="#1e90ff" stroke-width="1.2"/>
-            <path d="M-8,5 Q-4,-1 0,2 Q4,-1 8,5" fill="none" stroke="#1e90ff" stroke-width="1.2" stroke-linecap="round"/>
-          </g>
-          <text x="460" y="144" text-anchor="middle" font-size="7" font-weight="600" fill="#1a2a44">Audience Intent</text>
-          <text x="460" y="154" text-anchor="middle" font-size="7" font-weight="600" fill="#1a2a44">Mapping</text>
+            <!-- Icon 2: Magnifier + AI -->
+            <g transform="translate(320, 130)">
+              <circle r="17" fill="#ffffff" stroke="#1e90ff" stroke-width="1.3" stroke-opacity="0.55" filter="url(#wfGlowCyan)"/>
+              <circle cx="-2" cy="-2" r="5.5" fill="none" stroke="#1e90ff" stroke-width="1.4"/>
+              <line x1="3" y1="3" x2="7" y2="7" stroke="#1e90ff" stroke-width="1.5" stroke-linecap="round"/>
+              <text x="-2" y="0" text-anchor="middle" font-size="4" font-weight="700" fill="#1e90ff">AI</text>
+            </g>
+            <text x="320" y="160" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#0b1220">AI Keyword Clustering</text>
+            <text x="320" y="172" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="500" fill="#5a6b82" opacity="0.7">cluster · GPT</text>
 
-          <g transform="translate(620, 116)">
-            <circle r="16" fill="#ffffff" stroke="#1e90ff" stroke-width="1.2" stroke-opacity="0.5" filter="url(#wfGlowCyan)"/>
-            <path d="M-4,4 L-5,7 L-2,6 L4,-3 L1,-5 Z" fill="none" stroke="#1e90ff" stroke-width="1.2" stroke-linejoin="round"/>
-          </g>
-          <text x="620" y="144" text-anchor="middle" font-size="7" font-weight="600" fill="#1a2a44">Ad Creative</text>
-          <text x="620" y="154" text-anchor="middle" font-size="7" font-weight="600" fill="#1a2a44">Hook Testing</text>
+            <!-- Icon 3: People -->
+            <g transform="translate(500, 130)">
+              <circle r="17" fill="#ffffff" stroke="#1e90ff" stroke-width="1.3" stroke-opacity="0.55" filter="url(#wfGlowCyan)"/>
+              <circle cx="-4" cy="-3" r="3" fill="none" stroke="#1e90ff" stroke-width="1.2"/>
+              <circle cx="4" cy="-3" r="3" fill="none" stroke="#1e90ff" stroke-width="1.2"/>
+              <path d="M-8,5 Q-4,-1 0,2 Q4,-1 8,5" fill="none" stroke="#1e90ff" stroke-width="1.2" stroke-linecap="round"/>
+            </g>
+            <text x="500" y="160" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#0b1220">Audience Intent</text>
+            <text x="500" y="172" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="500" fill="#5a6b82" opacity="0.7">segment · intent</text>
 
-          <g transform="translate(350, 166)">
-            <rect x="-58" y="-8" width="116" height="16" rx="8" fill="#1e90ff" fill-opacity="0.12" stroke="#1e90ff" stroke-opacity="0.5" stroke-width="0.8"/>
-            <text x="0" y="2.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#1e90ff" letter-spacing="1.5">AI PLANNING TOOLS</text>
-          </g>
-
-          <!-- FLOW CONNECTOR 1 -->
-          <path class="wf-flow-line" d="M350,184 L350,240" stroke="#1e90ff" stroke-width="2" fill="none"/>
-          <circle class="wf-particle" cx="350" cy="184" r="3.5"/>
-
-          <!-- STAGE 2 header -->
-          <text x="350" y="222" text-anchor="middle" font-size="8" font-weight="700" fill="#7c4dff" letter-spacing="1.8">STAGE 2</text>
-          <text x="350" y="236" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1220">PAID ADS EXECUTION</text>
-
-          <!-- Google Ads card -->
-          <rect class="wf-stage" x="20" y="252" width="320" height="126" rx="12" fill="url(#wfGlassDark)" stroke="#1e90ff" stroke-opacity="0.35" stroke-width="1.2"/>
-          <g transform="translate(46, 278)">
-            <path d="M-6,-6 L6,-6 L0,6 Z" fill="none" stroke="#4285F4" stroke-width="1.3" stroke-linejoin="round"/>
-            <path d="M-6,-6 L0,6" stroke="#EA4335" stroke-width="1.3" stroke-linecap="round"/>
-            <path d="M6,-6 L0,6" stroke="#FBBC04" stroke-width="1.3" stroke-linecap="round"/>
-          </g>
-          <text x="64" y="283" font-size="10" font-weight="700" fill="#0b1220">GOOGLE ADS</text>
-
-          <g font-size="7.5" font-weight="500" fill="#1a2a44">
-            <circle cx="40" cy="302" r="1.6" fill="#1e90ff"/>
-            <text x="50" y="305">Search Intent Campaigns</text>
-            <circle cx="40" cy="320" r="1.6" fill="#1e90ff"/>
-            <text x="50" y="323">High-Intent Buyer Keywords</text>
-            <circle cx="40" cy="338" r="1.6" fill="#1e90ff"/>
-            <text x="50" y="341">Negative Keyword Control</text>
-            <circle cx="40" cy="356" r="1.6" fill="#1e90ff"/>
-            <text x="50" y="359">Performance Max Setup</text>
+            <!-- Icon 4: Paintbrush -->
+            <g transform="translate(660, 130)">
+              <circle r="17" fill="#ffffff" stroke="#1e90ff" stroke-width="1.3" stroke-opacity="0.55" filter="url(#wfGlowCyan)"/>
+              <path d="M-4,4 L-5,7 L-2,6 L4,-3 L1,-5 Z" fill="none" stroke="#1e90ff" stroke-width="1.3" stroke-linejoin="round"/>
+            </g>
+            <text x="660" y="160" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#0b1220">Creative Hooks</text>
+            <text x="660" y="172" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="500" fill="#5a6b82" opacity="0.7">test · A/B</text>
           </g>
 
-          <!-- Meta Ads card -->
-          <rect class="wf-stage" x="360" y="252" width="320" height="126" rx="12" fill="url(#wfGlassDark)" stroke="#7c4dff" stroke-opacity="0.35" stroke-width="1.2"/>
-          <g transform="translate(386, 278)">
-            <path d="M-5,0 Q-5,-5 0,-5 Q4,-5 5,-2 Q6,2 7,0 Q8,-4 5,-5 Q-1,-6 -5,0 Z" fill="none" stroke="#0081FB" stroke-width="1.2" stroke-linecap="round"/>
+          <!-- SPINE + chevrons between S1 & S2 -->
+          <line class="wf-flow-line" x1="360" y1="188" x2="360" y2="220" stroke="#1e90ff" stroke-width="2"/>
+          <circle class="wf-particle p1" cx="360" cy="188" r="3.5"/>
+
+          <!-- ============================
+               STAGE 2
+               ============================ -->
+          <g class="wf-stage">
+            <text x="50" y="248" font-family="'Space Grotesk', sans-serif" font-size="52" font-weight="800" fill="#7c4dff" opacity="0.08">02</text>
+
+            <text x="46" y="248" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700" fill="#7c4dff" letter-spacing="2">STAGE 2</text>
+            <text x="46" y="266" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="700" fill="#0b1220">Paid Ads Execution</text>
+
+            <!-- Google Ads card -->
+            <g>
+              <rect x="60" y="285" width="280" height="180" rx="12" fill="url(#wfGlassCard)" stroke="#1e90ff" stroke-opacity="0.28" stroke-width="1"/>
+              <!-- Top color bar -->
+              <rect x="60" y="285" width="280" height="4" rx="2" fill="url(#googleTop)"/>
+              <!-- Watermark -->
+              <g transform="translate(310, 320)" opacity="0.06">
+                <path d="M-14,-14 L14,-14 L0,14 Z" fill="none" stroke="#4285F4" stroke-width="4" stroke-linejoin="round"/>
+              </g>
+              <!-- Logo -->
+              <g transform="translate(86, 315)">
+                <path d="M-6,-6 L6,-6 L0,6 Z" fill="none" stroke="#4285F4" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M-6,-6 L0,6" stroke="#EA4335" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M6,-6 L0,6" stroke="#FBBC04" stroke-width="1.4" stroke-linecap="round"/>
+              </g>
+              <text x="104" y="319" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#0b1220" letter-spacing="0.05em">GOOGLE ADS</text>
+
+              <!-- Bullet pills -->
+              <g font-family="Inter, sans-serif" font-size="8" font-weight="500" fill="#0b1220">
+                <rect x="80" y="335" width="118" height="16" rx="8" fill="rgba(30,144,255,0.08)" stroke="rgba(30,144,255,0.25)" stroke-width="0.6"/>
+                <text x="90" y="346">Search Intent Campaigns</text>
+
+                <rect x="80" y="357" width="130" height="16" rx="8" fill="rgba(30,144,255,0.08)" stroke="rgba(30,144,255,0.25)" stroke-width="0.6"/>
+                <text x="90" y="368">High-Intent Keywords</text>
+
+                <rect x="80" y="379" width="122" height="16" rx="8" fill="rgba(30,144,255,0.08)" stroke="rgba(30,144,255,0.25)" stroke-width="0.6"/>
+                <text x="90" y="390">Negative Keyword Control</text>
+
+                <rect x="80" y="401" width="118" height="16" rx="8" fill="rgba(30,144,255,0.08)" stroke="rgba(30,144,255,0.25)" stroke-width="0.6"/>
+                <text x="90" y="412">Performance Max Setup</text>
+              </g>
+            </g>
+
+            <!-- "Run both" fork / AI core between cards -->
+            <g class="wf-ai-core" transform="translate(360, 375)">
+              <circle r="22" fill="#ffffff" stroke="#1e90ff" stroke-width="1.4" stroke-opacity="0.4" filter="url(#wfGlowCyan)"/>
+              <path d="M0,-10 L2,-2 L10,0 L2,2 L0,10 L-2,2 L-10,0 L-2,-2 Z" fill="#1e90ff" opacity="0.85"/>
+            </g>
+            <text class="wf-ai-core" x="360" y="405" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="700" fill="#1e90ff" letter-spacing="0.5">RUN BOTH</text>
+
+            <!-- Meta Ads card -->
+            <g>
+              <rect x="380" y="285" width="280" height="180" rx="12" fill="url(#wfGlassCard)" stroke="#7c4dff" stroke-opacity="0.28" stroke-width="1"/>
+              <rect x="380" y="285" width="280" height="4" rx="2" fill="url(#metaTop)"/>
+              <g transform="translate(630, 320)" opacity="0.06">
+                <path d="M-14,0 Q-14,-10 0,-10 Q10,-10 12,-4 Q14,2 18,0 Q20,-10 12,-12 Q-4,-14 -14,0 Z" fill="none" stroke="#0081FB" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(406, 315)">
+                <path d="M-6,0 Q-6,-6 0,-6 Q5,-6 6,-2 Q7,2 8,0 Q9,-5 6,-6 Q-1,-7 -6,0 Z" fill="none" stroke="#0081FB" stroke-width="1.3" stroke-linecap="round"/>
+              </g>
+              <text x="424" y="319" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#0b1220" letter-spacing="0.05em">META ADS</text>
+
+              <g font-family="Inter, sans-serif" font-size="8" font-weight="500" fill="#0b1220">
+                <rect x="400" y="335" width="108" height="16" rx="8" fill="rgba(124,77,255,0.08)" stroke="rgba(124,77,255,0.25)" stroke-width="0.6"/>
+                <text x="410" y="346">Full-Funnel Social Ads</text>
+
+                <rect x="400" y="357" width="122" height="16" rx="8" fill="rgba(124,77,255,0.08)" stroke="rgba(124,77,255,0.25)" stroke-width="0.6"/>
+                <text x="410" y="368">Prospecting &amp; Retargeting</text>
+
+                <rect x="400" y="379" width="118" height="16" rx="8" fill="rgba(124,77,255,0.08)" stroke="rgba(124,77,255,0.25)" stroke-width="0.6"/>
+                <text x="410" y="390">Creative &amp; Ad Testing</text>
+
+                <rect x="400" y="401" width="128" height="16" rx="8" fill="rgba(124,77,255,0.08)" stroke="rgba(124,77,255,0.25)" stroke-width="0.6"/>
+                <text x="410" y="412">Custom &amp; Lookalike Audiences</text>
+              </g>
+            </g>
           </g>
-          <text x="404" y="283" font-size="10" font-weight="700" fill="#0b1220">META ADS</text>
 
-          <g font-size="7.5" font-weight="500" fill="#1a2a44">
-            <circle cx="380" cy="302" r="1.6" fill="#7c4dff"/>
-            <text x="390" y="305">Full-Funnel Social Ads</text>
-            <circle cx="380" cy="320" r="1.6" fill="#7c4dff"/>
-            <text x="390" y="323">Prospecting &amp; Retargeting</text>
-            <circle cx="380" cy="338" r="1.6" fill="#7c4dff"/>
-            <text x="390" y="341">Creative &amp; Ad Hook Testing</text>
-            <circle cx="380" cy="356" r="1.6" fill="#7c4dff"/>
-            <text x="390" y="359">Custom &amp; Lookalike Audiences</text>
+          <!-- SPINE + chevrons between S2 & S3 -->
+          <line class="wf-flow-line" x1="360" y1="472" x2="360" y2="504" stroke="#7c4dff" stroke-width="2"/>
+          <circle class="wf-particle p2" cx="360" cy="472" r="3.5"/>
+
+          <!-- ============================
+               STAGE 3
+               ============================ -->
+          <g class="wf-stage">
+            <text x="50" y="532" font-family="'Space Grotesk', sans-serif" font-size="52" font-weight="800" fill="#10b981" opacity="0.08">03</text>
+
+            <text x="46" y="524" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700" fill="#10b981" letter-spacing="2">STAGE 3</text>
+            <text x="46" y="542" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="700" fill="#0b1220">Tracking &amp; Optimization</text>
+
+            <!-- Icon 1: GTM tag -->
+            <g transform="translate(140, 574)">
+              <circle r="17" fill="#ffffff" stroke="#1e90ff" stroke-width="1.3" stroke-opacity="0.55" filter="url(#wfGlowCyan)"/>
+              <path d="M-5,-5 L5,-5 L8,-2 L0,7 L-8,-2 Z" fill="none" stroke="#1e90ff" stroke-width="1.3" stroke-linejoin="round"/>
+              <circle cx="-1" cy="-2" r="1.3" fill="#1e90ff"/>
+            </g>
+            <text x="140" y="604" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#0b1220">GTM Event Triggers</text>
+            <text x="140" y="616" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="500" fill="#5a6b82" opacity="0.7">track · tags</text>
+
+            <!-- Icon 2: GA4 bar chart -->
+            <g transform="translate(320, 574)">
+              <circle r="17" fill="#ffffff" stroke="#f59e0b" stroke-width="1.3" stroke-opacity="0.55" filter="url(#wfGlowCyan)"/>
+              <rect x="-6" y="-2" width="3" height="8" fill="#f59e0b" opacity="0.7"/>
+              <rect x="-2" y="-5" width="3" height="11" fill="#f59e0b"/>
+              <rect x="2" y="-7" width="3" height="13" fill="#f59e0b"/>
+              <rect x="6" y="-4" width="3" height="10" fill="#f59e0b" opacity="0.6"/>
+            </g>
+            <text x="320" y="604" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#0b1220">GA4 Conversion Mapping</text>
+            <text x="320" y="616" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="500" fill="#5a6b82" opacity="0.7">map · goals</text>
+
+            <!-- Icon 3: Checklist -->
+            <g transform="translate(500, 574)">
+              <circle r="17" fill="#ffffff" stroke="#10b981" stroke-width="1.3" stroke-opacity="0.55" filter="url(#wfGlowEmerald)"/>
+              <rect x="-6" y="-4" width="9" height="10" rx="1.5" fill="none" stroke="#10b981" stroke-width="1.2"/>
+              <polyline points="-4,-1 -3,0 0,-2" fill="none" stroke="#10b981" stroke-width="1.3" stroke-linecap="round"/>
+              <line x1="2" y1="-1" x2="6" y2="-1" stroke="#10b981" stroke-width="1.1" stroke-linecap="round"/>
+              <polyline points="-4,2 -3,3 0,1" fill="none" stroke="#10b981" stroke-width="1.3" stroke-linecap="round"/>
+            </g>
+            <text x="500" y="604" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#0b1220">Keyword Hygiene</text>
+            <text x="500" y="616" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="500" fill="#5a6b82" opacity="0.7">clean · weekly</text>
+
+            <!-- Icon 4: Trend chart -->
+            <g transform="translate(660, 574)">
+              <circle r="17" fill="#ffffff" stroke="#10b981" stroke-width="1.3" stroke-opacity="0.55" filter="url(#wfGlowEmerald)"/>
+              <path d="M-6,3 L-2,0 L0,2 L5,-4" fill="none" stroke="#10b981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="2,-4 5,-4 5,-1" fill="none" stroke="#10b981" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <text x="660" y="604" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#0b1220">Budget Pacing</text>
+            <text x="660" y="616" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="500" fill="#5a6b82" opacity="0.7">analyse · daily</text>
           </g>
 
-          <!-- FLOW CONNECTOR 2 -->
-          <path class="wf-flow-line" d="M350,392 L350,448" stroke="#7c4dff" stroke-width="2" fill="none"/>
-          <circle class="wf-particle" cx="350" cy="392" r="3.5"/>
-
-          <!-- STAGE 3 -->
-          <rect class="wf-stage" x="20" y="460" width="660" height="112" rx="14" fill="url(#wfGlass)" stroke="#10b981" stroke-opacity="0.4" stroke-width="1.2"/>
-          <text x="38" y="478" font-size="8" font-weight="700" fill="#10b981" letter-spacing="1.8">STAGE 3</text>
-          <text x="38" y="492" font-size="11" font-weight="700" fill="#0b1220">TRACKING &amp; OPTIMIZATION</text>
-
-          <g transform="translate(120, 522)">
-            <circle r="16" fill="#ffffff" stroke="#1e90ff" stroke-width="1.2" stroke-opacity="0.5" filter="url(#wfGlowCyan)"/>
-            <path d="M-5,-5 L5,-5 L8,-2 L0,7 L-8,-2 Z" fill="none" stroke="#1e90ff" stroke-width="1.2" stroke-linejoin="round"/>
-            <circle cx="-1" cy="-2" r="1.3" fill="#1e90ff"/>
-          </g>
-          <text x="120" y="550" text-anchor="middle" font-size="7" font-weight="600" fill="#1a2a44">GTM Event</text>
-          <text x="120" y="560" text-anchor="middle" font-size="7" font-weight="600" fill="#1a2a44">Triggers</text>
-
-          <g transform="translate(290, 522)">
-            <circle r="16" fill="#ffffff" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.5" filter="url(#wfGlowCyan)"/>
-            <rect x="-6" y="-2" width="3" height="8" fill="#f59e0b" opacity="0.7"/>
-            <rect x="-2" y="-5" width="3" height="11" fill="#f59e0b"/>
-            <rect x="2" y="-7" width="3" height="13" fill="#f59e0b"/>
-            <rect x="6" y="-4" width="3" height="10" fill="#f59e0b" opacity="0.6"/>
-          </g>
-          <text x="290" y="550" text-anchor="middle" font-size="7" font-weight="600" fill="#1a2a44">GA4 Conversion</text>
-          <text x="290" y="560" text-anchor="middle" font-size="7" font-weight="600" fill="#1a2a44">Mapping</text>
-
-          <g transform="translate(460, 522)">
-            <circle r="16" fill="#ffffff" stroke="#10b981" stroke-width="1.2" stroke-opacity="0.5" filter="url(#wfGlowEmerald)"/>
-            <rect x="-6" y="-4" width="9" height="10" rx="1.5" fill="none" stroke="#10b981" stroke-width="1.1"/>
-            <polyline points="-4,-1 -3,0 0,-2" fill="none" stroke="#10b981" stroke-width="1.2" stroke-linecap="round"/>
-            <line x1="2" y1="-1" x2="6" y2="-1" stroke="#10b981" stroke-width="1" stroke-linecap="round"/>
-            <polyline points="-4,2 -3,3 0,1" fill="none" stroke="#10b981" stroke-width="1.2" stroke-linecap="round"/>
-          </g>
-          <text x="460" y="550" text-anchor="middle" font-size="7" font-weight="600" fill="#1a2a44">Negative</text>
-          <text x="460" y="560" text-anchor="middle" font-size="7" font-weight="600" fill="#1a2a44">Keyword Hygiene</text>
-
-          <g transform="translate(620, 522)">
-            <circle r="16" fill="#ffffff" stroke="#10b981" stroke-width="1.2" stroke-opacity="0.5" filter="url(#wfGlowEmerald)"/>
-            <path d="M-6,3 L-2,0 L0,2 L5,-4" fill="none" stroke="#10b981" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <polyline points="2,-4 5,-4 5,-1" fill="none" stroke="#10b981" stroke-width="1.4" stroke-linecap="round"/>
-          </g>
-          <text x="620" y="550" text-anchor="middle" font-size="7" font-weight="600" fill="#1a2a44">Budget Pacing</text>
-          <text x="620" y="560" text-anchor="middle" font-size="7" font-weight="600" fill="#1a2a44">&amp; Data Analysis</text>
-
-          <g transform="translate(350, 588)">
-            <rect x="-118" y="-8" width="236" height="16" rx="8" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.5" stroke-width="0.8"/>
-            <text x="0" y="2.5" text-anchor="middle" font-size="6" font-weight="700" fill="#10b981" letter-spacing="1.2">MBA (MARKETING &amp; IT OPERATIONS) FRAMEWORK</text>
-          </g>
+          <!-- Footer inside diagram -->
+          <text x="360" y="638" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" font-weight="500" fill="#5a6b82" opacity="0.7" letter-spacing="0.04em">My paid ads workflow · built on 8+ tools including Google Ads, Meta Ads, GA4 &amp; GTM</text>
         </svg>
       </div>
     </div>
@@ -940,11 +999,29 @@ body.modal-open{overflow:hidden}
     });
   }
 
-  /* ---------- WORKFLOW CLICK-TO-ANIMATE ---------- */
+  /* ---------- WORKFLOW CLICK-TO-ANIMATE with progress ---------- */
   const workflowCard = document.getElementById('workflowCard');
+  const wfStatusText = document.getElementById('wfStatusText');
   if (workflowCard){
+    let statusTimer = null;
+    const stageTexts = ['Running: Research…', 'Running: Execution…', 'Running: Tracking…', 'Complete ✓'];
     const activateFlow = function(){
       workflowCard.classList.toggle('flow-active');
+      if (workflowCard.classList.contains('flow-active') && wfStatusText){
+        let idx = 0;
+        if (statusTimer) clearInterval(statusTimer);
+        wfStatusText.textContent = stageTexts[0];
+        statusTimer = setInterval(function(){
+          idx = (idx + 1) % stageTexts.length;
+          wfStatusText.textContent = stageTexts[idx];
+          if (idx === stageTexts.length - 1){
+            clearInterval(statusTimer);
+          }
+        }, 1200);
+      } else if (wfStatusText){
+        if (statusTimer) clearInterval(statusTimer);
+        wfStatusText.textContent = 'AI Running';
+      }
     };
     workflowCard.addEventListener('click', activateFlow);
     workflowCard.addEventListener('keydown', function(e){
