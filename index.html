@@ -109,75 +109,22 @@ p{color:var(--ink-soft)}
 .hero-stats li{font-size:.85rem;color:var(--muted);font-weight:500}
 .hero-stats li span{display:block;font-family:var(--font-head);font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:2px}
 
-/* ============================================================
-   WORKFLOW DIAGRAM — auto-running, no click required
-   ============================================================ */
+/* WORKFLOW DIAGRAM */
 .hero-visual{position:relative;display:grid;place-items:center;min-height:600px;perspective:1400px}
-
-.workflow-card{
-  position:relative;
-  width:100%;
-  max-width:700px;
-  background:transparent;
-  border:none;
-  padding:16px;
-  transition:transform .6s cubic-bezier(.2,.9,.4,1);
-  transform-style:preserve-3d;
-}
+.workflow-card{position:relative;width:100%;max-width:700px;background:transparent;border:none;padding:16px;transition:transform .6s cubic-bezier(.2,.9,.4,1);transform-style:preserve-3d}
 .workflow-card:hover{transform:translateY(-4px)}
-
-.workflow-card::before{
-  content:'';position:absolute;inset:-30px;
-  background:radial-gradient(ellipse at 50% 45%,rgba(30,144,255,.14),transparent 65%);
-  z-index:-1;pointer-events:none;opacity:.75;filter:blur(20px);
-  animation:auraShift 8s ease-in-out infinite;
-}
-@keyframes auraShift{
-  0%,100%{transform:scale(1);opacity:.55}
-  50%{transform:scale(1.08);opacity:.85}
-}
-
+.workflow-card::before{content:'';position:absolute;inset:-30px;background:radial-gradient(ellipse at 50% 45%,rgba(30,144,255,.14),transparent 65%);z-index:-1;pointer-events:none;opacity:.75;filter:blur(20px);animation:auraShift 8s ease-in-out infinite}
+@keyframes auraShift{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.08);opacity:.85}}
 .workflow-card svg{position:relative;z-index:1;display:block;width:100%;height:auto}
 
-/* Status pill (top-right) — always visible, shows current stage */
-.wf-status{
-  position:absolute;top:20px;right:20px;
-  display:inline-flex;align-items:center;gap:6px;
-  font-family:var(--font-body);font-size:.68rem;font-weight:700;
-  letter-spacing:.08em;text-transform:uppercase;
-  color:var(--blue-700);
-  background:rgba(255,255,255,.95);
-  border:1px solid rgba(30,144,255,.3);
-  padding:5px 12px;border-radius:999px;z-index:4;
-  box-shadow:0 4px 12px -4px rgba(0,60,140,.2);
-  opacity:1;
-  transition:opacity .3s ease;
-}
-.wf-status-dot{
-  width:6px;height:6px;border-radius:50%;background:#22c55e;
-  box-shadow:0 0 0 0 rgba(34,197,94,.7);
-  animation:wfStatusDot 1.4s ease-in-out infinite;
-}
-@keyframes wfStatusDot{
-  0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}
-  50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}
-}
+.wf-status{position:absolute;top:20px;right:20px;display:inline-flex;align-items:center;gap:6px;font-family:var(--font-body);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-700);background:rgba(255,255,255,.95);border:1px solid rgba(30,144,255,.3);padding:5px 12px;border-radius:999px;z-index:4;box-shadow:0 4px 12px -4px rgba(0,60,140,.2)}
+.wf-status-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:wfStatusDot 1.4s ease-in-out infinite}
+@keyframes wfStatusDot{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
 
-/* Flow lines — always animating */
-.wf-flow-line{
-  stroke-dasharray:5 7;
-  stroke-linecap:round;
-  opacity:1;
-  animation:wfFlowDash 1.2s linear infinite;
-}
+.wf-flow-line{stroke-dasharray:5 7;stroke-linecap:round;opacity:1;animation:wfFlowDash 1.2s linear infinite}
 @keyframes wfFlowDash{to{stroke-dashoffset:-24}}
 
-/* Particles — always traveling */
-.wf-particle{
-  opacity:1;
-  filter:drop-shadow(0 0 6px currentColor);
-  animation:wfParticleTravel 3.6s cubic-bezier(.6,0,.4,1) infinite;
-}
+.wf-particle{opacity:1;filter:drop-shadow(0 0 6px currentColor);animation:wfParticleTravel 3.6s cubic-bezier(.6,0,.4,1) infinite}
 .wf-particle.p1{fill:#1e90ff;color:#1e90ff}
 .wf-particle.p2{fill:#7c4dff;color:#7c4dff}
 .wf-particle:nth-of-type(1){animation-delay:0s}
@@ -192,7 +139,6 @@ p{color:var(--ink-soft)}
   100%{transform:translateY(180px);opacity:0}
 }
 
-/* Stage glow sequence — always pulsing in order */
 .wf-stage{animation:wfStagePulse 3.6s ease-in-out infinite}
 .wf-stage:nth-of-type(1){animation-delay:0s}
 .wf-stage:nth-of-type(2){animation-delay:.6s}
@@ -203,32 +149,17 @@ p{color:var(--ink-soft)}
   60%{filter:drop-shadow(0 0 14px rgba(30,144,255,.6))}
 }
 
-/* AI thinking pulse — always pulsing */
-.wf-ai-core{
-  opacity:1;
-  animation:wfAiPulse 2s ease-in-out infinite;
-  transform-origin:360px 375px;
-}
-@keyframes wfAiPulse{
-  0%,100%{transform:scale(1);opacity:.6}
-  50%{transform:scale(1.15);opacity:1}
-}
+.wf-ai-core{opacity:1;animation:wfAiPulse 2s ease-in-out infinite;transform-origin:360px 375px}
+@keyframes wfAiPulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.15);opacity:1}}
 
-/* Flow meter — always filling */
 .wf-meter{opacity:1}
-.wf-meter-seg{
-  fill:rgba(30,144,255,.15);
-  animation:wfMeterFill 3.6s ease-in-out infinite;
-}
+.wf-meter-seg{fill:rgba(30,144,255,.15);animation:wfMeterFill 3.6s ease-in-out infinite}
 .wf-meter-seg.s1{animation-delay:0s}
 .wf-meter-seg.s2{animation-delay:1.2s}
 .wf-meter-seg.s3{animation-delay:2.4s}
-@keyframes wfMeterFill{
-  0%,20%{fill:rgba(30,144,255,.15)}
-  25%,100%{fill:#1e90ff}
-}
+@keyframes wfMeterFill{0%,20%{fill:rgba(30,144,255,.15)}25%,100%{fill:#1e90ff}}
 
-/* ---------- VALUE STRIP ---------- */
+/* VALUE STRIP */
 .value-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:40px 24px 20px}
 .value-item{display:flex;gap:16px;padding:24px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:var(--radius-md);transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
 .value-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(30,144,255,.35)}
@@ -240,33 +171,320 @@ p{color:var(--ink-soft)}
 .page-header h1{margin-bottom:14px}
 .page-lead{font-size:1.05rem;color:var(--muted);max-width:620px;margin:0 auto}
 
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-600);background:rgba(30,144,255,.08);border:1px solid rgba(30,144,255,.2);padding:6px 14px;border-radius:999px;margin-bottom:22px}
-.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--blue-500);box-shadow:0 0 0 3px rgba(30,144,255,.18);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(30,144,255,.18)}50%{box-shadow:0 0 0 7px rgba(30,144,255,.05)}}
+/* ============================================================
+   ABOUT — IMPROVED: mini-stats, scannable blocks, specific quote,
+   animated badge, "Open to" line, icon skill tags, better rhythm,
+   softer card background
+   ============================================================ */
 
-.about-no-photo{max-width:820px;margin:0 auto;padding:0 24px 40px}
-.about-hero-card{position:relative;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:48px 40px;overflow:hidden;transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
-.about-hero-card:hover{transform:translateY(-4px);box-shadow:0 40px 70px -26px rgba(0,60,140,.35);border-color:rgba(30,144,255,.35)}
-.about-hero-card::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;border:1.5px dashed rgba(30,144,255,.35);animation:ringRotate 40s linear infinite;pointer-events:none}
-.about-hero-card::after{content:'';position:absolute;top:-20px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(74,168,255,.35),transparent 70%);filter:blur(20px);pointer-events:none}
+.about-no-photo{max-width:860px;margin:0 auto;padding:0 24px 40px}
+
+.about-hero-card{
+  position:relative;
+  /* Softer background — light gradient with subtle blue tint */
+  background:linear-gradient(160deg,rgba(255,255,255,.88) 0%,rgba(238,246,255,.75) 100%);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(30,144,255,.18);
+  border-radius:var(--radius-lg);
+  box-shadow:
+    0 24px 50px -20px rgba(0,60,140,.22),
+    0 0 0 1px rgba(30,144,255,.05),
+    inset 0 1px 0 rgba(255,255,255,.9);
+  padding:56px 48px 48px;
+  overflow:hidden;
+  transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition);
+}
+.about-hero-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 36px 64px -24px rgba(0,60,140,.32),0 0 0 1px rgba(30,144,255,.15);
+  border-color:rgba(30,144,255,.32);
+}
+.about-hero-card::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:220px;height:220px;border-radius:50%;
+  border:1.5px dashed rgba(30,144,255,.28);
+  animation:ringRotate 40s linear infinite;pointer-events:none;
+}
+.about-hero-card::after{
+  content:'';position:absolute;top:-20px;right:-20px;
+  width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(74,168,255,.28),transparent 70%);
+  filter:blur(24px);pointer-events:none;
+}
 @keyframes ringRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.about-hero-content{position:relative;z-index:1;text-align:center}
-.about-badge{display:inline-grid;place-items:center;width:96px;height:96px;margin:0 auto 24px;border-radius:28px;background:linear-gradient(135deg,#004aad,#1e90ff);box-shadow:0 0 0 8px rgba(30,144,255,.1),0 16px 34px -10px rgba(30,144,255,.7);animation:badgeFloat 4s ease-in-out infinite}
-.about-badge svg{width:48px;height:48px;filter:drop-shadow(0 0 6px rgba(255,255,255,.7))}
-@keyframes badgeFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(2deg)}}
-.about-hero-content h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:20px}
-.about-hero-content .lead{font-size:1.1rem;color:var(--ink-soft);margin-bottom:18px;max-width:640px;margin-left:auto;margin-right:auto}
-.about-hero-content p{max-width:640px;margin-left:auto;margin-right:auto;margin-bottom:16px}
-.about-highlight{position:relative;margin:32px auto;max-width:560px;padding:26px 26px 26px 44px;background:linear-gradient(135deg,#eef6ff,#ffffff);border-left:4px solid var(--blue-500);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);text-align:left}
-.about-highlight .quote-mark{position:absolute;top:0;left:16px;font-family:Georgia,serif;font-size:3rem;line-height:1;color:var(--blue-400);opacity:.5}
-.about-highlight p{font-family:var(--font-head);font-size:1.15rem;font-weight:600;color:var(--blue-700);margin:0}
-.about-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;justify-content:center}
-.about-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px;position:relative;z-index:1}
-.about-tag{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;font-size:.82rem;font-weight:600;color:var(--blue-700);background:rgba(30,144,255,.08);border:1px solid rgba(30,144,255,.25);border-radius:999px;transition:all var(--transition)}
-.about-tag:hover{background:var(--blue-500);color:#fff;border-color:var(--blue-500);box-shadow:0 8px 20px -6px rgba(30,144,255,.7);transform:translateY(-2px)}
-.about-tag::before{content:'◆';font-size:.7rem;color:var(--blue-500)}
-.about-tag:hover::before{color:#fff}
 
+.about-hero-content{position:relative;z-index:1;text-align:center}
+
+/* Badge with slow rotation animation */
+.about-badge{
+  display:inline-grid;place-items:center;
+  width:96px;height:96px;margin:0 auto 28px;
+  border-radius:28px;
+  background:linear-gradient(135deg,#004aad,#1e90ff);
+  box-shadow:0 0 0 8px rgba(30,144,255,.08),0 16px 34px -10px rgba(30,144,255,.65);
+  animation:badgeFloat 4s ease-in-out infinite, badgeRotate 60s linear infinite;
+}
+.about-badge svg{width:48px;height:48px;filter:drop-shadow(0 0 6px rgba(255,255,255,.7))}
+@keyframes badgeFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+@keyframes badgeRotate{
+  from{transform:rotate(0deg) translateY(0)}
+  50%{transform:rotate(180deg) translateY(-6px)}
+  to{transform:rotate(360deg) translateY(0)}
+}
+
+/* Name — biggest hierarchy */
+.about-hero-content h2{
+  font-size:clamp(1.7rem,3vw,2.3rem);
+  margin-bottom:14px;
+  font-weight:700;
+  color:var(--ink);
+  letter-spacing:-.025em;
+}
+
+/* Sub-tagline under the name */
+.about-tagline{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:1.15rem;
+  font-weight:500;
+  color:var(--blue-700);
+  margin-bottom:28px;
+  opacity:.85;
+}
+
+/* ============================================================
+   3 MINI-STAT BADGES
+   ============================================================ */
+.about-mini-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  max-width:520px;
+  margin:0 auto 36px;
+}
+.about-mini-stat{
+  padding:16px 14px;
+  background:rgba(255,255,255,.7);
+  border:1px solid rgba(30,144,255,.2);
+  border-radius:14px;
+  transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition);
+}
+.about-mini-stat:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 22px -8px rgba(30,144,255,.35);
+  border-color:rgba(30,144,255,.4);
+}
+.about-mini-stat .stat-number{
+  display:block;
+  font-family:var(--font-head);
+  font-size:1.5rem;
+  font-weight:800;
+  color:var(--blue-700);
+  line-height:1.1;
+  margin-bottom:4px;
+  letter-spacing:-.03em;
+}
+.about-mini-stat .stat-label{
+  display:block;
+  font-size:.72rem;
+  font-weight:600;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+
+/* ============================================================
+   SCANNABLE BIO BLOCKS
+   ============================================================ */
+.about-bio{
+  max-width:640px;
+  margin:0 auto 8px;
+  text-align:left;
+}
+.about-bio-block{
+  margin-bottom:22px;
+}
+.about-bio-block p{
+  font-size:1.02rem;
+  color:var(--ink-soft);
+  line-height:1.7;
+  margin-bottom:10px;
+}
+.about-bio-block p:last-child{margin-bottom:0}
+.about-bio-block strong{
+  color:var(--blue-700);
+  font-weight:600;
+}
+
+/* Bullet list with icons for "what I do" */
+.about-bullets{
+  list-style:none;
+  padding:0;
+  margin:0 0 22px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.about-bullets li{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  font-size:.98rem;
+  color:var(--ink-soft);
+  line-height:1.55;
+}
+.about-bullets li::before{
+  content:'';
+  flex-shrink:0;
+  width:20px;
+  height:20px;
+  margin-top:2px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#004aad,#1e90ff);
+  box-shadow:0 4px 10px -3px rgba(30,144,255,.5);
+  position:relative;
+}
+.about-bullets li::after{
+  content:'✓';
+  position:absolute;
+  left:6px;
+  color:#fff;
+  font-size:.7rem;
+  font-weight:700;
+  margin-top:3px;
+}
+.about-bullets li{
+  position:relative;
+}
+.about-bullets li::before{
+  order:0;
+}
+
+/* ============================================================
+   SPECIFIC QUOTE — replaces generic one
+   ============================================================ */
+.about-highlight{
+  position:relative;
+  margin:32px auto 28px;
+  max-width:580px;
+  padding:24px 28px 24px 52px;
+  background:linear-gradient(135deg,rgba(238,246,255,.9),rgba(255,255,255,.95));
+  border-left:4px solid var(--blue-500);
+  border-radius:var(--radius-md);
+  box-shadow:0 6px 18px -8px rgba(30,144,255,.22);
+  text-align:left;
+}
+.about-highlight .quote-mark{
+  position:absolute;
+  top:4px;left:16px;
+  font-family:var(--font-serif);
+  font-size:2.8rem;
+  line-height:1;
+  color:var(--blue-400);
+  opacity:.55;
+}
+.about-highlight p{
+  font-family:var(--font-head);
+  font-size:1.05rem;
+  font-weight:600;
+  color:var(--blue-700);
+  margin:0;
+  line-height:1.55;
+}
+
+/* ============================================================
+   OPEN TO LINE
+   ============================================================ */
+.about-open-to{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 18px;
+  background:rgba(34,197,94,.08);
+  border:1px solid rgba(34,197,94,.28);
+  border-radius:999px;
+  font-size:.82rem;
+  font-weight:600;
+  color:#15803d;
+  margin:8px auto 0;
+}
+.about-open-to::before{
+  content:'';
+  width:7px;height:7px;
+  border-radius:50%;
+  background:#22c55e;
+  box-shadow:0 0 0 3px rgba(34,197,94,.2);
+  animation:openToPulse 2s infinite;
+}
+@keyframes openToPulse{
+  0%,100%{box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+  50%{box-shadow:0 0 0 6px rgba(34,197,94,.05)}
+}
+
+/* ============================================================
+   CTA BUTTONS
+   ============================================================ */
+.about-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:28px;
+  justify-content:center;
+}
+
+/* ============================================================
+   SKILL TAGS WITH ICON ACCENTS + HOVER LIFT
+   ============================================================ */
+.about-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin-top:36px;
+  position:relative;
+  z-index:1;
+  padding-top:28px;
+  border-top:1px solid rgba(30,144,255,.12);
+}
+.about-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 16px;
+  font-size:.82rem;
+  font-weight:600;
+  color:var(--blue-700);
+  background:rgba(30,144,255,.07);
+  border:1px solid rgba(30,144,255,.22);
+  border-radius:999px;
+  transition:all var(--transition);
+  cursor:default;
+}
+.about-tag:hover{
+  background:linear-gradient(135deg,#004aad,#1e90ff);
+  color:#fff;
+  border-color:transparent;
+  box-shadow:0 8px 20px -6px rgba(30,144,255,.65);
+  transform:translateY(-3px);
+}
+.about-tag svg{
+  width:14px;
+  height:14px;
+  flex-shrink:0;
+  color:var(--blue-500);
+  transition:color var(--transition),transform var(--transition);
+}
+.about-tag:hover svg{
+  color:#fff;
+  transform:scale(1.1);
+}
+
+/* ============================================================
+   TOOLKIT
+   ============================================================ */
 .toolkit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;padding:0 24px 40px;max-width:1200px;margin:0 auto;perspective:1200px}
 .tool-card{position:relative;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--radius-md);padding:32px 26px 28px;transform-style:preserve-3d;transform:perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0);transition:transform .5s cubic-bezier(.2,.9,.4,1),box-shadow .5s cubic-bezier(.2,.9,.4,1),border-color .35s ease,background .35s ease;overflow:hidden;will-change:transform}
 .tool-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(30,144,255,.06));opacity:0;transition:opacity var(--transition);pointer-events:none;border-radius:inherit}
@@ -341,7 +559,7 @@ body.modal-open{overflow:hidden}
 }
 @media (max-width:960px){
   .value-strip{grid-template-columns:1fr}
-  .about-hero-card{padding:40px 28px}
+  .about-hero-card{padding:44px 32px 38px}
   .footer-cta-inner{padding:36px 24px}
 }
 @media (max-width:720px){
@@ -364,8 +582,12 @@ body.modal-open{overflow:hidden}
   .page-section{padding:40px 0}
   .about-hero-card{padding:32px 20px}
   .about-hero-card::before{width:160px;height:160px;top:-50px;right:-50px}
-  .about-badge{width:80px;height:80px;border-radius:22px;margin-bottom:20px}
+  .about-badge{width:80px;height:80px;border-radius:22px;margin-bottom:22px}
   .about-badge svg{width:40px;height:40px}
+  .about-mini-stats{grid-template-columns:1fr;gap:10px;margin-bottom:28px}
+  .about-mini-stat{padding:12px 14px;display:flex;align-items:center;gap:12px}
+  .about-mini-stat .stat-number{font-size:1.2rem;margin-bottom:0}
+  .about-mini-stat .stat-label{text-align:left}
   .tool-card,.tool-card:hover{transform:none}
   .tool-card:hover .tool-logo,.tool-card:hover h3,.tool-card:hover p{transform:none}
   .footer-cta{padding:48px 18px 36px}
@@ -383,7 +605,7 @@ body.modal-open{overflow:hidden}
 @media (max-width:420px){
   .logo-text{display:none}
   .about-hero-card{padding:28px 16px}
-  .about-highlight{padding:22px 20px 22px 40px}
+  .about-highlight{padding:20px 20px 20px 44px}
   .workflow-card{padding:8px}
   .footer-contact-icons{gap:14px}
   .footer-icon-btn{width:50px;height:50px;border-radius:14px}
@@ -393,7 +615,7 @@ body.modal-open{overflow:hidden}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   #networkCanvas{display:none}
   .reveal{opacity:1;transform:none}
-  .pulse-dot,.eyebrow .dot,.about-hero-card::before,.about-badge,.modal::before,.modal-icon,.workflow-card::before,.wf-status-dot,.wf-stage,.wf-flow-line,.wf-particle,.wf-ai-core,.wf-meter-seg{animation:none}
+  .pulse-dot,.eyebrow .dot,.about-hero-card::before,.about-badge,.about-badge svg,.modal::before,.modal-icon,.workflow-card::before,.wf-status-dot,.wf-stage,.wf-flow-line,.wf-particle,.wf-ai-core,.wf-meter-seg,.about-open-to::before{animation:none}
   .wf-flow-line,.wf-particle,.wf-ai-core,.wf-meter{opacity:1}
   .tool-card{transform:none!important}
   .btn-primary::before,.btn-secondary::before{display:none}
@@ -469,9 +691,6 @@ body.modal-open{overflow:hidden}
               <stop offset="0%" stop-color="#0081FB"/>
               <stop offset="100%" stop-color="#7c4dff"/>
             </linearGradient>
-            <marker id="wfArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" fill="#1e90ff"/>
-            </marker>
             <filter id="wfGlowCyan" x="-50%" y="-50%" width="200%" height="200%">
               <feGaussianBlur stdDeviation="2" result="b"/>
               <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -488,7 +707,6 @@ body.modal-open{overflow:hidden}
 
           <rect x="0" y="0" width="720" height="640" fill="url(#wfCircuit)" opacity="0.6"/>
 
-          <!-- Flow meter (top) -->
           <g class="wf-meter">
             <rect class="wf-meter-seg s1" x="310" y="8" width="30" height="3" rx="1.5"/>
             <rect class="wf-meter-seg s2" x="345" y="8" width="30" height="3" rx="1.5"/>
@@ -497,7 +715,6 @@ body.modal-open{overflow:hidden}
 
           <text x="360" y="34" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="17" font-weight="800" fill="#004aad" letter-spacing="-0.02em">AI-POWERED PAID ADS WORKFLOW</text>
 
-          <!-- STAGE 1 -->
           <g class="wf-stage">
             <text x="50" y="88" font-family="'Space Grotesk', sans-serif" font-size="52" font-weight="800" fill="#1e90ff" opacity="0.08">01</text>
             <text x="46" y="80" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700" fill="#1e90ff" letter-spacing="2">STAGE 1</text>
@@ -539,7 +756,6 @@ body.modal-open{overflow:hidden}
           <line class="wf-flow-line" x1="360" y1="188" x2="360" y2="220" stroke="#1e90ff" stroke-width="2"/>
           <circle class="wf-particle p1" cx="360" cy="188" r="3.5"/>
 
-          <!-- STAGE 2 -->
           <g class="wf-stage">
             <text x="50" y="248" font-family="'Space Grotesk', sans-serif" font-size="52" font-weight="800" fill="#7c4dff" opacity="0.08">02</text>
             <text x="46" y="248" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700" fill="#7c4dff" letter-spacing="2">STAGE 2</text>
@@ -609,7 +825,6 @@ body.modal-open{overflow:hidden}
           <line class="wf-flow-line" x1="360" y1="472" x2="360" y2="504" stroke="#7c4dff" stroke-width="2"/>
           <circle class="wf-particle p2" cx="360" cy="472" r="3.5"/>
 
-          <!-- STAGE 3 -->
           <g class="wf-stage">
             <text x="50" y="532" font-family="'Space Grotesk', sans-serif" font-size="52" font-weight="800" fill="#10b981" opacity="0.08">03</text>
             <text x="46" y="524" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700" fill="#10b981" letter-spacing="2">STAGE 3</text>
@@ -674,6 +889,7 @@ body.modal-open{overflow:hidden}
   </div>
 </section>
 
+<!-- ============================ ABOUT ============================ -->
 <section id="about" class="page-section">
   <div class="page-header reveal">
     <span class="eyebrow"><span class="dot"></span> About Me</span>
@@ -688,13 +904,58 @@ body.modal-open{overflow:hidden}
             <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/>
           </svg>
         </div>
+
         <h2>Hi, I'm Sapna Pareek</h2>
-        <p class="lead">I'm an MBA Graduate certified in AI-Powered Digital Marketing. I help brands build a profitable digital presence through creative strategies, data-driven marketing, engaging content, and AI-powered solutions.</p>
-        <p>Passionate about digital marketing, brand growth, social media, and turning creative ideas into measurable results.</p>
+        <p class="about-tagline">I turn ad spend into measurable growth.</p>
+
+        <!-- 3 MINI-STAT BADGES -->
+        <div class="about-mini-stats">
+          <div class="about-mini-stat">
+            <span class="stat-number">8+</span>
+            <span class="stat-label">Tools mastered</span>
+          </div>
+          <div class="about-mini-stat">
+            <span class="stat-number">MBA</span>
+            <span class="stat-label">Marketing &amp; IT</span>
+          </div>
+          <div class="about-mini-stat">
+            <span class="stat-number">AI</span>
+            <span class="stat-label">Certified</span>
+          </div>
+        </div>
+
+        <!-- SCANNABLE BIO BLOCKS -->
+        <div class="about-bio">
+          <div class="about-bio-block">
+            <p>I'm an MBA Graduate certified in <strong>AI-Powered Digital Marketing</strong>. I help brands build a profitable digital presence through creative strategies, data-driven marketing, engaging content, and AI-powered solutions.</p>
+          </div>
+
+          <div class="about-bio-block">
+            <ul class="about-bullets">
+              <li>Build SEO and content strategies from research to execution</li>
+              <li>Run Google Ads &amp; Meta Ads campaigns with clear KPIs</li>
+              <li>Track performance with GA4, GTM, and Search Console</li>
+              <li>Design creatives in Canva tied to campaign goals</li>
+            </ul>
+          </div>
+
+          <div class="about-bio-block">
+            <p>Passionate about digital marketing, brand growth, social media, and turning creative ideas into measurable results.</p>
+          </div>
+        </div>
+
+        <!-- SPECIFIC QUOTE -->
         <div class="about-highlight">
           <span class="quote-mark">“</span>
-          <p>Let's Build Something Amazing Together.</p>
+          <p>My approach: strategy first, tools second. Every campaign starts with an audit — not a template.</p>
         </div>
+
+        <!-- OPEN TO LINE -->
+        <div style="text-align:center;">
+          <span class="about-open-to">Open to: full-time roles · freelance · collaborations</span>
+        </div>
+
+        <!-- CTA BUTTONS -->
         <div class="about-actions">
           <a href="#toolkit" class="btn btn-primary" data-scroll="toolkit">View My Toolkit <span aria-hidden="true">→</span></a>
           <a href="#projects" class="btn btn-secondary" data-scroll="projects">See My Work</a>
@@ -702,13 +963,32 @@ body.modal-open{overflow:hidden}
       </div>
     </div>
 
+    <!-- SKILL TAGS WITH ICONS -->
     <div class="about-tags reveal">
-      <span class="about-tag">SEO Strategy</span>
-      <span class="about-tag">Paid Advertising</span>
-      <span class="about-tag">Content Marketing</span>
-      <span class="about-tag">AI-Powered Solutions</span>
-      <span class="about-tag">Social Media</span>
-      <span class="about-tag">Data Analysis</span>
+      <span class="about-tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        SEO Strategy
+      </span>
+      <span class="about-tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Paid Advertising
+      </span>
+      <span class="about-tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Content Marketing
+      </span>
+      <span class="about-tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+        AI-Powered Solutions
+      </span>
+      <span class="about-tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+        Social Media
+      </span>
+      <span class="about-tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+        Data Analysis
+      </span>
     </div>
   </div>
 </section>
@@ -950,7 +1230,7 @@ body.modal-open{overflow:hidden}
     });
   }
 
-  /* ---------- WORKFLOW AUTO-ROTATING STATUS TEXT ---------- */
+  /* ---------- WORKFLOW STATUS TEXT ROTATION ---------- */
   const wfStatusText = document.getElementById('wfStatusText');
   if (wfStatusText && !reduceMotion){
     const stageTexts = ['Running: Research…', 'Running: Execution…', 'Running: Tracking…'];
