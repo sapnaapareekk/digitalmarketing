@@ -3,346 +3,938 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI-Powered Paid Ads Workflow | Sapna Pareek</title>
+<meta name="description" content="Sapna Pareek — AI-powered digital marketing portfolio. SEO, paid ads, content, and data-driven strategies." />
+<title>Sapna Pareek | Digital Marketing Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23004aad'/%3E%3Ctext x='50' y='68' font-size='48' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3ESP%3C/text%3E%3C/svg%3E">
 <style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue-50:#eef6ff;--blue-100:#d9ecff;--blue-200:#b6d8ff;--blue-400:#4aa8ff;--blue-500:#1e90ff;
+  --blue-600:#0066cc;--blue-700:#004aad;--blue-900:#003c8f;
+  --ink:#0b1220;--ink-soft:#1a2a44;--muted:#5a6b82;
+  --line:rgba(0,102,204,0.15);--white:#fff;--bg:#f6faff;
+  --radius-lg:24px;--radius-md:16px;
+  --shadow-sm:0 4px 14px -6px rgba(0,60,140,.12);
+  --shadow-md:0 14px 34px -14px rgba(0,60,140,.20);
+  --shadow-lg:0 30px 60px -22px rgba(0,60,140,.28);
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-head:'Space Grotesk','Inter',sans-serif;
+  --font-serif:'Fraunces',Georgia,serif;
+  --transition:.35s cubic-bezier(.2,.9,.4,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
 
-  html, body {
-    width: 100%;
-    min-height: 100vh;
-    background: #05081A;
-    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-  }
+body::after{
+  content:'';position:fixed;inset:0;z-index:100;pointer-events:none;opacity:0.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 
-  .diagram-wrapper {
-    width: 100%;
-    max-width: 1600px;
-    aspect-ratio: 16 / 9;
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow:
-      0 40px 80px -20px rgba(0, 229, 255, 0.15),
-      0 0 0 1px rgba(0, 229, 255, 0.1);
-  }
+.progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#0066cc,#1e90ff,#4aa8ff);z-index:200;transition:width 0.05s linear;box-shadow:0 0 12px rgba(30,144,255,0.6)}
 
-  .diagram-wrapper svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
+#networkCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-2;opacity:.6;pointer-events:none}
+.bg-gradient{position:fixed;inset:0;z-index:-3;background:
+  radial-gradient(1000px 600px at 10% -10%,#e5f1ff 0%,transparent 60%),
+  radial-gradient(900px 500px at 110% 10%,#eaf4ff 0%,transparent 55%),
+  radial-gradient(700px 500px at 50% 120%,#f1f8ff 0%,transparent 60%),
+  linear-gradient(180deg,#ffffff 0%,#f6faff 100%)}
 
-  @media (max-width: 720px) {
-    body { padding: 12px; }
-    .diagram-wrapper { border-radius: 16px; }
-  }
+h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+h1{font-size:clamp(2.8rem,6vw,4.5rem);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:1rem}
+h3{font-size:1.25rem}
+p{color:var(--ink-soft)}
+
+.gradient-text{
+  background:linear-gradient(120deg,#004aad 0%,#1e90ff 55%,#4aa8ff 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  font-family:var(--font-serif);font-style:italic;font-weight:600;letter-spacing:-.02em;
+}
+
+.nav-wrapper{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:700;font-size:1.05rem;color:var(--ink);cursor:pointer}
+.logo-mark{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#004aad,#1e90ff);color:#fff;font-size:.85rem;font-weight:700;box-shadow:0 8px 18px -8px rgba(30,144,255,.65);transition:transform var(--transition)}
+.logo:hover .logo-mark{transform:rotate(-6deg) scale(1.06)}
+.logo-text span{color:var(--blue-600)}
+.nav-list{display:flex;align-items:center;gap:4px}
+.nav-link{position:relative;display:inline-block;padding:10px 16px;font-size:.94rem;font-weight:500;color:var(--ink-soft);border-radius:10px;transition:color var(--transition),background var(--transition);cursor:pointer;background:none;border:none;font-family:var(--font-body)}
+.nav-link::after{content:'';position:absolute;left:16px;right:16px;bottom:6px;height:2px;background:linear-gradient(90deg,var(--blue-500),var(--blue-700));border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform var(--transition)}
+.nav-link:hover{color:var(--blue-700);background:rgba(30,144,255,.06)}
+.nav-link:hover::after{transform:scaleX(1)}
+.nav-link.active{color:var(--blue-700);font-weight:600}
+.nav-link.active::after{transform:scaleX(1)}
+.hamburger{display:none;background:transparent;border:none;width:42px;height:42px;border-radius:10px;cursor:pointer;padding:10px;flex-direction:column;justify-content:space-between;transition:background var(--transition)}
+.hamburger:hover{background:rgba(30,144,255,.08)}
+.hamburger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;padding:14px 28px;font-family:var(--font-body);font-size:.98rem;font-weight:600;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform var(--transition),box-shadow var(--transition),background var(--transition),color var(--transition);white-space:nowrap;isolation:isolate}
+.btn-primary{background:linear-gradient(135deg,#004aad,#1e90ff);color:#fff;box-shadow:0 12px 24px -10px rgba(30,144,255,.7)}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);transform:translateX(-120%);transition:transform .7s cubic-bezier(.2,.9,.4,1);pointer-events:none;z-index:0}
+.btn-primary>*{position:relative;z-index:1}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 38px -12px rgba(30,144,255,.85);background:linear-gradient(135deg,#0066cc,#4aa8ff)}
+.btn-primary:hover::before{transform:translateX(120%)}
+.btn-primary:active{transform:translateY(-1px) scale(.98)}
+.btn-primary span{transition:transform var(--transition)}
+.btn-primary:hover span{transform:translateX(4px)}
+.btn-secondary{background:#fff;color:var(--blue-700);border-color:rgba(0,102,204,.28)}
+.btn-secondary::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(30,144,255,.12) 50%,transparent 60%);transform:translateX(-120%);transition:transform .7s cubic-bezier(.2,.9,.4,1);pointer-events:none;z-index:0}
+.btn-secondary>*{position:relative;z-index:1}
+.btn-secondary:hover{background:var(--blue-50);border-color:var(--blue-500);transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.btn-secondary:hover::before{transform:translateX(120%)}
+.btn-secondary:active{transform:translateY(-1px) scale(.98)}
+
+.page-section{display:block;padding:60px 0;scroll-margin-top:90px;position:relative}
+.page-section + .page-section::before{content:'';display:block;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:0 auto 60px;max-width:1200px}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;padding:70px 24px 50px;position:relative;isolation:isolate}
+.hero[data-spotlight]::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(30,144,255,.10),rgba(30,144,255,.04) 30%,transparent 55%);transition:background .15s ease}
+.hero > *{position:relative;z-index:1}
+.hero-content h1{margin:0 0 24px}
+.hero-sub{font-size:1.15rem;max-width:560px;color:var(--muted);margin-bottom:36px;line-height:1.6}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:44px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,auto);gap:14px 30px;border-top:1px solid var(--line);padding-top:22px;max-width:560px}
+.hero-stats li{font-size:.85rem;color:var(--muted);font-weight:500}
+.hero-stats li span{display:block;font-family:var(--font-head);font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:2px}
+
+/* ============================================================
+   HERO RIGHT: AI-POWERED PAID ADS WORKFLOW DIAGRAM
+   ============================================================ */
+.hero-visual{
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:520px;
+}
+.workflow-card{
+  position:relative;
+  width:100%;
+  max-width:660px;
+  background:linear-gradient(160deg,#0B132B 0%,#0A1024 60%,#070C1C 100%);
+  border:1px solid rgba(0,229,255,0.28);
+  border-radius:20px;
+  padding:22px 22px 18px;
+  box-shadow:
+    0 30px 60px -22px rgba(0,60,140,0.45),
+    0 0 0 1px rgba(0,229,255,0.08),
+    inset 0 0 40px rgba(0,229,255,0.04);
+  overflow:hidden;
+  transition:transform var(--transition),box-shadow var(--transition);
+}
+.workflow-card:hover{
+  transform:translateY(-4px);
+  box-shadow:
+    0 40px 80px -25px rgba(0,229,255,0.35),
+    0 0 0 1px rgba(0,229,255,0.15),
+    inset 0 0 50px rgba(0,229,255,0.06);
+}
+.workflow-card::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cpath d='M0,70 L50,70 L50,20 L100,20' stroke='%2300E5FF' stroke-opacity='0.10' stroke-width='1' fill='none'/%3E%3Ccircle cx='100' cy='20' r='2' fill='%2300E5FF' fill-opacity='0.3'/%3E%3Cpath d='M70,140 L70,90 L120,90' stroke='%237C4DFF' stroke-opacity='0.08' stroke-width='1' fill='none'/%3E%3Ccircle cx='120' cy='90' r='2' fill='%237C4DFF' fill-opacity='0.25'/%3E%3C/svg%3E");
+  opacity:0.7;
+}
+.workflow-card svg{
+  position:relative;z-index:1;
+  display:block;width:100%;height:auto;
+}
+
+/* Value strip */
+.value-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:40px 24px 20px}
+.value-item{display:flex;gap:16px;padding:24px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:var(--radius-md);transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
+.value-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(30,144,255,.35)}
+.value-icon{flex-shrink:0;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#004aad,#1e90ff);color:#fff;font-size:.9rem}
+.value-item h3{font-size:1rem;margin-bottom:4px}
+.value-item p{font-size:.88rem;color:var(--muted)}
+
+.page-header{padding:20px 24px 40px;text-align:center;max-width:800px;margin:0 auto}
+.page-header h1{margin-bottom:14px}
+.page-lead{font-size:1.05rem;color:var(--muted);max-width:620px;margin:0 auto}
+
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-600);background:rgba(30,144,255,.08);border:1px solid rgba(30,144,255,.2);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--blue-500);box-shadow:0 0 0 3px rgba(30,144,255,.18);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(30,144,255,.18)}50%{box-shadow:0 0 0 7px rgba(30,144,255,.05)}}
+
+.about-no-photo{max-width:820px;margin:0 auto;padding:0 24px 40px}
+.about-hero-card{position:relative;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:48px 40px;overflow:hidden;transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
+.about-hero-card:hover{transform:translateY(-4px);box-shadow:0 40px 70px -26px rgba(0,60,140,.35);border-color:rgba(30,144,255,.35)}
+.about-hero-card::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;border:1.5px dashed rgba(30,144,255,.35);animation:ringRotate 40s linear infinite;pointer-events:none}
+.about-hero-card::after{content:'';position:absolute;top:-20px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(74,168,255,.35),transparent 70%);filter:blur(20px);pointer-events:none}
+@keyframes ringRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.about-hero-content{position:relative;z-index:1;text-align:center}
+.about-badge{display:inline-grid;place-items:center;width:96px;height:96px;margin:0 auto 24px;border-radius:28px;background:linear-gradient(135deg,#004aad,#1e90ff);box-shadow:0 0 0 8px rgba(30,144,255,.1),0 16px 34px -10px rgba(30,144,255,.7);animation:badgeFloat 4s ease-in-out infinite}
+.about-badge svg{width:48px;height:48px;filter:drop-shadow(0 0 6px rgba(255,255,255,.7))}
+@keyframes badgeFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.about-hero-content h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:20px}
+.about-hero-content .lead{font-size:1.1rem;color:var(--ink-soft);margin-bottom:18px;max-width:640px;margin-left:auto;margin-right:auto}
+.about-hero-content p{max-width:640px;margin-left:auto;margin-right:auto;margin-bottom:16px}
+.about-highlight{position:relative;margin:32px auto;max-width:560px;padding:26px 26px 26px 44px;background:linear-gradient(135deg,#eef6ff,#ffffff);border-left:4px solid var(--blue-500);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);text-align:left}
+.about-highlight .quote-mark{position:absolute;top:0;left:16px;font-family:Georgia,serif;font-size:3rem;line-height:1;color:var(--blue-400);opacity:.5}
+.about-highlight p{font-family:var(--font-head);font-size:1.15rem;font-weight:600;color:var(--blue-700);margin:0}
+.about-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;justify-content:center}
+.about-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px;position:relative;z-index:1}
+.about-tag{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;font-size:.82rem;font-weight:600;color:var(--blue-700);background:rgba(30,144,255,.08);border:1px solid rgba(30,144,255,.25);border-radius:999px;transition:all var(--transition)}
+.about-tag:hover{background:var(--blue-500);color:#fff;border-color:var(--blue-500);box-shadow:0 8px 20px -6px rgba(30,144,255,.7);transform:translateY(-2px)}
+.about-tag::before{content:'◆';font-size:.7rem;color:var(--blue-500)}
+.about-tag:hover::before{color:#fff}
+
+.toolkit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;padding:0 24px 40px;max-width:1200px;margin:0 auto;perspective:1200px}
+.tool-card{position:relative;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--radius-md);padding:32px 26px 28px;transform-style:preserve-3d;transform:perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0);transition:transform .5s cubic-bezier(.2,.9,.4,1),box-shadow .5s cubic-bezier(.2,.9,.4,1),border-color .35s ease,background .35s ease;overflow:hidden;will-change:transform}
+.tool-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(30,144,255,.06));opacity:0;transition:opacity var(--transition);pointer-events:none;border-radius:inherit}
+.tool-card:hover{transform:perspective(900px) rotateX(4deg) rotateY(-4deg) translateY(-8px);box-shadow:0 30px 50px -20px rgba(0,60,140,.35),0 0 0 1px rgba(30,144,255,.15);border-color:rgba(30,144,255,.4);background:rgba(255,255,255,.95)}
+.tool-card:hover::before{opacity:1}
+.tool-logo{display:flex;align-items:center;justify-content:flex-start;height:62px;margin-bottom:22px;transform:translateZ(20px);transition:transform .5s cubic-bezier(.2,.9,.4,1)}
+.tool-logo img,.tool-logo svg{height:52px;width:auto;max-width:100%;object-fit:contain;background:transparent;transition:transform var(--transition),filter var(--transition);filter:drop-shadow(0 4px 8px rgba(0,60,140,.12))}
+.tool-card:hover .tool-logo{transform:translateZ(30px)}
+.tool-card:hover .tool-logo img,.tool-card:hover .tool-logo svg{transform:scale(1.1) translateY(-2px);filter:drop-shadow(0 10px 18px rgba(30,144,255,.4))}
+.tool-card h3{font-size:1.15rem;margin-bottom:10px;color:var(--ink);position:relative;z-index:1;transform:translateZ(15px);transition:transform .5s cubic-bezier(.2,.9,.4,1)}
+.tool-card:hover h3{transform:translateZ(20px)}
+.tool-card p{font-size:.92rem;color:var(--muted);line-height:1.6;position:relative;z-index:1;transform:translateZ(8px);transition:transform .5s cubic-bezier(.2,.9,.4,1)}
+.tool-card:hover p{transform:translateZ(12px)}
+
+.projects-empty{max-width:720px;margin:0 auto;padding:0 24px 40px;text-align:center}
+.projects-empty-inner{padding:56px 36px;background:rgba(255,255,255,.7);border:1px dashed rgba(0,102,204,.3);border-radius:var(--radius-lg);transition:border-color var(--transition),background var(--transition)}
+.projects-empty-inner:hover{border-color:var(--blue-500);background:rgba(255,255,255,.9)}
+.projects-empty-inner .empty-icon{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#004aad,#1e90ff);color:#fff;font-size:1.6rem;margin-bottom:20px;box-shadow:0 12px 26px -10px rgba(30,144,255,.6)}
+.projects-empty-inner h2{font-size:1.4rem;margin-bottom:10px}
+.projects-empty-inner p{color:var(--muted);font-size:.98rem}
+
+.footer{position:relative;background:
+  radial-gradient(600px 300px at 20% 0%,rgba(74,168,255,.18),transparent 70%),
+  radial-gradient(600px 300px at 80% 100%,rgba(0,102,204,.12),transparent 70%),
+  linear-gradient(180deg,rgba(246,250,255,.6),rgba(217,236,255,.5));
+  border-top:1px solid var(--line);padding:0 0 34px;margin-top:auto;overflow:hidden}
+.footer-cta{position:relative;max-width:1200px;margin:0 auto;padding:60px 24px 44px;text-align:center}
+.footer-cta::before{content:'';position:absolute;left:50%;top:30px;width:90%;max-width:1100px;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.footer-cta-inner{position:relative;background:rgba(255,255,255,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(30,144,255,.22);border-radius:var(--radius-lg);padding:48px 32px;box-shadow:var(--shadow-md);transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
+.footer-cta-inner:hover{transform:translateY(-4px);box-shadow:0 30px 60px -22px rgba(0,60,140,.35);border-color:rgba(30,144,255,.4)}
+.footer-cta .eyebrow{margin-bottom:18px}
+.footer-cta h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:14px;line-height:1.2}
+.footer-cta p.footer-cta-sub{font-size:1.05rem;color:var(--muted);max-width:520px;margin:0 auto 32px}
+
+.footer-contact-icons{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap}
+.footer-icon-btn{position:relative;display:inline-grid;place-items:center;width:60px;height:60px;border-radius:18px;background:rgba(255,255,255,.95);border:1px solid rgba(30,144,255,.28);color:var(--blue-700);transition:all var(--transition);text-decoration:none;box-shadow:0 6px 16px -6px rgba(0,60,140,.18)}
+.footer-icon-btn svg{width:26px;height:26px;transition:transform var(--transition)}
+.footer-icon-btn:hover{background:linear-gradient(135deg,#004aad,#1e90ff);color:#fff;border-color:transparent;transform:translateY(-4px) scale(1.05);box-shadow:0 18px 32px -10px rgba(30,144,255,.7)}
+.footer-icon-btn:hover svg{transform:scale(1.15)}
+.footer-icon-btn::after{content:attr(data-label);position:absolute;bottom:-34px;left:50%;transform:translateX(-50%) translateY(4px);font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--blue-700);background:rgba(255,255,255,.96);padding:4px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity var(--transition),transform var(--transition);box-shadow:0 4px 12px -4px rgba(0,60,140,.22);border:1px solid rgba(30,144,255,.22)}
+.footer-icon-btn:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.footer-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;margin-top:32px}
+.footer-closing-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;font-family:var(--font-head);font-size:1rem;font-weight:600;color:var(--blue-700);background:rgba(255,255,255,.9);border:1px solid rgba(30,144,255,.3);border-radius:999px;cursor:pointer;transition:all var(--transition);box-shadow:var(--shadow-sm)}
+.footer-closing-btn:hover{background:linear-gradient(135deg,#004aad,#1e90ff);color:#fff;border-color:transparent;transform:translateY(-3px);box-shadow:0 16px 30px -10px rgba(30,144,255,.75)}
+.footer-closing-btn:hover::before,.footer-closing-btn:hover::after{background:#fff}
+.footer-closing-btn::before,.footer-closing-btn::after{content:'';width:24px;height:1.5px;background:var(--blue-400);transition:background var(--transition)}
+.copyright{font-size:.8rem;color:var(--muted);padding-top:18px;border-top:1px solid var(--line);width:100%;margin-top:4px}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(11,18,32,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:999;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal{position:relative;max-width:480px;width:100%;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(30,144,255,.25);border-radius:var(--radius-lg);padding:44px 36px 36px;box-shadow:0 40px 80px -20px rgba(0,60,140,.45),0 0 0 1px rgba(30,144,255,.1);text-align:center;transform:translateY(20px) scale(.96);transition:transform .4s cubic-bezier(.2,.9,.4,1)}
+.modal-overlay.open .modal{transform:translateY(0) scale(1)}
+.modal::before{content:'';position:absolute;top:-50px;right:-50px;width:160px;height:160px;border-radius:50%;border:1.5px dashed rgba(30,144,255,.3);animation:ringRotate 30s linear infinite;pointer-events:none}
+.modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(30,144,255,.08);border:1px solid rgba(30,144,255,.2);cursor:pointer;display:grid;place-items:center;color:var(--blue-700);font-size:1.2rem;line-height:1;transition:all var(--transition);font-family:Arial,sans-serif;z-index:2}
+.modal-close:hover{background:var(--blue-500);color:#fff;border-color:var(--blue-500);transform:rotate(90deg)}
+.modal-icon{display:inline-grid;place-items:center;width:72px;height:72px;margin:0 auto 22px;border-radius:22px;background:linear-gradient(135deg,#004aad,#1e90ff);box-shadow:0 0 0 8px rgba(30,144,255,.1),0 16px 34px -10px rgba(30,144,255,.7);animation:badgeFloat 4s ease-in-out infinite;position:relative;z-index:1}
+.modal-icon svg{width:36px;height:36px;filter:drop-shadow(0 0 6px rgba(255,255,255,.7))}
+.modal h3{font-size:1.5rem;margin-bottom:12px;color:var(--ink);position:relative;z-index:1}
+.modal p{font-size:1rem;color:var(--muted);margin-bottom:10px;position:relative;z-index:1}
+.modal p.modal-signature{font-family:var(--font-head);font-size:1.05rem;font-weight:600;color:var(--blue-700);margin-top:16px}
+.modal-actions{margin-top:28px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+body.modal-open{overflow:hidden}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.9,.4,1),transform .7s cubic-bezier(.2,.9,.4,1);will-change:opacity,transform}
+.reveal.in-view{opacity:1;transform:translateY(0)}
+
+@media (max-width:1100px){
+  .hero{grid-template-columns:1fr;gap:50px;padding:60px 24px 40px}
+  .hero-visual{min-height:auto}
+  .workflow-card{max-width:100%}
+}
+@media (max-width:960px){
+  .value-strip{grid-template-columns:1fr}
+  .about-hero-card{padding:40px 28px}
+  .footer-cta-inner{padding:36px 24px}
+}
+@media (max-width:720px){
+  .container{padding:0 18px}
+  .nav{height:64px}
+  .logo-text{font-size:.95rem}
+  .hamburger{display:flex}
+  .nav-list{position:fixed;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:12px 18px 22px;background:rgba(255,255,255,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);box-shadow:var(--shadow-md);transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility .3s}
+  .nav-list.open{transform:translateY(0);opacity:1;visibility:visible}
+  .nav-link{display:block;padding:14px;border-radius:10px;font-size:1rem}
+  .nav-link::after{display:none}
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:16px 24px}
+  .hero-cta .btn{padding:12px 22px;font-size:.92rem}
+  .workflow-card{padding:16px 14px 14px;border-radius:16px}
+  .toolkit-grid{grid-template-columns:1fr;gap:18px}
+  .tool-logo img,.tool-logo svg{height:46px}
+  .page-header{padding:20px 18px 30px}
+  .footer{padding:0 0 26px}
+  .page-section{padding:40px 0}
+  .about-hero-card{padding:32px 20px}
+  .about-hero-card::before{width:160px;height:160px;top:-50px;right:-50px}
+  .about-badge{width:80px;height:80px;border-radius:22px;margin-bottom:20px}
+  .about-badge svg{width:40px;height:40px}
+  .tool-card,.tool-card:hover{transform:none}
+  .tool-card:hover .tool-logo,.tool-card:hover h3,.tool-card:hover p{transform:none}
+  .footer-cta{padding:48px 18px 36px}
+  .footer-cta-inner{padding:32px 20px;border-radius:var(--radius-md)}
+  .footer-closing-btn{font-size:.9rem;padding:12px 22px}
+  .footer-closing-btn::before,.footer-closing-btn::after{width:16px}
+  .footer-icon-btn{width:54px;height:54px;border-radius:16px}
+  .footer-icon-btn svg{width:22px;height:22px}
+  .footer-icon-btn::after{bottom:-30px;font-size:.65rem;padding:3px 8px}
+  .modal{padding:36px 24px 28px}
+  .modal-icon{width:60px;height:60px;border-radius:18px}
+  .modal-icon svg{width:30px;height:30px}
+  .modal h3{font-size:1.3rem}
+}
+@media (max-width:420px){
+  .logo-text{display:none}
+  .about-hero-card{padding:28px 16px}
+  .about-highlight{padding:22px 20px 22px 40px}
+  .workflow-card{padding:12px 10px}
+  .footer-contact-icons{gap:14px}
+  .footer-icon-btn{width:50px;height:50px;border-radius:14px}
+  .footer-icon-btn svg{width:20px;height:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  #networkCanvas{display:none}
+  .reveal{opacity:1;transform:none}
+  .pulse-dot,.eyebrow .dot,.about-hero-card::before,.about-badge,.modal::before,.modal-icon{animation:none}
+  .tool-card{transform:none!important}
+  .btn-primary::before,.btn-secondary::before{display:none}
+}
 </style>
 </head>
 <body>
 
-<div class="diagram-wrapper">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
-  <defs>
-    <!-- Background -->
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B132B"/>
-      <stop offset="55%" stop-color="#0A1024"/>
-      <stop offset="100%" stop-color="#070C1C"/>
-    </linearGradient>
+<div class="progress-bar" id="progressBar"></div>
 
-    <!-- Glass card fills -->
-    <linearGradient id="glassFill" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
-    </linearGradient>
-    <linearGradient id="glassFillDark" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.015"/>
-    </linearGradient>
+<canvas id="networkCanvas" aria-hidden="true"></canvas>
+<div class="bg-gradient" aria-hidden="true"></div>
 
-    <!-- Radial orbs -->
-    <radialGradient id="cyanOrb" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="purpleOrb" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#7C4DFF" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#7C4DFF" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="emeraldOrb" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
-    </radialGradient>
+<header class="nav-wrapper">
+  <nav class="nav container" aria-label="Primary navigation">
+    <a href="#home" class="logo" data-scroll="home" aria-label="Sapna Pareek home">
+      <span class="logo-mark">SP</span>
+      <span class="logo-text">Sapna<span>Pareek</span></span>
+    </a>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navList">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-list" id="navList">
+      <li><a href="#home" class="nav-link active" data-scroll="home">Home</a></li>
+      <li><a href="#about" class="nav-link" data-scroll="about">About Me</a></li>
+      <li><a href="#toolkit" class="nav-link" data-scroll="toolkit">Digital Toolkit</a></li>
+      <li><a href="#projects" class="nav-link" data-scroll="projects">Projects</a></li>
+    </ul>
+  </nav>
+</header>
 
-    <!-- Arrow markers -->
-    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#00E5FF"/>
-    </marker>
-    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#7C4DFF"/>
-    </marker>
+<main>
+<section id="home" class="page-section">
+  <div class="hero container" data-spotlight>
+    <div class="hero-content reveal">
+      <h1>Turning Ideas Into <span class="gradient-text">Digital Growth</span></h1>
+      <p class="hero-sub">Helping brands build a profitable digital presence through SEO, paid advertising, content, and data-driven marketing strategies.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary" data-scroll="projects">Explore My Portfolio <span aria-hidden="true">→</span></a>
+        <a href="#about" class="btn btn-secondary" data-scroll="about">Get In Touch</a>
+      </div>
+      <ul class="hero-stats" aria-label="Areas of expertise">
+        <li><span>SEO</span> Strategy</li>
+        <li><span>Paid</span> Ads</li>
+        <li><span>Content</span> Marketing</li>
+        <li><span>AI</span> Solutions</li>
+      </ul>
+    </div>
 
-    <!-- Glow filters -->
-    <filter id="glowCyan" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="glowPurple" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="glowEmerald" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
-      <feOffset dx="0" dy="6"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.4"/></feComponentTransfer>
-      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+    <div class="hero-visual reveal">
+      <div class="workflow-card">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 780" width="100%" height="100%" font-family="Inter, sans-serif">
+          <defs>
+            <linearGradient id="wfGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
+            </linearGradient>
+            <linearGradient id="wfGlassDark" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.04"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01"/>
+            </linearGradient>
+            <marker id="wfArrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#00E5FF"/>
+            </marker>
+            <marker id="wfArrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#7C4DFF"/>
+            </marker>
+            <filter id="wfGlowCyan" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="wfGlowPurple" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="wfGlowEmerald" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
 
-    <!-- Circuit pattern -->
-    <pattern id="circuit" x="0" y="0" width="140" height="140" patternUnits="userSpaceOnUse">
-      <path d="M0,70 L50,70 L50,20 L100,20" stroke="#00E5FF" stroke-opacity="0.10" stroke-width="1" fill="none"/>
-      <circle cx="100" cy="20" r="2" fill="#00E5FF" fill-opacity="0.3"/>
-      <path d="M70,140 L70,90 L120,90" stroke="#7C4DFF" stroke-opacity="0.08" stroke-width="1" fill="none"/>
-      <circle cx="120" cy="90" r="2" fill="#7C4DFF" fill-opacity="0.25"/>
-    </pattern>
-  </defs>
+          <!-- Title -->
+          <text x="350" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF" letter-spacing="0.3">AI-POWERED PAID ADS WORKFLOW</text>
+          <text x="350" y="40" text-anchor="middle" font-size="8" font-weight="600" fill="#8FA9C9" letter-spacing="2">PERFORMANCE MARKETING ARCHITECTURE</text>
 
-  <!-- Background layers -->
-  <rect width="1600" height="900" fill="url(#bgGrad)"/>
-  <rect width="1600" height="900" fill="url(#circuit)" opacity="0.7"/>
+          <!-- STAGE 1 -->
+          <rect x="20" y="56" width="660" height="118" rx="14" fill="url(#wfGlass)" stroke="#00E5FF" stroke-opacity="0.35" stroke-width="1.2"/>
+          <text x="38" y="76" font-size="8" font-weight="700" fill="#00E5FF" letter-spacing="1.8">STAGE 1</text>
+          <text x="38" y="90" font-size="11" font-weight="700" fill="#FFFFFF">AI RESEARCH &amp; STRATEGY</text>
 
-  <!-- Corner circuit decorations -->
-  <g stroke="#00E5FF" stroke-opacity="0.22" stroke-width="1.5" fill="none">
-    <path d="M0,0 L140,0 L140,34 L200,34"/>
-    <path d="M0,0 L0,140 L44,140 L44,200"/>
-    <circle cx="140" cy="0" r="3" fill="#00E5FF" fill-opacity="0.6" stroke="none"/>
-    <circle cx="0" cy="140" r="3" fill="#00E5FF" fill-opacity="0.6" stroke="none"/>
-  </g>
-  <g stroke="#7C4DFF" stroke-opacity="0.22" stroke-width="1.5" fill="none">
-    <path d="M1600,0 L1460,0 L1460,34 L1400,34"/>
-    <path d="M1600,0 L1600,140 L1556,140 L1556,200"/>
-    <circle cx="1460" cy="0" r="3" fill="#7C4DFF" fill-opacity="0.6" stroke="none"/>
-    <circle cx="1600" cy="140" r="3" fill="#7C4DFF" fill-opacity="0.6" stroke="none"/>
-  </g>
-  <g stroke="#10B981" stroke-opacity="0.18" stroke-width="1.5" fill="none">
-    <path d="M0,900 L140,900 L140,866 L200,866"/>
-    <path d="M1600,900 L1460,900 L1460,866 L1400,866"/>
-  </g>
+          <!-- 4 icons: sparkles, magnifier+AI, people, paintbrush -->
+          <g transform="translate(120, 118)">
+            <circle r="18" fill="none" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.5" filter="url(#wfGlowCyan)"/>
+            <path d="M0,-10 L2,-2 L10,0 L2,2 L0,10 L-2,2 L-10,0 L-2,-2 Z" fill="#00E5FF" fill-opacity="0.9"/>
+          </g>
+          <text x="120" y="148" text-anchor="middle" font-size="7.5" font-weight="600" fill="#D5E3F5">Competitor Ad</text>
+          <text x="120" y="158" text-anchor="middle" font-size="7.5" font-weight="600" fill="#D5E3F5">Library Audits</text>
 
-  <!-- Ambient orbs -->
-  <circle cx="150" cy="220" r="220" fill="url(#cyanOrb)"/>
-  <circle cx="1450" cy="480" r="240" fill="url(#purpleOrb)"/>
-  <circle cx="800" cy="860" r="220" fill="url(#emeraldOrb)"/>
+          <g transform="translate(290, 118)">
+            <circle r="18" fill="none" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.5" filter="url(#wfGlowCyan)"/>
+            <circle cx="-2" cy="-2" r="6" fill="none" stroke="#00E5FF" stroke-width="1.4"/>
+            <line x1="3" y1="3" x2="8" y2="8" stroke="#00E5FF" stroke-width="1.6" stroke-linecap="round"/>
+            <text x="-2" y="0" text-anchor="middle" font-size="4.5" font-weight="700" fill="#00E5FF">AI</text>
+          </g>
+          <text x="290" y="148" text-anchor="middle" font-size="7.5" font-weight="600" fill="#D5E3F5">AI Keyword</text>
+          <text x="290" y="158" text-anchor="middle" font-size="7.5" font-weight="600" fill="#D5E3F5">Clustering</text>
 
-  <!-- ============================================================
-       TITLE
-       ============================================================ -->
-  <text x="800" y="58" text-anchor="middle" font-size="34" font-weight="800" fill="#FFFFFF" letter-spacing="-0.5">
-    AI-POWERED PAID ADS WORKFLOW
-  </text>
-  <text x="800" y="86" text-anchor="middle" font-size="13" font-weight="600" fill="#8FA9C9" letter-spacing="3">
-    PERFORMANCE MARKETING CAMPAIGN ARCHITECTURE
-  </text>
+          <g transform="translate(460, 118)">
+            <circle r="18" fill="none" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.5" filter="url(#wfGlowCyan)"/>
+            <circle cx="-5" cy="-4" r="3" fill="none" stroke="#00E5FF" stroke-width="1.2"/>
+            <circle cx="5" cy="-4" r="3" fill="none" stroke="#00E5FF" stroke-width="1.2"/>
+            <path d="M-9,6 Q-5,-1 0,2 Q5,-1 9,6" fill="none" stroke="#00E5FF" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <text x="460" y="148" text-anchor="middle" font-size="7.5" font-weight="600" fill="#D5E3F5">Audience Intent</text>
+          <text x="460" y="158" text-anchor="middle" font-size="7.5" font-weight="600" fill="#D5E3F5">Mapping</text>
 
-  <!-- ============================================================
-       STAGE 1: AI RESEARCH & STRATEGY
-       ============================================================ -->
-  <g filter="url(#softShadow)">
-    <rect x="80" y="118" width="1440" height="170" rx="20" fill="url(#glassFill)" stroke="#00E5FF" stroke-opacity="0.4" stroke-width="1.5"/>
-  </g>
-  <rect x="80" y="118" width="1440" height="170" rx="20" fill="none" stroke="#00E5FF" stroke-opacity="0.08" stroke-width="8"/>
+          <g transform="translate(620, 118)">
+            <circle r="18" fill="none" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.5" filter="url(#wfGlowCyan)"/>
+            <path d="M-5,5 L-6,8 L-3,7 L4,-3 L1,-6 Z" fill="none" stroke="#00E5FF" stroke-width="1.3" stroke-linejoin="round"/>
+          </g>
+          <text x="620" y="148" text-anchor="middle" font-size="7.5" font-weight="600" fill="#D5E3F5">Ad Creative</text>
+          <text x="620" y="158" text-anchor="middle" font-size="7.5" font-weight="600" fill="#D5E3F5">Hook Testing</text>
 
-  <text x="110" y="148" font-size="12" font-weight="700" fill="#00E5FF" letter-spacing="2.5">STAGE 1</text>
-  <text x="110" y="170" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">AI RESEARCH &amp; STRATEGY</text>
+          <!-- Stage 1 pill -->
+          <g transform="translate(350, 174)">
+            <rect x="-58" y="-8" width="116" height="16" rx="8" fill="#00E5FF" fill-opacity="0.14" stroke="#00E5FF" stroke-opacity="0.5" stroke-width="0.8"/>
+            <text x="0" y="2.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#00E5FF" letter-spacing="1.5">AI PLANNING TOOLS</text>
+          </g>
 
-  <!-- Icon 1: Sparkles -->
-  <g transform="translate(280, 205)">
-    <circle cx="0" cy="0" r="28" fill="none" stroke="#00E5FF" stroke-width="1.4" stroke-opacity="0.45" filter="url(#glowCyan)"/>
-    <path d="M0,-15 L3,-3 L15,0 L3,3 L0,15 L-3,3 L-15,0 L-3,-3 Z" fill="#00E5FF" fill-opacity="0.9"/>
-    <circle cx="11" cy="-11" r="2" fill="#00E5FF" fill-opacity="0.7"/>
-  </g>
-  <text x="280" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#D5E3F5">Competitor Ad</text>
-  <text x="280" y="267" text-anchor="middle" font-size="11" font-weight="600" fill="#D5E3F5">Library Audits</text>
+          <!-- Arrow S1 -> S2 -->
+          <line x1="350" y1="184" x2="350" y2="210" stroke="#00E5FF" stroke-width="1.4" stroke-opacity="0.6" stroke-dasharray="3 3" marker-end="url(#wfArrowCyan)"/>
 
-  <!-- Icon 2: Magnifier + AI -->
-  <g transform="translate(640, 205)">
-    <circle cx="0" cy="0" r="28" fill="none" stroke="#00E5FF" stroke-width="1.4" stroke-opacity="0.45" filter="url(#glowCyan)"/>
-    <circle cx="-3" cy="-3" r="9" fill="none" stroke="#00E5FF" stroke-width="1.8"/>
-    <line x1="4" y1="4" x2="11" y2="11" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/>
-    <text x="-3" y="-1" text-anchor="middle" font-size="6.5" font-weight="700" fill="#00E5FF">AI</text>
-  </g>
-  <text x="640" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#D5E3F5">AI Keyword</text>
-  <text x="640" y="267" text-anchor="middle" font-size="11" font-weight="600" fill="#D5E3F5">Clustering &amp; Research</text>
+          <!-- STAGE 2 header -->
+          <text x="350" y="228" text-anchor="middle" font-size="8" font-weight="700" fill="#7C4DFF" letter-spacing="1.8">STAGE 2</text>
+          <text x="350" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">PAID ADS EXECUTION</text>
 
-  <!-- Icon 3: Group of people -->
-  <g transform="translate(1000, 205)">
-    <circle cx="0" cy="0" r="28" fill="none" stroke="#00E5FF" stroke-width="1.4" stroke-opacity="0.45" filter="url(#glowCyan)"/>
-    <circle cx="-8" cy="-7" r="4.5" fill="none" stroke="#00E5FF" stroke-width="1.5"/>
-    <circle cx="8" cy="-7" r="4.5" fill="none" stroke="#00E5FF" stroke-width="1.5"/>
-    <path d="M-14,9 Q-8,-2 0,3 Q8,-2 14,9" fill="none" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round"/>
-  </g>
-  <text x="1000" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#D5E3F5">Audience Intent</text>
-  <text x="1000" y="267" text-anchor="middle" font-size="11" font-weight="600" fill="#D5E3F5">Mapping</text>
+          <!-- Neural connector between cards -->
+          <line x1="185" y1="330" x2="515" y2="330" stroke="#7C4DFF" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="2 3"/>
 
-  <!-- Icon 4: Paintbrush/pen -->
-  <g transform="translate(1360, 205)">
-    <circle cx="0" cy="0" r="28" fill="none" stroke="#00E5FF" stroke-width="1.4" stroke-opacity="0.45" filter="url(#glowCyan)"/>
-    <path d="M-8,8 L-10,12 L-6,10 L6,-4 L2,-8 Z" fill="none" stroke="#00E5FF" stroke-width="1.6" stroke-linejoin="round"/>
-    <path d="M2,-8 L6,-4" stroke="#00E5FF" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M8,-10 L11,-13" stroke="#00E5FF" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
-  </g>
-  <text x="1360" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#D5E3F5">Ad Creative</text>
-  <text x="1360" y="267" text-anchor="middle" font-size="11" font-weight="600" fill="#D5E3F5">Hook Testing</text>
+          <!-- Google Ads card -->
+          <rect x="20" y="258" width="320" height="130" rx="12" fill="url(#wfGlassDark)" stroke="#00E5FF" stroke-opacity="0.3" stroke-width="1.2"/>
+          <g transform="translate(46, 285)">
+            <path d="M-6,-6 L6,-6 L0,6 Z" fill="none" stroke="#4285F4" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M-6,-6 L0,6" stroke="#EA4335" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M6,-6 L0,6" stroke="#FBBC04" stroke-width="1.3" stroke-linecap="round"/>
+          </g>
+          <text x="64" y="290" font-size="10" font-weight="700" fill="#FFFFFF">GOOGLE ADS</text>
 
-  <!-- Pill badge -->
-  <g transform="translate(800, 288)">
-    <rect x="-95" y="-13" width="190" height="26" rx="13" fill="#00E5FF" fill-opacity="0.14" stroke="#00E5FF" stroke-opacity="0.5" stroke-width="1"/>
-    <text x="0" y="4" text-anchor="middle" font-size="10" font-weight="700" fill="#00E5FF" letter-spacing="2">AI PLANNING TOOLS</text>
-  </g>
+          <g font-size="7.5" font-weight="500" fill="#C7D6EA">
+            <circle cx="40" cy="308" r="1.6" fill="#00E5FF"/>
+            <text x="50" y="311">Search Intent Campaigns</text>
+            <circle cx="40" cy="326" r="1.6" fill="#00E5FF"/>
+            <text x="50" y="329">High-Intent Buyer Keywords</text>
+            <circle cx="40" cy="344" r="1.6" fill="#00E5FF"/>
+            <text x="50" y="347">Negative Keyword Control</text>
+            <circle cx="40" cy="362" r="1.6" fill="#00E5FF"/>
+            <text x="50" y="365">Performance Max Setup</text>
+          </g>
 
-  <!-- ============================================================
-       CONNECTOR ARROWS: STAGE 1 → STAGE 2
-       ============================================================ -->
-  <line x1="800" y1="308" x2="800" y2="358" stroke="#00E5FF" stroke-width="2" stroke-opacity="0.6" stroke-dasharray="4 4" marker-end="url(#arrowCyan)"/>
+          <!-- Meta Ads card -->
+          <rect x="360" y="258" width="320" height="130" rx="12" fill="url(#wfGlassDark)" stroke="#7C4DFF" stroke-opacity="0.3" stroke-width="1.2"/>
+          <g transform="translate(386, 285)">
+            <path d="M-5,0 Q-5,-5 0,-5 Q4,-5 5,-2 Q6,2 7,0 Q8,-4 5,-5 Q-1,-6 -5,0 Z" fill="none" stroke="#0081FB" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <text x="404" y="290" font-size="10" font-weight="700" fill="#FFFFFF">META ADS</text>
 
-  <!-- ============================================================
-       STAGE 2: PAID ADS EXECUTION
-       ============================================================ -->
-  <text x="800" y="392" text-anchor="middle" font-size="12" font-weight="700" fill="#7C4DFF" letter-spacing="2.5">STAGE 2</text>
-  <text x="800" y="416" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">PAID ADS EXECUTION</text>
+          <g font-size="7.5" font-weight="500" fill="#C7D6EA">
+            <circle cx="380" cy="308" r="1.6" fill="#7C4DFF"/>
+            <text x="390" y="311">Full-Funnel Social Ads</text>
+            <circle cx="380" cy="326" r="1.6" fill="#7C4DFF"/>
+            <text x="390" y="329">Prospecting &amp; Retargeting</text>
+            <circle cx="380" cy="344" r="1.6" fill="#7C4DFF"/>
+            <text x="390" y="347">Creative &amp; Ad Hook Testing</text>
+            <circle cx="380" cy="362" r="1.6" fill="#7C4DFF"/>
+            <text x="390" y="365">Custom &amp; Lookalike Audiences</text>
+          </g>
 
-  <!-- Neural connector between cards -->
-  <g stroke="#7C4DFF" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="3 5">
-    <line x1="580" y1="500" x2="1020" y2="500"/>
-  </g>
-  <circle cx="580" cy="500" r="3" fill="#7C4DFF" fill-opacity="0.7"/>
-  <circle cx="1020" cy="500" r="3" fill="#7C4DFF" fill-opacity="0.7"/>
+          <!-- Arrow S2 -> S3 -->
+          <line x1="350" y1="398" x2="350" y2="424" stroke="#10B981" stroke-width="1.4" stroke-opacity="0.6" stroke-dasharray="3 3" marker-end="url(#wfArrowPurple)"/>
 
-  <!-- Left card: Google Ads -->
-  <g filter="url(#softShadow)">
-    <rect x="260" y="440" width="480" height="220" rx="18" fill="url(#glassFillDark)" stroke="#00E5FF" stroke-opacity="0.3" stroke-width="1.5"/>
-  </g>
-  <!-- Google logo -->
-  <g transform="translate(300, 478)">
-    <path d="M-10,-10 L10,-10 L0,10 Z" fill="none" stroke="#4285F4" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M-10,-10 L0,10" stroke="#EA4335" stroke-width="2" stroke-linecap="round"/>
-    <path d="M10,-10 L0,10" stroke="#FBBC04" stroke-width="2" stroke-linecap="round"/>
-  </g>
-  <text x="330" y="484" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="0.3">GOOGLE ADS</text>
+          <!-- STAGE 3 -->
+          <rect x="20" y="440" width="660" height="118" rx="14" fill="url(#wfGlass)" stroke="#10B981" stroke-opacity="0.4" stroke-width="1.2"/>
+          <text x="38" y="460" font-size="8" font-weight="700" fill="#10B981" letter-spacing="1.8">STAGE 3</text>
+          <text x="38" y="474" font-size="11" font-weight="700" fill="#FFFFFF">TRACKING &amp; OPTIMIZATION</text>
 
-  <!-- Bullets -->
-  <g font-size="12.5" font-weight="500" fill="#C7D6EA">
-    <circle cx="290" cy="520" r="2.5" fill="#00E5FF"/>
-    <text x="304" y="524">Search Intent Campaigns</text>
+          <!-- 4 icons -->
+          <g transform="translate(120, 502)">
+            <circle r="18" fill="none" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.5" filter="url(#wfGlowCyan)"/>
+            <path d="M-5,-5 L5,-5 L8,-2 L0,7 L-8,-2 Z" fill="none" stroke="#00E5FF" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="-1" cy="-2" r="1.4" fill="#00E5FF"/>
+          </g>
+          <text x="120" y="532" text-anchor="middle" font-size="7" font-weight="600" fill="#D5E3F5">GTM</text>
+          <text x="120" y="541" text-anchor="middle" font-size="7" font-weight="600" fill="#D5E3F5">Event Triggers</text>
 
-    <circle cx="290" cy="548" r="2.5" fill="#00E5FF"/>
-    <text x="304" y="552">High-Intent Buyer Keywords</text>
+          <g transform="translate(290, 502)">
+            <circle r="18" fill="none" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.5" filter="url(#wfGlowCyan)"/>
+            <rect x="-6" y="-2" width="3" height="8" fill="#F59E0B" opacity="0.7"/>
+            <rect x="-2" y="-5" width="3" height="11" fill="#F59E0B"/>
+            <rect x="2" y="-7" width="3" height="13" fill="#F59E0B"/>
+            <rect x="6" y="-4" width="3" height="10" fill="#F59E0B" opacity="0.6"/>
+          </g>
+          <text x="290" y="532" text-anchor="middle" font-size="7" font-weight="600" fill="#D5E3F5">GA4 Conversion</text>
+          <text x="290" y="541" text-anchor="middle" font-size="7" font-weight="600" fill="#D5E3F5">Mapping</text>
 
-    <circle cx="290" cy="576" r="2.5" fill="#00E5FF"/>
-    <text x="304" y="580">Negative Keyword Control</text>
+          <g transform="translate(460, 502)">
+            <circle r="18" fill="none" stroke="#10B981" stroke-width="1.2" stroke-opacity="0.5" filter="url(#wfGlowEmerald)"/>
+            <rect x="-7" y="-5" width="10" height="11" rx="1.5" fill="none" stroke="#10B981" stroke-width="1.1"/>
+            <polyline points="-4,-2 -3,-1 0,-3" fill="none" stroke="#10B981" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="2" y1="-2" x2="7" y2="-2" stroke="#10B981" stroke-width="1" stroke-linecap="round"/>
+            <polyline points="-4,1 -3,2 0,0" fill="none" stroke="#10B981" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <text x="460" y="532" text-anchor="middle" font-size="7" font-weight="600" fill="#D5E3F5">Negative</text>
+          <text x="460" y="541" text-anchor="middle" font-size="7" font-weight="600" fill="#D5E3F5">Keyword Hygiene</text>
 
-    <circle cx="290" cy="604" r="2.5" fill="#00E5FF"/>
-    <text x="304" y="608">Performance Max Setup</text>
-  </g>
+          <g transform="translate(620, 502)">
+            <circle r="18" fill="none" stroke="#10B981" stroke-width="1.2" stroke-opacity="0.5" filter="url(#wfGlowEmerald)"/>
+            <path d="M-7,4 L-3,0 L0,2 L6,-5" fill="none" stroke="#10B981" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="3,-5 6,-5 6,-2" fill="none" stroke="#10B981" stroke-width="1.4" stroke-linecap="round"/>
+          </g>
+          <text x="620" y="532" text-anchor="middle" font-size="7" font-weight="600" fill="#D5E3F5">Budget Pacing</text>
+          <text x="620" y="541" text-anchor="middle" font-size="7" font-weight="600" fill="#D5E3F5">&amp; Data Analysis</text>
 
-  <!-- Right card: Meta Ads -->
-  <g filter="url(#softShadow)">
-    <rect x="860" y="440" width="480" height="220" rx="18" fill="url(#glassFillDark)" stroke="#7C4DFF" stroke-opacity="0.3" stroke-width="1.5"/>
-  </g>
-  <!-- Meta infinity logo -->
-  <g transform="translate(900, 478)">
-    <path d="M-8,0 Q-8,-8 0,-8 Q6,-8 8,-2 Q10,4 12,0 Q14,-6 8,-8 Q-2,-10 -8,0 Z" fill="none" stroke="#0081FB" stroke-width="2" stroke-linecap="round"/>
-    <path d="M-8,0 Q-14,6 -8,8 Q-2,10 0,4 Q2,-2 4,-6" fill="none" stroke="#0081FB" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
-  </g>
-  <text x="932" y="484" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="0.3">META ADS</text>
+          <!-- Stage 3 pill -->
+          <g transform="translate(350, 558)">
+            <rect x="-118" y="-8" width="236" height="16" rx="8" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.5" stroke-width="0.8"/>
+            <text x="0" y="2.5" text-anchor="middle" font-size="6" font-weight="700" fill="#10B981" letter-spacing="1.2">MBA (MARKETING &amp; IT OPERATIONS) FRAMEWORK</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
 
-  <!-- Bullets -->
-  <g font-size="12.5" font-weight="500" fill="#C7D6EA">
-    <circle cx="890" cy="520" r="2.5" fill="#7C4DFF"/>
-    <text x="904" y="524">Full-Funnel Social Ads</text>
+  <div class="value-strip container reveal">
+    <div class="value-item">
+      <span class="value-icon">◆</span>
+      <div><h3>Data-Driven</h3><p>Every decision backed by analytics and insight.</p></div>
+    </div>
+    <div class="value-item">
+      <span class="value-icon">◆</span>
+      <div><h3>AI-Powered</h3><p>Smart automation blended with human creativity.</p></div>
+    </div>
+    <div class="value-item">
+      <span class="value-icon">◆</span>
+      <div><h3>Brand-Focused</h3><p>Building presence that converts and lasts.</p></div>
+    </div>
+  </div>
+</section>
 
-    <circle cx="890" cy="548" r="2.5" fill="#7C4DFF"/>
-    <text x="904" y="552">Prospecting &amp; Retargeting</text>
+<section id="about" class="page-section">
+  <div class="page-header reveal">
+    <span class="eyebrow"><span class="dot"></span> About Me</span>
+    <h1>Get to Know <span class="gradient-text">Sapna Pareek</span></h1>
+  </div>
 
-    <circle cx="890" cy="576" r="2.5" fill="#7C4DFF"/>
-    <text x="904" y="580">Creative &amp; Ad Hook Testing</text>
+  <div class="about-no-photo">
+    <div class="about-hero-card reveal">
+      <div class="about-hero-content">
+        <div class="about-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2>Hi, I'm Sapna Pareek</h2>
+        <p class="lead">I'm an MBA Graduate certified in AI-Powered Digital Marketing. I help brands build a profitable digital presence through creative strategies, data-driven marketing, engaging content, and AI-powered solutions.</p>
+        <p>Passionate about digital marketing, brand growth, social media, and turning creative ideas into measurable results.</p>
+        <div class="about-highlight">
+          <span class="quote-mark">“</span>
+          <p>Let's Build Something Amazing Together.</p>
+        </div>
+        <div class="about-actions">
+          <a href="#toolkit" class="btn btn-primary" data-scroll="toolkit">View My Toolkit <span aria-hidden="true">→</span></a>
+          <a href="#projects" class="btn btn-secondary" data-scroll="projects">See My Work</a>
+        </div>
+      </div>
+    </div>
 
-    <circle cx="890" cy="604" r="2.5" fill="#7C4DFF"/>
-    <text x="904" y="608">Custom &amp; Lookalike Audiences</text>
-  </g>
+    <div class="about-tags reveal">
+      <span class="about-tag">SEO Strategy</span>
+      <span class="about-tag">Paid Advertising</span>
+      <span class="about-tag">Content Marketing</span>
+      <span class="about-tag">AI-Powered Solutions</span>
+      <span class="about-tag">Social Media</span>
+      <span class="about-tag">Data Analysis</span>
+    </div>
+  </div>
+</section>
 
-  <!-- Connector arrows: STAGE 2 → STAGE 3 -->
-  <line x1="800" y1="672" x2="800" y2="712" stroke="#10B981" stroke-width="2" stroke-opacity="0.6" stroke-dasharray="4 4" marker-end="url(#arrowPurple)"/>
+<section id="toolkit" class="page-section">
+  <div class="page-header reveal">
+    <span class="eyebrow"><span class="dot"></span> Skills & Tools</span>
+    <h1>My Digital <span class="gradient-text">Toolkit</span></h1>
+    <p class="page-lead">The platforms and tools I use daily to plan, launch, and optimise impactful digital marketing campaigns.</p>
+  </div>
 
-  <!-- ============================================================
-       STAGE 3: TRACKING & OPTIMIZATION
-       ============================================================ -->
-  <g filter="url(#softShadow)">
-    <rect x="80" y="720" width="1440" height="150" rx="20" fill="url(#glassFill)" stroke="#10B981" stroke-opacity="0.4" stroke-width="1.5"/>
-  </g>
-  <rect x="80" y="720" width="1440" height="150" rx="20" fill="none" stroke="#10B981" stroke-opacity="0.08" stroke-width="8"/>
+  <div class="toolkit-grid">
+    <article class="tool-card reveal">
+      <div class="tool-logo"><img src="https://cdn.simpleicons.org/googleads/4285F4" alt="Google Ads logo" loading="lazy" /></div>
+      <h3>Google Ads</h3>
+      <p>I use Google Ads to create search campaigns, research keywords, set audience targeting, and manage paid advertising campaigns to generate leads and traffic.</p>
+    </article>
+    <article class="tool-card reveal">
+      <div class="tool-logo"><img src="https://cdn.simpleicons.org/meta/0668E1" alt="Meta logo" loading="lazy" /></div>
+      <h3>Meta Ads</h3>
+      <p>I use Meta Ads Manager to plan and create Facebook and Instagram ad campaigns, define target audiences, and monitor campaign performance.</p>
+    </article>
+    <article class="tool-card reveal">
+      <div class="tool-logo"><img src="https://cdn.simpleicons.org/wordpress/21759B" alt="WordPress logo" loading="lazy" /></div>
+      <h3>WordPress</h3>
+      <p>I use WordPress to create and manage websites, design web pages, publish blogs, and build landing pages.</p>
+    </article>
+    <article class="tool-card reveal">
+      <div class="tool-logo">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Canva logo" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="canvaGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00C4CC"/><stop offset="55%" stop-color="#5B4FE9"/><stop offset="100%" stop-color="#8B3DFF"/></linearGradient></defs>
+          <circle cx="50" cy="50" r="46" fill="url(#canvaGrad)"/>
+          <text x="50" y="63" text-anchor="middle" font-family="Georgia,serif" font-size="46" font-style="italic" font-weight="700" fill="#fff">C</text>
+        </svg>
+      </div>
+      <h3>Canva</h3>
+      <p>I use Canva to design social media posts, marketing creatives, promotional banners, presentations, and other visual content.</p>
+    </article>
+    <article class="tool-card reveal">
+      <div class="tool-logo"><img src="https://cdn.simpleicons.org/googlesearchconsole/458CF5" alt="Google Search Console logo" loading="lazy" /></div>
+      <h3>Google Search Console</h3>
+      <p>I use Google Search Console to monitor website search performance, analyse clicks and impressions, track keyword queries, and identify indexing issues.</p>
+    </article>
+    <article class="tool-card reveal">
+      <div class="tool-logo"><img src="https://cdn.simpleicons.org/googleanalytics/E37400" alt="Google Analytics logo" loading="lazy" /></div>
+      <h3>Google Analytics 4</h3>
+      <p>I use Google Analytics 4 to analyse website traffic, understand user behaviour, track engagement, and measure marketing performance.</p>
+    </article>
+    <article class="tool-card reveal">
+      <div class="tool-logo">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Google Keyword Planner logo" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="84" height="84" rx="20" fill="#4285F4"/>
+          <rect x="22" y="34" width="56" height="8" rx="4" fill="#fff"/>
+          <rect x="22" y="50" width="44" height="8" rx="4" fill="#fff" opacity="0.85"/>
+          <rect x="22" y="66" width="34" height="8" rx="4" fill="#fff" opacity="0.7"/>
+          <circle cx="76" cy="70" r="14" fill="#fff"/>
+          <circle cx="76" cy="70" r="9" fill="#34A853"/>
+          <line x1="84" y1="78" x2="92" y2="86" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Google Keyword Planner</h3>
+      <p>I use Google Keyword Planner to research keywords, analyse search volumes, and identify relevant keywords for SEO and paid campaigns.</p>
+    </article>
+    <article class="tool-card reveal">
+      <div class="tool-logo">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Google Tag Manager logo" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="84" height="84" rx="20" fill="#4285F4"/>
+          <path d="M50 22 L78 50 L50 78 L22 50 Z" fill="#fff"/>
+          <path d="M50 34 L66 50 L50 66 L34 50 Z" fill="#4285F4"/>
+          <circle cx="50" cy="50" r="6" fill="#34A853"/>
+        </svg>
+      </div>
+      <h3>Google Tag Manager</h3>
+      <p>I use Google Tag Manager to set up and manage website tracking tags and monitor marketing conversions.</p>
+    </article>
+  </div>
+</section>
 
-  <text x="110" y="748" font-size="12" font-weight="700" fill="#10B981" letter-spacing="2.5">STAGE 3</text>
-  <text x="110" y="770" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">TRACKING &amp; OPTIMIZATION</text>
+<section id="projects" class="page-section">
+  <div class="page-header reveal">
+    <span class="eyebrow"><span class="dot"></span> Portfolio</span>
+    <h1>Client Work & <span class="gradient-text">Projects</span></h1>
+  </div>
+  <div class="projects-empty reveal">
+    <div class="projects-empty-inner">
+      <div class="empty-icon">✦</div>
+      <h2>Coming Soon</h2>
+      <p>A showcase of my digital marketing work is on its way. Check back shortly to explore real campaigns and results.</p>
+    </div>
+  </div>
+</section>
+</main>
 
-  <!-- Icon 1: Blue diamond tag -->
-  <g transform="translate(280, 800)">
-    <circle cx="0" cy="0" r="26" fill="none" stroke="#00E5FF" stroke-width="1.4" stroke-opacity="0.45" filter="url(#glowCyan)"/>
-    <path d="M-8,-8 L8,-8 L12,-4 L0,10 L-12,-4 Z" fill="none" stroke="#00E5FF" stroke-width="1.6" stroke-linejoin="round"/>
-    <circle cx="-2" cy="-3" r="2" fill="#00E5FF"/>
-  </g>
-  <text x="280" y="845" text-anchor="middle" font-size="10.5" font-weight="600" fill="#D5E3F5">Google Tag Manager</text>
-  <text x="280" y="859" text-anchor="middle" font-size="10.5" font-weight="600" fill="#D5E3F5">(GTM) Event Triggers</text>
+<footer class="footer">
+  <div class="footer-cta">
+    <div class="footer-cta-inner reveal">
+      <span class="eyebrow"><span class="dot"></span> Let's Connect</span>
+      <h2>Let's Build Something <span class="gradient-text">Amazing Together</span></h2>
+      <p class="footer-cta-sub">Have a brand, campaign, or idea in mind? I'd love to hear about it.</p>
+      <div class="footer-contact-icons">
+        <a href="mailto:sapnapareek19@gmail.com" class="footer-icon-btn" data-label="Email" aria-label="Send email to sapnapareek19@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sapna-pareek-20ba181b8" target="_blank" rel="noopener noreferrer" class="footer-icon-btn" data-label="LinkedIn" aria-label="Open Sapna Pareek's LinkedIn profile">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
 
-  <!-- Icon 2: Orange bar chart -->
-  <g transform="translate(640, 800)">
-    <circle cx="0" cy="0" r="26" fill="none" stroke="#F59E0B" stroke-width="1.4" stroke-opacity="0.45" filter="url(#glowCyan)"/>
-    <rect x="-9" y="-3" width="4" height="11" fill="#F59E0B" opacity="0.7"/>
-    <rect x="-3" y="-7" width="4" height="15" fill="#F59E0B"/>
-    <rect x="3" y="-10" width="4" height="18" fill="#F59E0B"/>
-    <rect x="9" y="-5" width="4" height="13" fill="#F59E0B" opacity="0.6"/>
-  </g>
-  <text x="640" y="845" text-anchor="middle" font-size="10.5" font-weight="600" fill="#D5E3F5">Google Analytics 4</text>
-  <text x="640" y="859" text-anchor="middle" font-size="10.5" font-weight="600" fill="#D5E3F5">(GA4) Conversion Mapping</text>
+  <div class="footer-inner">
+    <button class="footer-closing-btn" id="openThankYou" type="button">You're all caught up — let's connect</button>
+    <p class="copyright">© <span id="year"></span> Sapna Pareek. All rights reserved.</p>
+  </div>
+</footer>
 
-  <!-- Icon 3: Green checklist -->
-  <g transform="translate(1000, 800)">
-    <circle cx="0" cy="0" r="26" fill="none" stroke="#10B981" stroke-width="1.4" stroke-opacity="0.45" filter="url(#glowEmerald)"/>
-    <rect x="-10" y="-8" width="14" height="16" rx="2" fill="none" stroke="#10B981" stroke-width="1.5"/>
-    <polyline points="-6,-4 -4,-2 0,-6" fill="none" stroke="#10B981" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="2" y1="-4" x2="10" y2="-4" stroke="#10B981" stroke-width="1.4" stroke-linecap="round"/>
-    <polyline points="-6,2 -4,4 0,0" fill="none" stroke="#10B981" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="2" y1="2" x2="10" y2="2" stroke="#10B981" stroke-width="1.4" stroke-linecap="round"/>
-  </g>
-  <text x="1000" y="845" text-anchor="middle" font-size="10.5" font-weight="600" fill="#D5E3F5">Weekly Negative</text>
-  <text x="1000" y="859" text-anchor="middle" font-size="10.5" font-weight="600" fill="#D5E3F5">Keyword Hygiene</text>
-
-  <!-- Icon 4: Green upward trend -->
-  <g transform="translate(1360, 800)">
-    <circle cx="0" cy="0" r="26" fill="none" stroke="#10B981" stroke-width="1.4" stroke-opacity="0.45" filter="url(#glowEmerald)"/>
-    <path d="M-11,6 L-4,0 L2,4 L10,-8" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <polyline points="5,-8 10,-8 10,-3" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-  <text x="1360" y="845" text-anchor="middle" font-size="10.5" font-weight="600" fill="#D5E3F5">Budget Pacing</text>
-  <text x="1360" y="859" text-anchor="middle" font-size="10.5" font-weight="600" fill="#D5E3F5">&amp; Data Analysis</text>
-
-  <!-- Pill badge -->
-  <g transform="translate(800, 870)">
-    <rect x="-165" y="-13" width="330" height="26" rx="13" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.5" stroke-width="1"/>
-    <text x="0" y="4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#10B981" letter-spacing="1.8">MBA (MARKETING &amp; IT OPERATIONS) SYSTEM FRAMEWORK</text>
-  </g>
-</svg>
+<div class="modal-overlay" id="thankYouModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal">
+    <button class="modal-close" id="closeModal" aria-label="Close popup">×</button>
+    <div class="modal-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h3 id="modalTitle">You're all caught up — thank you!</h3>
+    <p>Thanks for taking the time to explore my portfolio. I'd love to connect and hear about your brand, campaign, or idea.</p>
+    <p class="modal-signature">Let's build something amazing together. ✦</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="closeModalBtn" type="button">Close</button>
+    </div>
+  </div>
 </div>
 
+<script>
+(function(){
+  'use strict';
+
+  if (window.location.hash && window.location.hash !== '#home') {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  const progressBar = document.getElementById('progressBar');
+  function updateProgress() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    progressBar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  const sections = ['home','about','toolkit','projects'];
+
+  function scrollToSection(id){
+    const target = document.getElementById(id);
+    if (!target) return;
+    const headerOffset = 80;
+    const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+    const offsetPosition = elementPosition - headerOffset;
+    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+    if (window.location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+    updateActiveNav(id);
+    closeMobileMenu();
+  }
+  function updateActiveNav(activeId){
+    document.querySelectorAll('.nav-link').forEach(function(link){
+      link.classList.toggle('active', link.getAttribute('data-scroll') === activeId);
+    });
+  }
+  function closeMobileMenu(){
+    const navList = document.querySelector('.nav-list');
+    const hamburger = document.querySelector('.hamburger');
+    if (navList) navList.classList.remove('open');
+    if (hamburger){ hamburger.classList.remove('active'); hamburger.setAttribute('aria-expanded','false'); }
+  }
+
+  document.addEventListener('click', function(e){
+    const trigger = e.target.closest('[data-scroll]');
+    if (!trigger) return;
+    const id = trigger.getAttribute('data-scroll');
+    if (!id) return;
+    e.preventDefault();
+    scrollToSection(id);
+  });
+
+  function setupScrollSpy(){
+    const sectionEls = sections.map(function(id){ return document.getElementById(id); }).filter(Boolean);
+    if (!sectionEls.length || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(function(entries){
+      let best = null;
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          if (!best || entry.intersectionRatio > best.intersectionRatio) best = entry;
+        }
+      });
+      if (best) updateActiveNav(best.target.id);
+    }, { rootMargin: '-80px 0px -55% 0px', threshold: [0,.25,.5,.75,1] });
+    sectionEls.forEach(function(el){ io.observe(el); });
+  }
+  setupScrollSpy();
+  updateActiveNav('home');
+
+  window.addEventListener('popstate', function(){
+    const hash = (window.location.hash || '').replace('#','') || 'home';
+    if (sections.includes(hash)) scrollToSection(hash);
+  });
+
+  const hamburger = document.querySelector('.hamburger');
+  const navList = document.querySelector('.nav-list');
+  if (hamburger && navList){
+    hamburger.addEventListener('click', function(e){
+      e.stopPropagation();
+      const isOpen = navList.classList.toggle('open');
+      hamburger.classList.toggle('active', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    document.addEventListener('click', function(e){
+      if (!navList.contains(e.target) && !hamburger.contains(e.target)) closeMobileMenu();
+    });
+  }
+
+  const heroSpotlight = document.querySelector('[data-spotlight]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (heroSpotlight && !reduceMotion){
+    heroSpotlight.addEventListener('mousemove', function(e){
+      const rect = heroSpotlight.getBoundingClientRect();
+      heroSpotlight.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      heroSpotlight.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    });
+  }
+
+  const openBtn = document.getElementById('openThankYou');
+  const closeBtn = document.getElementById('closeModal');
+  const closeBtnFooter = document.getElementById('closeModalBtn');
+  const modal = document.getElementById('thankYouModal');
+
+  function openModal(){
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.classList.add('modal-open');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('modal-open');
+    if (openBtn) openBtn.focus();
+  }
+  if (openBtn) openBtn.addEventListener('click', openModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (closeBtnFooter) closeBtnFooter.addEventListener('click', closeModal);
+  if (modal) modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  if (reduceMotion){
+    revealEls.forEach(function(el){ el.classList.add('in-view'); });
+  } else if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){ entry.target.classList.add('in-view'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in-view'); });
+  }
+
+  const canvas = document.getElementById('networkCanvas');
+  if (!canvas || reduceMotion) return;
+  const ctx = canvas.getContext('2d');
+  let width = 0, height = 0, particles = [], rafId = null, isVisible = true;
+  const DENSITY = 0.00009, MAX_PARTICLES = 70, LINK_DISTANCE = 140;
+
+  function resize(){
+    width = canvas.width = window.innerWidth * window.devicePixelRatio;
+    height = canvas.height = window.innerHeight * window.devicePixelRatio;
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    createParticles();
+  }
+  function createParticles(){
+    const target = Math.min(MAX_PARTICLES, Math.floor(width * height * DENSITY));
+    particles = [];
+    for (let i = 0; i < target; i++){
+      particles.push({
+        x: Math.random() * width, y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+        r: (Math.random() * 1.4 + 0.6) * window.devicePixelRatio
+      });
+    }
+  }
+  function draw(){
+    if (!isVisible) return;
+    ctx.clearRect(0, 0, width, height);
+    for (let i = 0; i < particles.length; i++){
+      const p = particles[i];
+      for (let j = i + 1; j < particles.length; j++){
+        const q = particles[j];
+        const dx = p.x - q.x, dy = p.y - q.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < LINK_DISTANCE * window.devicePixelRatio){
+          const alpha = (1 - dist / (LINK_DISTANCE * window.devicePixelRatio)) * 0.18;
+          ctx.strokeStyle = 'rgba(30,144,255,' + alpha + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+      }
+    }
+    for (const p of particles){
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > width) p.vx *= -1;
+      if (p.y < 0 || p.y > height) p.vy *= -1;
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(0,102,204,0.55)';
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    rafId = requestAnimationFrame(draw);
+  }
+  function start(){ if (rafId) return; isVisible = true; draw(); }
+  function stop(){ isVisible = false; if (rafId) cancelAnimationFrame(rafId); rafId = null; }
+
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); else start(); });
+  let resizeTimer;
+  window.addEventListener('resize', function(){ clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 200); });
+  resize();
+  start();
+})();
+</script>
 </body>
 </html>
