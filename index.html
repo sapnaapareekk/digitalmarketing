@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Sapna Pareek — AI-powered digital marketing portfolio." />
+<meta name="description" content="Sapna Pareek — AI-powered digital marketing portfolio. SEO, paid ads, content, and data-driven strategies." />
 <title>Sapna Pareek | Digital Marketing Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -65,7 +65,6 @@ body::after{
 
 h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
 
-/* Bigger, bolder hero headline */
 h1{font-size:clamp(2.8rem,6vw,4.5rem);font-weight:800;letter-spacing:-.04em;line-height:1.05}
 h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:1rem}
 h3{font-size:1.25rem}
@@ -198,7 +197,8 @@ p{color:var(--ink-soft)}
   50%{opacity:1;transform:translateZ(40px) scale(1.4)}
 }
 
-.click-label{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%) translateZ(70px);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-700);background:rgba(255,255,255,.9);padding:6px 14px;border-radius:999px;border:1px solid rgba(30,144,255,.28);box-shadow:0 6px 16px -6px rgba(0,60,140,.2);white-space:nowrap;z-index:6;animation:labelPulse 3s ease-in-out infinite}
+.click-label{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%) translateZ(70px);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-700);background:rgba(255,255,255,.94);padding:8px 18px;border-radius:999px;border:1px solid rgba(30,144,255,.28);box-shadow:0 6px 16px -6px rgba(0,60,140,.2);white-space:nowrap;z-index:6;animation:labelPulse 3s ease-in-out infinite;display:inline-flex;align-items:center;gap:8px}
+.click-label::before{content:'';width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;flex-shrink:0}
 @keyframes labelPulse{
   0%,100%{box-shadow:0 6px 16px -6px rgba(0,60,140,.2)}
   50%{box-shadow:0 6px 22px -4px rgba(30,144,255,.55)}
@@ -286,8 +286,42 @@ p{color:var(--ink-soft)}
 .footer-cta-inner:hover{transform:translateY(-4px);box-shadow:0 30px 60px -22px rgba(0,60,140,.35);border-color:rgba(30,144,255,.4)}
 .footer-cta .eyebrow{margin-bottom:18px}
 .footer-cta h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:14px;line-height:1.2}
-.footer-cta p.footer-cta-sub{font-size:1.05rem;color:var(--muted);max-width:520px;margin:0 auto}
-.footer-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.footer-cta p.footer-cta-sub{font-size:1.05rem;color:var(--muted);max-width:520px;margin:0 auto 28px}
+
+/* NEW: Contact info inside footer CTA */
+.footer-contact-list{display:flex;flex-direction:column;gap:14px;align-items:center;max-width:520px;margin:0 auto}
+.footer-contact-item{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:14px 24px;
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(30,144,255,.28);
+  border-radius:999px;
+  font-size:.95rem;
+  font-weight:500;
+  color:var(--ink-soft);
+  transition:all var(--transition);
+  text-decoration:none;
+  word-break:break-all;
+}
+.footer-contact-item:hover{
+  background:var(--blue-500);
+  color:#fff;
+  border-color:var(--blue-500);
+  transform:translateY(-2px);
+  box-shadow:0 12px 26px -8px rgba(30,144,255,.6);
+}
+.footer-contact-item:hover .footer-contact-icon{background:rgba(255,255,255,.2);color:#fff}
+.footer-contact-icon{
+  display:inline-grid;place-items:center;
+  width:32px;height:32px;border-radius:10px;
+  background:rgba(30,144,255,.12);
+  color:var(--blue-600);
+  flex-shrink:0;
+  transition:all var(--transition);
+}
+.footer-contact-icon svg{width:16px;height:16px}
+
+.footer-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;margin-top:32px}
 .footer-closing-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;font-family:var(--font-head);font-size:1rem;font-weight:600;color:var(--blue-700);background:rgba(255,255,255,.9);border:1px solid rgba(30,144,255,.3);border-radius:999px;cursor:pointer;transition:all var(--transition);box-shadow:var(--shadow-sm)}
 .footer-closing-btn:hover{background:linear-gradient(135deg,#004aad,#1e90ff);color:#fff;border-color:transparent;transform:translateY(-3px);box-shadow:0 16px 30px -10px rgba(30,144,255,.75)}
 .footer-closing-btn:hover::before,.footer-closing-btn:hover::after{background:#fff}
@@ -355,6 +389,8 @@ body.modal-open{overflow:hidden}
   .footer-cta-inner{padding:32px 20px;border-radius:var(--radius-md)}
   .footer-closing-btn{font-size:.9rem;padding:12px 22px}
   .footer-closing-btn::before,.footer-closing-btn::after{width:16px}
+  .footer-contact-item{font-size:.82rem;padding:12px 18px;word-break:break-all}
+  .footer-contact-icon{width:28px;height:28px;border-radius:8px}
   .modal{padding:36px 24px 28px}
   .modal-icon{width:60px;height:60px;border-radius:18px}
   .modal-icon svg{width:30px;height:30px}
@@ -365,6 +401,7 @@ body.modal-open{overflow:hidden}
   .ai-node{display:none}
   .about-hero-card{padding:28px 16px}
   .about-highlight{padding:22px 20px 22px 40px}
+  .click-label{font-size:.62rem;padding:6px 12px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
@@ -406,7 +443,7 @@ body.modal-open{overflow:hidden}
   <div class="hero container" data-spotlight>
     <div class="hero-content reveal">
       <h1>Turning Ideas Into <span class="gradient-text">Digital Growth</span></h1>
-      <p class="hero-sub">Helping brands build their online presence through SEO, paid advertising, content, and data-driven marketing strategies.</p>
+      <p class="hero-sub">Helping brands build a profitable digital presence through SEO, paid advertising, content, and data-driven marketing strategies.</p>
       <div class="hero-cta">
         <a href="#projects" class="btn btn-primary" data-scroll="projects">Explore My Portfolio <span aria-hidden="true">→</span></a>
         <a href="#about" class="btn btn-secondary" data-scroll="about">Get In Touch</a>
@@ -453,7 +490,7 @@ body.modal-open{overflow:hidden}
         <div class="spark spark-4"></div>
         <div class="spark spark-5"></div>
 
-        <div class="click-label">Click Into the AI World</div>
+        <div class="click-label">Google &amp; Meta Ads | GA4 &amp; GTM Tracking</div>
       </div>
     </div>
   </div>
@@ -489,7 +526,7 @@ body.modal-open{overflow:hidden}
           </svg>
         </div>
         <h2>Hi, I'm Sapna Pareek</h2>
-        <p class="lead">I'm MBA Graduate and AI-Powered Digital Marketing Certified Holder. I help brands in building a strong digital presence through creative strategies, data-driven marketing, engaging content, and AI-powered solutions.</p>
+        <p class="lead">I'm an MBA Graduate certified in AI-Powered Digital Marketing. I help brands build a profitable digital presence through creative strategies, data-driven marketing, engaging content, and AI-powered solutions.</p>
         <p>Passionate about digital marketing, brand growth, social media, and turning creative ideas into measurable results.</p>
         <div class="about-highlight">
           <span class="quote-mark">“</span>
@@ -608,8 +645,30 @@ body.modal-open{overflow:hidden}
       <span class="eyebrow"><span class="dot"></span> Let's Connect</span>
       <h2>Let's Build Something <span class="gradient-text">Amazing Together</span></h2>
       <p class="footer-cta-sub">Have a brand, campaign, or idea in mind? I'd love to hear about it.</p>
+
+      <!-- Contact info -->
+      <div class="footer-contact-list">
+        <a href="mailto:sapnapareek19@gmail.com" class="footer-contact-item">
+          <span class="footer-contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </span>
+          sapnapareek19@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/sapna-pareek-20ba181b8" target="_blank" rel="noopener noreferrer" class="footer-contact-item">
+          <span class="footer-contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
+            </svg>
+          </span>
+          linkedin.com/in/sapna-pareek-20ba181b8
+        </a>
+      </div>
     </div>
   </div>
+
   <div class="footer-inner">
     <button class="footer-closing-btn" id="openThankYou" type="button">You're all caught up — let's connect</button>
     <p class="copyright">© <span id="year"></span> Sapna Pareek. All rights reserved.</p>
@@ -637,7 +696,6 @@ body.modal-open{overflow:hidden}
 (function(){
   'use strict';
 
-  /* Force home on every reload */
   if (window.location.hash && window.location.hash !== '#home') {
     history.replaceState(null, '', window.location.pathname + window.location.search);
   }
