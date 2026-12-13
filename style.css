@@ -1,6 +1,6 @@
 /* ============================================================
    SAPNA PAREEK — DIGITAL MARKETING PORTFOLIO
-   Simplified diagram · mobile-first responsive · touch-friendly
+   Minimal 3-stage diagram · mobile-first · touch-friendly
    ============================================================ */
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -260,7 +260,7 @@ p { color: var(--ink-soft); }
 }
 
 /* ============================================================
-   SIMPLIFIED DIAGRAM — 3 clean stages, Stage 2 dominant
+   MINIMAL DIAGRAM — 3-stage vertical flow
    ============================================================ */
 .hero-visual {
   position: relative;
@@ -270,26 +270,34 @@ p { color: var(--ink-soft); }
   perspective: 1400px;
 }
 
-.workflow-card {
+.diagram-card {
   position: relative;
   width: 100%;
-  max-width: 620px;
-  background: transparent;
-  border: none;
-  padding: 16px;
-  transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.4, 1);
+  max-width: 520px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(238, 246, 255, 0.9) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(30, 144, 255, 0.22);
+  border-radius: 20px;
+  box-shadow:
+    0 24px 50px -20px rgba(0, 60, 140, 0.22),
+    0 0 0 1px rgba(30, 144, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  padding: 0;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1),
+              box-shadow 0.5s cubic-bezier(0.2, 0.9, 0.4, 1),
+              border-color 0.5s ease;
 }
-.workflow-card:hover { transform: translateY(-4px); }
-
-.workflow-card::before {
-  content: '';
-  position: absolute;
-  inset: -30px;
-  background: radial-gradient(ellipse at 50% 45%, rgba(30, 144, 255, 0.12), transparent 65%);
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.75;
-  filter: blur(20px);
+.diagram-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 36px 64px -24px rgba(0, 60, 140, 0.3), 0 0 0 1px rgba(30, 144, 255, 0.12);
+  border-color: rgba(30, 144, 255, 0.35);
+}
+.diagram-card::before {
+  content: ''; position: absolute; inset: -40px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(30, 144, 255, 0.12), transparent 65%);
+  z-index: -1; pointer-events: none; opacity: 0.7; filter: blur(24px);
   animation: auraShift 8s ease-in-out infinite;
 }
 @keyframes auraShift {
@@ -297,70 +305,116 @@ p { color: var(--ink-soft); }
   50%      { transform: scale(1.06); opacity: 0.85; }
 }
 
-.workflow-card svg {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-/* Stage headers */
-.wf-stage-title {
+.diagram-title {
+  padding: 22px 26px 18px;
+  border-bottom: 1px solid rgba(30, 144, 255, 0.12);
   font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  fill: #0b1220;
-}
-.wf-stage-num {
-  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
   font-weight: 800;
-  fill: #1e90ff;
-  opacity: 0.14;
+  color: var(--blue-700);
+  letter-spacing: 0.02em;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(238, 246, 255, 0.6), rgba(255, 255, 255, 0.9));
 }
-.wf-stage-num.purple { fill: #7c4dff; opacity: 0.14; }
-.wf-stage-num.emerald { fill: #10b981; opacity: 0.14; }
-.wf-stage-desc {
-  font-family: 'Inter', sans-serif;
-  font-weight: 500;
-  fill: #5a6b82;
+
+.diagram-body { padding: 24px 26px 26px; }
+
+.diagram-stage {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 8px 0;
 }
-.wf-stage-kicker {
+.diagram-stage + .diagram-stage {
+  border-top: 1px dashed rgba(30, 144, 255, 0.18);
+  margin-top: 14px;
+  padding-top: 22px;
+}
+
+.diagram-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex-shrink: 0;
+}
+.diagram-icon.research {
+  background: linear-gradient(135deg, #e0f0ff, #f0f8ff);
+  border: 1px solid rgba(30, 144, 255, 0.3);
+  color: var(--blue-500);
+}
+.diagram-icon.execute {
+  background: linear-gradient(135deg, #ede4ff, #f5eeff);
+  border: 1px solid rgba(124, 77, 255, 0.3);
+  color: var(--purple);
+}
+.diagram-icon.optimize {
+  background: linear-gradient(135deg, #e0faf0, #f0fdf7);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--emerald);
+}
+.diagram-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1);
+}
+.diagram-card:hover .diagram-icon.research svg { transform: scale(1.12) rotate(-4deg); }
+.diagram-card:hover .diagram-icon.execute svg { transform: scale(1.12) rotate(4deg); }
+.diagram-card:hover .diagram-icon.optimize svg { transform: scale(1.12) rotate(-4deg); }
+
+.diagram-content { min-width: 0; }
+
+.diagram-step {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.diagram-num {
   font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.diagram-stage-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.diagram-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
-/* Stage glow loop */
-.wf-stage { animation: wfStagePulse 3.6s ease-in-out infinite; }
-.wf-stage:nth-of-type(1) { animation-delay: 0s; }
-.wf-stage:nth-of-type(2) { animation-delay: 0.6s; }
-.wf-stage:nth-of-type(3) { animation-delay: 1.2s; }
-@keyframes wfStagePulse {
-  0%, 100% { filter: drop-shadow(0 0 0 rgba(30, 144, 255, 0)); }
-  40%      { filter: drop-shadow(0 0 8px rgba(30, 144, 255, 0.35)); }
-  60%      { filter: drop-shadow(0 0 12px rgba(30, 144, 255, 0.5)); }
+/* Flow arrow between stages */
+.diagram-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 26px;
+  height: 20px;
+  color: var(--blue-400);
+  opacity: 0.55;
+  margin-top: 2px;
 }
-
-/* Flow arrows */
-.wf-flow-line {
-  stroke-dasharray: 5 7;
-  stroke-linecap: round;
-  animation: wfFlowDash 1.2s linear infinite;
+.diagram-arrow svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+  animation: arrowBounce 2s ease-in-out infinite;
 }
-@keyframes wfFlowDash { to { stroke-dashoffset: -24; } }
-
-/* Stage 2 channel cards */
-.wf-channel-card { transition: filter 0.3s ease; }
-
-/* AI core pulse */
-.wf-ai-core {
-  animation: wfAiPulse 2s ease-in-out infinite;
-  transform-origin: center;
-}
-@keyframes wfAiPulse {
-  0%, 100% { transform: scale(1); opacity: 0.6; }
-  50%      { transform: scale(1.15); opacity: 1; }
+@keyframes arrowBounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(3px); }
 }
 
 /* ---------- VALUE STRIP ---------- */
@@ -1321,7 +1375,9 @@ body.modal-open { overflow: hidden; }
   .about-tag:hover,
   .btn-primary:hover,
   .btn-secondary:hover,
-  .footer-icon-btn:hover { transform: none; }
+  .footer-icon-btn:hover,
+  .diagram-card:hover { transform: none; }
+  .diagram-card:hover .diagram-icon svg { transform: none; }
   .about-tag { padding: 12px 16px; }
   .nav-link { padding: 14px 16px; }
   .tool-card { padding: 28px 22px 24px; }
@@ -1334,7 +1390,7 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 1100px) {
   .hero { grid-template-columns: 1fr; gap: 50px; padding: 60px 24px 40px; }
   .hero-visual { min-height: auto; }
-  .workflow-card { max-width: 100%; }
+  .diagram-card { max-width: 100%; }
 }
 
 @media (max-width: 960px) {
@@ -1397,7 +1453,14 @@ body.modal-open { overflow: hidden; }
     padding: 14px 22px;
     font-size: 0.95rem;
   }
-  .workflow-card { padding: 10px; }
+
+  .diagram-title { font-size: 13px; padding: 18px 20px 14px; }
+  .diagram-body { padding: 20px 20px 22px; }
+  .diagram-stage { grid-template-columns: 44px 1fr; gap: 14px; }
+  .diagram-icon { width: 44px; height: 44px; border-radius: 12px; }
+  .diagram-icon svg { width: 20px; height: 20px; }
+  .diagram-stage-label { font-size: 15px; }
+  .diagram-desc { font-size: 12px; }
 
   .toolkit-grid { grid-template-columns: 1fr; gap: 18px; }
   .tool-logo img, .tool-logo svg { height: 46px; }
@@ -1453,13 +1516,16 @@ body.modal-open { overflow: hidden; }
   .about-hero-card { padding: 28px 16px; }
   .about-signature { font-size: 1.8rem; }
   .about-highlight { padding: 20px 18px 20px 42px; }
-  .workflow-card { padding: 8px; }
   .footer-contact-icons { gap: 14px; }
   .footer-icon-btn { width: 52px; height: 52px; border-radius: 14px; }
   .footer-icon-btn svg { width: 22px; height: 22px; }
   .page-section { padding: 32px 0; }
   .toolkit-grid { padding: 0 16px 30px; }
   .value-strip { padding: 28px 16px 15px; gap: 16px; }
+  .diagram-stage { grid-template-columns: 40px 1fr; gap: 12px; }
+  .diagram-icon { width: 40px; height: 40px; border-radius: 11px; }
+  .diagram-icon svg { width: 18px; height: 18px; }
+  .diagram-stage-label { font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1473,7 +1539,7 @@ body.modal-open { overflow: hidden; }
   .reveal { opacity: 1; transform: none; }
   .pulse-dot, .eyebrow .dot,
   .about-hero-card::before, .modal::before, .modal-icon,
-  .workflow-card::before, .wf-stage, .wf-flow-line, .wf-ai-core,
+  .diagram-card::before, .diagram-arrow svg,
   .about-open-to::before { animation: none; }
   .tool-card { transform: none !important; }
   .btn-primary::before, .btn-secondary::before { display: none; }
