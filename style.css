@@ -1,6 +1,6 @@
 /* ============================================================
    SAPNA PAREEK — AI-POWERED DIGITAL MARKETING PORTFOLIO
-   Minimal 3-tier AI flow · refined typography · touch-first
+   Full stylesheet · includes minimal AI flow hero
    ============================================================ */
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -71,7 +71,6 @@ ul { list-style: none; }
     linear-gradient(180deg, #ffffff 0%, #f6faff 100%);
 }
 
-/* ---------- TYPOGRAPHY ---------- */
 h1, h2, h3, h4 {
   font-family: var(--font-head); font-weight: 700;
   letter-spacing: -0.02em; line-height: 1.12; color: var(--ink);
@@ -80,8 +79,6 @@ h1 { font-size: clamp(2.1rem, 6vw, 4.4rem); font-weight: 800; letter-spacing: -0
 h2 { font-size: clamp(1.45rem, 3.2vw, 2.3rem); margin-bottom: 1rem; letter-spacing: -0.03em; }
 h3 { font-size: clamp(1.05rem, 2.5vw, 1.25rem); }
 p { color: var(--ink-soft); }
-
-.serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
 
 .gradient-text {
   background: linear-gradient(120deg, #004aad 0%, #1e90ff 55%, #4aa8ff 100%);
@@ -108,7 +105,7 @@ p { color: var(--ink-soft); }
   50%      { box-shadow: 0 0 0 7px rgba(30, 144, 255, 0.05); }
 }
 
-/* ---------- NAVIGATION ---------- */
+/* NAV */
 .nav-wrapper {
   position: sticky; top: 0; z-index: 50;
   background: rgba(255, 255, 255, 0.85);
@@ -167,7 +164,7 @@ p { color: var(--ink-soft); }
 .hamburger.active span:nth-child(2) { opacity: 0; }
 .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* ---------- BUTTONS ---------- */
+/* BUTTONS */
 .btn {
   position: relative; overflow: hidden;
   display: inline-flex; align-items: center; gap: 8px;
@@ -219,7 +216,7 @@ p { color: var(--ink-soft); }
 .btn-secondary:hover::before { transform: translateX(120%); }
 .btn-secondary:active { transform: translateY(-1px) scale(0.98); }
 
-/* ---------- SECTIONS ---------- */
+/* SECTIONS */
 .page-section {
   display: block; padding: 60px 0;
   scroll-margin-top: 90px; position: relative;
@@ -230,7 +227,7 @@ p { color: var(--ink-soft); }
   margin: 0 auto 60px; max-width: 1200px;
 }
 
-/* ---------- HOME HERO ---------- */
+/* HERO */
 .hero {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
@@ -274,7 +271,7 @@ p { color: var(--ink-soft); }
 }
 
 /* ============================================================
-   MINIMAL AI FLOW — 3-tier workflow, light, boxless
+   MINIMAL AI FLOW — 3 tier, boxless
    ============================================================ */
 .hero-visual {
   position: relative;
@@ -496,7 +493,7 @@ p { color: var(--ink-soft); }
   background: rgba(30,144,255,.25);
 }
 
-/* ---------- VALUE STRIP ---------- */
+/* VALUE STRIP */
 .value-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 40px 24px 20px; }
 .value-item {
   display: flex; gap: 16px; padding: 24px;
@@ -520,7 +517,7 @@ p { color: var(--ink-soft); }
   color: var(--muted); max-width: 640px; margin: 0 auto; line-height: 1.65;
 }
 
-/* ---------- ABOUT ---------- */
+/* ABOUT */
 .about-no-photo { max-width: 860px; margin: 0 auto; padding: 0 24px 40px; }
 .about-hero-card {
   position: relative;
@@ -670,7 +667,7 @@ p { color: var(--ink-soft); }
 .about-tag svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--blue-500); transition: color var(--transition), transform var(--transition); }
 .about-tag:hover svg { color: white; transform: scale(1.1); }
 
-/* ---------- TOOLKIT ---------- */
+/* TOOLKIT */
 .toolkit-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 24px; padding: 0 24px 40px; max-width: 1200px; margin: 0 auto; perspective: 1200px;
@@ -756,7 +753,7 @@ p { color: var(--ink-soft); }
 .tool-card-more::after { content: '→'; transition: transform var(--transition); display: inline-block; }
 .tool-card:hover .tool-card-more::after { transform: translateX(4px); }
 
-/* ---------- TOOL MODAL ---------- */
+/* TOOL MODAL */
 .tool-modal-overlay {
   position: fixed; inset: 0;
   background: rgba(11, 18, 32, 0.62);
@@ -825,7 +822,7 @@ p { color: var(--ink-soft); }
   box-shadow: 0 0 8px rgba(30, 144, 255, 0.5);
 }
 
-/* ---------- PROJECTS ---------- */
+/* PROJECTS */
 .projects-empty { max-width: 720px; margin: 0 auto; padding: 0 24px 40px; text-align: center; }
 .projects-empty-inner {
   padding: 56px 36px;
@@ -845,7 +842,7 @@ p { color: var(--ink-soft); }
 .projects-empty-inner h2 { font-size: 1.4rem; margin-bottom: 10px; }
 .projects-empty-inner p { color: var(--muted); font-size: 0.98rem; line-height: 1.65; max-width: 480px; margin: 0 auto; }
 
-/* ---------- FOOTER ---------- */
+/* FOOTER */
 .footer {
   position: relative;
   background:
@@ -946,7 +943,7 @@ p { color: var(--ink-soft); }
   width: 100%; margin-top: 4px;
 }
 
-/* ---------- THANK YOU MODAL ---------- */
+/* THANK YOU MODAL */
 .modal-overlay {
   position: fixed; inset: 0;
   background: rgba(11, 18, 32, 0.55);
@@ -1007,7 +1004,7 @@ body.modal-open { overflow: hidden; }
 }
 .reveal.in-view { opacity: 1; transform: translateY(0); }
 
-/* ---------- TOUCH DEVICES ---------- */
+/* TOUCH */
 @media (hover: none) {
   .tool-card:hover { transform: none; box-shadow: 0 4px 14px -6px rgba(0, 60, 140, 0.12); }
   .tool-card:hover .tool-logo,
@@ -1026,7 +1023,7 @@ body.modal-open { overflow: hidden; }
   .hero[data-spotlight]::before { display: none; }
 }
 
-/* ---------- RESPONSIVE ---------- */
+/* RESPONSIVE */
 @media (max-width: 1100px) {
   .hero { grid-template-columns: 1fr; gap: 44px; padding: 60px 24px 40px; }
   .hero-visual { min-height: 440px; }
