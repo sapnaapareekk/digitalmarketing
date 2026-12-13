@@ -112,40 +112,163 @@ p{color:var(--ink-soft)}
 .hero-stats li span{display:block;font-family:var(--font-head);font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:2px}
 
 /* ============================================================
-   SIMPLIFIED DIAGRAM — 3 clean stages, Stage 2 dominant
+   MINIMAL DIAGRAM — 3-stage vertical flow
    ============================================================ */
-.hero-visual{position:relative;display:grid;place-items:center;min-height:520px;perspective:1400px}
-.workflow-card{position:relative;width:100%;max-width:620px;background:transparent;border:none;padding:16px;transition:transform .6s cubic-bezier(.2,.9,.4,1)}
-.workflow-card:hover{transform:translateY(-4px)}
-.workflow-card::before{content:'';position:absolute;inset:-30px;background:radial-gradient(ellipse at 50% 45%,rgba(30,144,255,.12),transparent 65%);z-index:-1;pointer-events:none;opacity:.75;filter:blur(20px);animation:auraShift 8s ease-in-out infinite}
-@keyframes auraShift{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.06);opacity:.85}}
-.workflow-card svg{position:relative;z-index:1;display:block;width:100%;height:auto;overflow:visible}
+.hero-visual{
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:520px;
+  perspective:1400px;
+}
 
-/* Stage headers — large, readable */
-.wf-stage-title{font-family:'Space Grotesk',sans-serif;font-weight:700;fill:#0b1220}
-.wf-stage-num{font-family:'Space Grotesk',sans-serif;font-weight:800;fill:#1e90ff;opacity:0.14}
-.wf-stage-num.purple{fill:#7c4dff;opacity:0.14}
-.wf-stage-num.emerald{fill:#10b981;opacity:0.14}
-.wf-stage-desc{font-family:'Inter',sans-serif;font-weight:500;fill:#5a6b82}
-.wf-stage-kicker{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:2px}
+.diagram-card{
+  position:relative;
+  width:100%;
+  max-width:520px;
+  background:linear-gradient(160deg,rgba(255,255,255,.95) 0%,rgba(238,246,255,.9) 100%);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(30,144,255,.22);
+  border-radius:20px;
+  box-shadow:
+    0 24px 50px -20px rgba(0,60,140,.22),
+    0 0 0 1px rgba(30,144,255,.06),
+    inset 0 1px 0 rgba(255,255,255,.9);
+  padding:0;
+  overflow:hidden;
+  transition:transform .5s cubic-bezier(.2,.9,.4,1),box-shadow .5s cubic-bezier(.2,.9,.4,1),border-color .5s ease;
+}
+.diagram-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 36px 64px -24px rgba(0,60,140,.3),0 0 0 1px rgba(30,144,255,.12);
+  border-color:rgba(30,144,255,.35);
+}
+.diagram-card::before{
+  content:'';position:absolute;inset:-40px;
+  background:radial-gradient(ellipse at 50% 40%,rgba(30,144,255,.12),transparent 65%);
+  z-index:-1;pointer-events:none;opacity:.7;filter:blur(24px);
+  animation:auraShift 8s ease-in-out infinite;
+}
+@keyframes auraShift{
+  0%,100%{transform:scale(1);opacity:.55}
+  50%{transform:scale(1.06);opacity:.85}
+}
 
-/* Stage glow on loop */
-.wf-stage{animation:wfStagePulse 3.6s ease-in-out infinite}
-.wf-stage:nth-of-type(1){animation-delay:0s}
-.wf-stage:nth-of-type(2){animation-delay:.6s}
-.wf-stage:nth-of-type(3){animation-delay:1.2s}
-@keyframes wfStagePulse{0%,100%{filter:drop-shadow(0 0 0 rgba(30,144,255,0))}40%{filter:drop-shadow(0 0 8px rgba(30,144,255,.35))}60%{filter:drop-shadow(0 0 12px rgba(30,144,255,.5))}}
+.diagram-title{
+  padding:22px 26px 18px;
+  border-bottom:1px solid rgba(30,144,255,.12);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:14px;
+  font-weight:800;
+  color:var(--blue-700);
+  letter-spacing:0.02em;
+  text-align:center;
+  background:linear-gradient(135deg,rgba(238,246,255,.6),rgba(255,255,255,.9));
+}
 
-/* Flow arrows */
-.wf-flow-line{stroke-dasharray:5 7;stroke-linecap:round;animation:wfFlowDash 1.2s linear infinite}
-@keyframes wfFlowDash{to{stroke-dashoffset:-24}}
+.diagram-body{
+  padding:24px 26px 26px;
+}
 
-/* Stage 2 dominant channel cards */
-.wf-channel-card{transition:filter .3s ease}
-.wf-ai-core{animation:wfAiPulse 2s ease-in-out infinite;transform-origin:center}
-@keyframes wfAiPulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+.diagram-stage{
+  display:grid;
+  grid-template-columns:52px 1fr;
+  gap:16px;
+  align-items:center;
+  padding:8px 0;
+}
+.diagram-stage + .diagram-stage{
+  border-top:1px dashed rgba(30,144,255,.18);
+  margin-top:14px;
+  padding-top:22px;
+}
 
-/* VALUE STRIP */
+.diagram-icon{
+  width:52px;
+  height:52px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  position:relative;
+  flex-shrink:0;
+}
+.diagram-icon.research{
+  background:linear-gradient(135deg,#e0f0ff,#f0f8ff);
+  border:1px solid rgba(30,144,255,.3);
+  color:var(--blue-500);
+}
+.diagram-icon.execute{
+  background:linear-gradient(135deg,#ede4ff,#f5eeff);
+  border:1px solid rgba(124,77,255,.3);
+  color:var(--purple);
+}
+.diagram-icon.optimize{
+  background:linear-gradient(135deg,#e0faf0,#f0fdf7);
+  border:1px solid rgba(16,185,129,.3);
+  color:var(--emerald);
+}
+.diagram-icon svg{
+  width:24px;
+  height:24px;
+  stroke-width:2;
+  transition:transform .5s cubic-bezier(.2,.9,.4,1);
+}
+.diagram-card:hover .diagram-icon.research svg{transform:scale(1.12) rotate(-4deg)}
+.diagram-card:hover .diagram-icon.execute svg{transform:scale(1.12) rotate(4deg)}
+.diagram-card:hover .diagram-icon.optimize svg{transform:scale(1.12) rotate(-4deg)}
+
+.diagram-content{min-width:0}
+.diagram-step{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  margin-bottom:4px;
+}
+.diagram-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.08em;
+  color:var(--muted);
+}
+.diagram-stage-label{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:16px;
+  font-weight:700;
+  color:var(--ink);
+  letter-spacing:-0.01em;
+}
+.diagram-desc{
+  font-family:'Inter',sans-serif;
+  font-size:12.5px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+/* Flow arrow between stages */
+.diagram-arrow{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  padding-left:26px;
+  height:20px;
+  color:var(--blue-400);
+  opacity:.55;
+  margin-top:2px;
+}
+.diagram-arrow svg{
+  width:14px;
+  height:14px;
+  stroke-width:2;
+  animation:arrowBounce 2s ease-in-out infinite;
+}
+@keyframes arrowBounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(3px)}
+}
+
+/* ---------- VALUE STRIP ---------- */
 .value-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:40px 24px 20px}
 .value-item{display:flex;gap:16px;padding:24px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:var(--radius-md);transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
 .value-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(30,144,255,.35)}
@@ -298,7 +421,7 @@ body.modal-open{overflow:hidden}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.9,.4,1),transform .7s cubic-bezier(.2,.9,.4,1);will-change:opacity,transform}
 .reveal.in-view{opacity:1;transform:translateY(0)}
 
-/* TOUCH DEVICES — no sticky hover, larger targets */
+/* TOUCH DEVICES */
 @media (hover: none) {
   .tool-card:hover { transform: none; box-shadow: 0 4px 14px -6px rgba(0, 60, 140, 0.12); }
   .tool-card:hover .tool-logo,
@@ -310,17 +433,20 @@ body.modal-open{overflow:hidden}
   .about-tag:hover,
   .btn-primary:hover,
   .btn-secondary:hover,
-  .footer-icon-btn:hover { transform: none; }
+  .footer-icon-btn:hover,
+  .diagram-card:hover { transform: none; }
+  .diagram-card:hover .diagram-icon svg { transform: none; }
   .about-tag { padding: 12px 16px; }
   .nav-link { padding: 14px 16px; }
   .tool-card { padding: 28px 22px 24px; }
+  .hero[data-spotlight]::before { display: none; }
 }
 
 /* RESPONSIVE */
 @media (max-width:1100px){
   .hero{grid-template-columns:1fr;gap:50px;padding:60px 24px 40px}
   .hero-visual{min-height:auto}
-  .workflow-card{max-width:100%}
+  .diagram-card{max-width:100%}
 }
 @media (max-width:960px){
   .value-strip{grid-template-columns:1fr}
@@ -354,7 +480,15 @@ body.modal-open{overflow:hidden}
   .hero-stats{grid-template-columns:repeat(2,1fr);gap:16px 24px}
   .hero-cta{flex-direction:column;align-items:stretch}
   .hero-cta .btn{width:100%;justify-content:center;padding:14px 22px;font-size:.95rem}
-  .workflow-card{padding:10px}
+
+  .diagram-title{font-size:13px;padding:18px 20px 14px}
+  .diagram-body{padding:20px 20px 22px}
+  .diagram-stage{grid-template-columns:44px 1fr;gap:14px}
+  .diagram-icon{width:44px;height:44px;border-radius:12px}
+  .diagram-icon svg{width:20px;height:20px}
+  .diagram-stage-label{font-size:15px}
+  .diagram-desc{font-size:12px}
+
   .toolkit-grid{grid-template-columns:1fr;gap:18px}
   .tool-logo img,.tool-logo svg{height:46px}
   .page-header{padding:20px 18px 30px}
@@ -370,6 +504,7 @@ body.modal-open{overflow:hidden}
   .about-bullets li{padding-left:28px}
   .about-highlight{padding:22px 22px 22px 46px}
   .about-open-to{font-size:.78rem;padding:10px 16px}
+
   .footer-cta{padding:48px 18px 36px}
   .footer-cta-inner{padding:32px 20px;border-radius:var(--radius-md)}
   .footer-closing-btn{font-size:.92rem;padding:14px 22px;width:100%;justify-content:center}
@@ -377,10 +512,12 @@ body.modal-open{overflow:hidden}
   .footer-icon-btn{width:56px;height:56px;border-radius:16px}
   .footer-icon-btn svg{width:24px;height:24px}
   .footer-icon-btn::after{bottom:-32px;font-size:.68rem;padding:4px 8px}
+
   .modal{padding:36px 22px 28px}
   .modal-icon{width:60px;height:60px;border-radius:18px}
   .modal-icon svg{width:30px;height:30px}
   .modal h3{font-size:1.25rem}
+
   .tool-modal{padding:28px 20px 24px}
   .tool-modal-header{flex-direction:column;align-items:flex-start;gap:12px;padding-right:32px}
   .tool-modal-logo{width:56px;height:56px;border-radius:14px}
@@ -393,19 +530,22 @@ body.modal-open{overflow:hidden}
   .about-hero-card{padding:28px 16px}
   .about-signature{font-size:1.8rem}
   .about-highlight{padding:20px 18px 20px 42px}
-  .workflow-card{padding:8px}
   .footer-contact-icons{gap:14px}
   .footer-icon-btn{width:52px;height:52px;border-radius:14px}
   .footer-icon-btn svg{width:22px;height:22px}
   .page-section{padding:32px 0}
   .toolkit-grid{padding:0 16px 30px}
   .value-strip{padding:28px 16px 15px;gap:16px}
+  .diagram-stage{grid-template-columns:40px 1fr;gap:12px}
+  .diagram-icon{width:40px;height:40px;border-radius:11px}
+  .diagram-icon svg{width:18px;height:18px}
+  .diagram-stage-label{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   #networkCanvas{display:none}
   .reveal{opacity:1;transform:none}
-  .pulse-dot,.eyebrow .dot,.about-hero-card::before,.modal::before,.modal-icon,.workflow-card::before,.wf-stage,.wf-flow-line,.wf-ai-core,.about-open-to::before{animation:none}
+  .pulse-dot,.eyebrow .dot,.about-hero-card::before,.modal::before,.modal-icon,.diagram-card::before,.diagram-arrow svg,.about-open-to::before{animation:none}
   .tool-card{transform:none!important}
   .btn-primary::before,.btn-secondary::before{display:none}
 }
@@ -437,7 +577,6 @@ body.modal-open{overflow:hidden}
 </header>
 
 <main>
-<!-- ============================ HOME ============================ -->
 <section id="home" class="page-section">
   <div class="hero container" data-spotlight>
     <div class="hero-content reveal">
@@ -456,135 +595,73 @@ body.modal-open{overflow:hidden}
     </div>
 
     <div class="hero-visual reveal">
-      <div class="workflow-card">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 540" width="100%" height="100%" role="img" aria-label="AI-powered paid ads workflow diagram: research, execution, optimization">
-          <defs>
-            <linearGradient id="wfTopGoogle" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#4285F4"/>
-              <stop offset="50%" stop-color="#EA4335"/>
-              <stop offset="100%" stop-color="#FBBC04"/>
-            </linearGradient>
-            <linearGradient id="wfTopMeta" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#0081FB"/>
-              <stop offset="100%" stop-color="#7c4dff"/>
-            </linearGradient>
-            <linearGradient id="wfBgCard" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="100%" stop-color="#f6faff"/>
-            </linearGradient>
-            <filter id="wfShadow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#004aad" flood-opacity="0.10"/>
-            </filter>
-          </defs>
+      <div class="diagram-card">
+        <div class="diagram-title">AI-POWERED PAID ADS WORKFLOW</div>
+        <div class="diagram-body">
+          <!-- STAGE 1 -->
+          <div class="diagram-stage">
+            <div class="diagram-icon research" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+              </svg>
+            </div>
+            <div class="diagram-content">
+              <div class="diagram-step">
+                <span class="diagram-num">01</span>
+                <span class="diagram-stage-label">Research</span>
+              </div>
+              <div class="diagram-desc">Audit · keywords · hooks</div>
+            </div>
+          </div>
 
-          <!-- TITLE -->
-          <text x="300" y="30" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="20" font-weight="800" fill="#004aad" letter-spacing="-0.02em">AI-POWERED PAID ADS WORKFLOW</text>
-          <text x="300" y="52" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#5a6b82" letter-spacing="0.06em">RESEARCH → EXECUTE → OPTIMIZE</text>
+          <div class="diagram-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <polyline points="19 12 12 19 5 12"/>
+            </svg>
+          </div>
 
-          <!-- ============================================================
-               STAGE 1 — compact strip
-               ============================================================ -->
-          <g class="wf-stage">
-            <rect x="40" y="78" width="520" height="88" rx="14" fill="url(#wfBgCard)" stroke="#1e90ff" stroke-opacity="0.28" stroke-width="1.2" filter="url(#wfShadow)"/>
-            <text x="60" y="102" class="wf-stage-kicker" font-size="9" fill="#1e90ff" letter-spacing="2">STAGE 01</text>
-            <text x="60" y="124" class="wf-stage-title" font-size="15">Research &amp; Strategy</text>
-            <text x="60" y="146" class="wf-stage-desc" font-size="11">Audit · keyword clustering · audience intent · creative hooks</text>
+          <!-- STAGE 2 -->
+          <div class="diagram-stage">
+            <div class="diagram-icon execute" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <div class="diagram-content">
+              <div class="diagram-step">
+                <span class="diagram-num">02</span>
+                <span class="diagram-stage-label">Execution</span>
+              </div>
+              <div class="diagram-desc">Google Ads + Meta Ads</div>
+            </div>
+          </div>
 
-            <!-- Single hero icon on the right -->
-            <g transform="translate(500, 122)">
-              <circle r="26" fill="#eef6ff" stroke="#1e90ff" stroke-opacity="0.35" stroke-width="1.2"/>
-              <path d="M0,-12 L2.5,-2.5 L12,0 L2.5,2.5 L0,12 L-2.5,2.5 L-12,0 L-2.5,-2.5 Z" fill="#1e90ff" opacity="0.9"/>
-            </g>
-          </g>
+          <div class="diagram-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <polyline points="19 12 12 19 5 12"/>
+            </svg>
+          </div>
 
-          <!-- Arrow 1 -->
-          <line class="wf-flow-line" x1="300" y1="170" x2="300" y2="190" stroke="#1e90ff" stroke-width="1.8"/>
-          <path d="M300,192 L296,185 L304,185 Z" fill="#1e90ff"/>
-
-          <!-- ============================================================
-               STAGE 2 — DOMINANT hero channel cards
-               ============================================================ -->
-          <g class="wf-stage">
-            <text x="40" y="214" class="wf-stage-kicker" font-size="9" fill="#7c4dff" letter-spacing="2">STAGE 02</text>
-            <text x="40" y="236" class="wf-stage-title" font-size="15">Execution on Two Channels</text>
-
-            <!-- Google Ads card -->
-            <g class="wf-channel-card">
-              <rect x="40" y="252" width="240" height="188" rx="14" fill="url(#wfBgCard)" stroke="#1e90ff" stroke-opacity="0.32" stroke-width="1.2" filter="url(#wfShadow)"/>
-              <rect x="40" y="252" width="240" height="4" rx="2" fill="url(#wfTopGoogle)"/>
-
-              <g transform="translate(62, 284)">
-                <path d="M-9,-9 L9,-9 L0,9 Z" fill="none" stroke="#4285F4" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M-9,-9 L0,9" stroke="#EA4335" stroke-width="2" stroke-linecap="round"/>
-                <path d="M9,-9 L0,9" stroke="#FBBC04" stroke-width="2" stroke-linecap="round"/>
-              </g>
-              <text x="82" y="290" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="700" fill="#0b1220" letter-spacing="0.03em">GOOGLE ADS</text>
-
-              <g font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#1a2a44">
-                <circle cx="58" cy="318" r="2" fill="#1e90ff"/>
-                <text x="68" y="321">Search intent campaigns</text>
-                <circle cx="58" cy="340" r="2" fill="#1e90ff"/>
-                <text x="68" y="343">High-intent keywords</text>
-                <circle cx="58" cy="362" r="2" fill="#1e90ff"/>
-                <text x="68" y="365">Negative keyword control</text>
-                <circle cx="58" cy="384" r="2" fill="#1e90ff"/>
-                <text x="68" y="387">Performance Max setup</text>
-              </g>
-
-              <text x="58" y="420" font-family="Inter, sans-serif" font-size="8" font-weight="600" fill="#1e90ff" opacity="0.8" letter-spacing="0.06em">SEARCH · DISPLAY · VIDEO</text>
-            </g>
-
-            <!-- Meta Ads card -->
-            <g class="wf-channel-card">
-              <rect x="320" y="252" width="240" height="188" rx="14" fill="url(#wfBgCard)" stroke="#7c4dff" stroke-opacity="0.32" stroke-width="1.2" filter="url(#wfShadow)"/>
-              <rect x="320" y="252" width="240" height="4" rx="2" fill="url(#wfTopMeta)"/>
-
-              <g transform="translate(342, 284)">
-                <path d="M-8,0 Q-8,-8 0,-8 Q6,-8 7,-3 Q8,3 10,0 Q12,-7 7,-8 Q-1,-9 -8,0 Z" fill="none" stroke="#0081FB" stroke-width="1.8" stroke-linecap="round"/>
-              </g>
-              <text x="360" y="290" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="700" fill="#0b1220" letter-spacing="0.03em">META ADS</text>
-
-              <g font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#1a2a44">
-                <circle cx="338" cy="318" r="2" fill="#7c4dff"/>
-                <text x="348" y="321">Full-funnel social ads</text>
-                <circle cx="338" cy="340" r="2" fill="#7c4dff"/>
-                <text x="348" y="343">Prospecting &amp; retargeting</text>
-                <circle cx="338" cy="362" r="2" fill="#7c4dff"/>
-                <text x="348" y="365">Creative &amp; ad testing</text>
-                <circle cx="338" cy="384" r="2" fill="#7c4dff"/>
-                <text x="348" y="387">Custom &amp; lookalike audiences</text>
-              </g>
-
-              <text x="338" y="420" font-family="Inter, sans-serif" font-size="8" font-weight="600" fill="#7c4dff" opacity="0.8" letter-spacing="0.06em">FACEBOOK · INSTAGRAM · REELS</text>
-            </g>
-
-            <!-- AI core between cards -->
-            <g class="wf-ai-core" transform="translate(300, 346)">
-              <circle r="20" fill="#ffffff" stroke="#1e90ff" stroke-opacity="0.35" stroke-width="1.2"/>
-              <path d="M0,-9 L1.5,-1.5 L9,0 L1.5,1.5 L0,9 L-1.5,1.5 L-9,0 L-1.5,-1.5 Z" fill="#1e90ff" opacity="0.9"/>
-            </g>
-          </g>
-
-          <!-- Arrow 2 -->
-          <line class="wf-flow-line" x1="300" y1="446" x2="300" y2="466" stroke="#7c4dff" stroke-width="1.8"/>
-          <path d="M300,468 L296,461 L304,461 Z" fill="#7c4dff"/>
-
-          <!-- ============================================================
-               STAGE 3 — compact strip
-               ============================================================ -->
-          <g class="wf-stage">
-            <rect x="40" y="474" width="520" height="60" rx="14" fill="url(#wfBgCard)" stroke="#10b981" stroke-opacity="0.32" stroke-width="1.2" filter="url(#wfShadow)"/>
-            <text x="60" y="495" class="wf-stage-kicker" font-size="9" fill="#10b981" letter-spacing="2">STAGE 03</text>
-            <text x="60" y="514" class="wf-stage-title" font-size="14">Tracking &amp; Optimization</text>
-            <text x="60" y="528" class="wf-stage-desc" font-size="10">GTM events · GA4 goals · keyword hygiene · budget pacing</text>
-
-            <g transform="translate(500, 504)">
-              <circle r="20" fill="#ecfdf5" stroke="#10b981" stroke-opacity="0.35" stroke-width="1.2"/>
-              <path d="M-7,4 L-3,0 L0,2 L6,-6" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <polyline points="3,-6 6,-6 6,-3" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
-            </g>
-          </g>
-        </svg>
+          <!-- STAGE 3 -->
+          <div class="diagram-stage">
+            <div class="diagram-icon optimize" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 17 9 11 13 15 21 7"/>
+                <polyline points="15 7 21 7 21 13"/>
+              </svg>
+            </div>
+            <div class="diagram-content">
+              <div class="diagram-step">
+                <span class="diagram-num">03</span>
+                <span class="diagram-stage-label">Optimization</span>
+              </div>
+              <div class="diagram-desc">Track · analyse · scale</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -605,7 +682,7 @@ body.modal-open{overflow:hidden}
   </div>
 </section>
 
-<!-- ============================ ABOUT ============================ -->
+<!-- ABOUT -->
 <section id="about" class="page-section">
   <div class="page-header reveal">
     <span class="eyebrow"><span class="dot"></span> About Me</span>
@@ -696,7 +773,7 @@ body.modal-open{overflow:hidden}
   </div>
 </section>
 
-<!-- ============================ TOOLKIT ============================ -->
+<!-- TOOLKIT -->
 <section id="toolkit" class="page-section">
   <div class="page-header reveal">
     <span class="eyebrow"><span class="dot"></span> Skills & Tools</span>
@@ -874,7 +951,7 @@ body.modal-open{overflow:hidden}
   </div>
 </section>
 
-<!-- ============================ PROJECTS ============================ -->
+<!-- PROJECTS -->
 <section id="projects" class="page-section">
   <div class="page-header reveal">
     <span class="eyebrow"><span class="dot"></span> Portfolio</span>
@@ -1066,7 +1143,7 @@ body.modal-open{overflow:hidden}
     });
   }
 
-  /* ---------- TOOL MODAL ---------- */
+  /* TOOL MODAL */
   const toolModal = document.getElementById('toolModal');
   const closeToolModal = document.getElementById('closeToolModal');
   const toolModalLogo = document.getElementById('toolModalLogo');
@@ -1138,7 +1215,7 @@ body.modal-open{overflow:hidden}
   if (closeToolModal) closeToolModal.addEventListener('click', closeTool);
   if (toolModal) toolModal.addEventListener('click', function(e){ if (e.target === toolModal) closeTool(); });
 
-  /* ---------- THANK YOU POPUP ---------- */
+  /* THANK YOU POPUP */
   const openBtn = document.getElementById('openThankYou');
   const closeBtn = document.getElementById('closeModal');
   const closeBtnFooter = document.getElementById('closeModalBtn');
@@ -1168,7 +1245,7 @@ body.modal-open{overflow:hidden}
     }
   });
 
-  /* ---------- SCROLL REVEAL ---------- */
+  /* SCROLL REVEAL */
   const revealEls = document.querySelectorAll('.reveal');
   if (reduceMotion){
     revealEls.forEach(function(el){ el.classList.add('in-view'); });
@@ -1183,7 +1260,7 @@ body.modal-open{overflow:hidden}
     revealEls.forEach(function(el){ el.classList.add('in-view'); });
   }
 
-  /* ---------- NETWORK PARTICLE BACKGROUND ---------- */
+  /* NETWORK PARTICLE BACKGROUND */
   const canvas = document.getElementById('networkCanvas');
   if (!canvas || reduceMotion) return;
   const ctx = canvas.getContext('2d');
